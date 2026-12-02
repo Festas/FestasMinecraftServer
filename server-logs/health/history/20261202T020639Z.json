@@ -1,0 +1,56 @@
+{
+  "apt_security": 18,
+  "apt_upgradable": 21,
+  "cpu_cores": 8,
+  "disk_root_total_bytes": 322302373888,
+  "disk_root_used_bytes": 112194121728,
+  "disk_root_used_pct": 37,
+  "docker_containers_running": 4,
+  "docker_containers_total": 4,
+  "docker_unhealthy": 0,
+  "dry_run": 0,
+  "established_conns": 1,
+  "failed_logins_7d": 14864,
+  "failed_services": 4,
+  "freed_bytes": 294133760,
+  "generated_at": 1796177154,
+  "host": "festas-builds",
+  "inode_root_used_pct": 6,
+  "internal_only_bind_mismatch": 0,
+  "internal_only_non_loopback_bound": 0,
+  "internal_only_public_exposed": 0,
+  "issues": [
+    {
+      "level": "WARN",
+      "text": "4 fehlgeschlagene systemd-Unit(s)."
+    },
+    {
+      "level": "WARN",
+      "text": "Viele fehlgeschlagene Logins (14864) – Brute-Force? fail2ban prüfen."
+    },
+    {
+      "level": "WARN",
+      "text": "18 sicherheitsrelevante Updates ausstehend."
+    }
+  ],
+  "issues_crit": 0,
+  "issues_warn": 3,
+  "journal_errors_7d": 16669,
+  "kernel": "Linux 6.8.0-138-generic",
+  "load1": 0.0,
+  "mem_used_pct": 7,
+  "mode": "full",
+  "oom_events_7d": 0,
+  "os": "Ubuntu 24.04.5 LTS",
+  "ptero_volumes_bytes": 0,
+  "reboot_required": 1,
+  "recommendations": [
+    "Alte Kernel/Pakete entfernen (`apt-get -y autoremove --purge`).",
+    "Fehlgeschlagene Dienste untersuchen (`systemctl --failed`).",
+    "Paket-Updates einspielen (Modus `maintain`/`full`).",
+    "Host-Reboot einplanen (Kernel/Bibliotheks-Updates aktivieren)."
+  ],
+  "status": "WARN",
+  "swap_used_pct": 0,
+  "wings_active": 1
+}
