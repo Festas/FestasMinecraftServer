@@ -2,22 +2,22 @@
 
 _Automatisch erzeugt von `tools/server-maintenance/festas-maintenance.sh`._
 
-**Gesamtstatus:** 🟡 **WARNUNG** · erstellt 2026-12-02 02:05:54 UTC · Host `festas-builds`
+**Gesamtstatus:** 🟡 **WARNUNG** · erstellt 2026-12-09 02:04:02 UTC · Host `festas-builds`
 
 | Kennzahl | Wert |
 |---|---|
 | Festplatte `/` | 37 % belegt |
 | RAM | 7 % belegt |
-| Paket-Updates offen | 21 |
+| Paket-Updates offen | 9 |
 | Fehlgeschlagene Dienste | 4 |
 | Modus dieses Laufs | `full` |
-| Trend | Seit letztem Lauf: -740MB auf `/`. |
+| Trend | Seit letztem Lauf: -12MB auf `/`. |
 
 **Wichtigste Befunde:**
 
 - 🟡 4 fehlgeschlagene systemd-Unit(s).
-- 🟡 Viele fehlgeschlagene Logins (14864) – Brute-Force? fail2ban prüfen.
-- 🟡 18 sicherheitsrelevante Updates ausstehend.
+- 🟡 Viele fehlgeschlagene Logins (11224) – Brute-Force? fail2ban prüfen.
+- 🟡 5 sicherheitsrelevante Updates ausstehend.
 
 **Empfehlungen (Optimierungspotenzial):**
 
@@ -36,8 +36,8 @@ _Automatisch erzeugt von `tools/server-maintenance/festas-maintenance.sh`._
 | Kernel | Linux 6.8.0-138-generic |
 | Virtualisierung | kvm |
 | CPU-Kerne | 8 |
-| Load (1/5/15) | 0.00, 0.00, 0.00 |
-| Uptime | up 14 weeks, 3 days, 13 hours, 54 minutes |
+| Load (1/5/15) | 0.00, 0.03, 0.00 |
+| Uptime | up 15 weeks, 3 days, 13 hours, 52 minutes |
 
 ## 💾 Speicherplatz
 
@@ -104,11 +104,11 @@ Wiedergewinnbar laut Docker: **822.2MB (60%)**.
 ### Container-Status
 
 ```
-NAMES             STATUS                SIZE
-cosmic-survivor   Up 7 days (healthy)   81.9kB (virtual 53.3MB)
-minecraft-web     Up 7 days (healthy)   81.9kB (virtual 68.5MB)
-fire-simulator    Up 7 days             24.6kB (virtual 233MB)
-festas-redis      Up 7 days (healthy)   24.6kB (virtual 41.1MB)
+NAMES             STATUS                 SIZE
+cosmic-survivor   Up 2 weeks (healthy)   81.9kB (virtual 53.3MB)
+minecraft-web     Up 2 weeks (healthy)   81.9kB (virtual 68.5MB)
+fire-simulator    Up 2 weeks             24.6kB (virtual 233MB)
+festas-redis      Up 2 weeks (healthy)   24.6kB (virtual 41.1MB)
 ```
 
 Container: **4/4** laufend, **0** ungesund.
@@ -139,7 +139,7 @@ Wings-Dienst: **aktiv**.
 
 ```
                total        used        free      shared  buff/cache   available
-Mem:            15Gi       1.2Gi       9.5Gi        40Mi       5.0Gi        14Gi
+Mem:            15Gi       1.2Gi       9.3Gi        38Mi       5.2Gi        14Gi
 Swap:          2.0Gi        12Mi       2.0Gi
 ```
 
@@ -150,37 +150,37 @@ Swap:          2.0Gi        12Mi       2.0Gi
 
 ```
     PID    PPID USER       RSS %MEM %CPU COMMAND
-3665905       1 root     167044  1.0 0.0 systemd-journal
-3675494       1 mysql    139136  0.8 0.0 mariadbd
-3668362       1 root     119460  0.7 0.1 dockerd
-3668775 3668666 fire     109560  0.6 0.0 next-server (v
-4132130       1 root     80304  0.5  0.1 fail2ban-server
-2201092       1 root     74476  0.4  0.1 containerd
- 143465  143460 www-data 48584  0.3  0.0 php-fpm8.3
- 486664  143460 www-data 44764  0.2  0.0 php-fpm8.3
- 497960  143460 www-data 43796  0.2  0.0 php-fpm8.3
-3669043       1 root     37904  0.2  0.0 wings
- 143460       1 root     37668  0.2  0.0 php-fpm8.3
-4131764       1 postgres 31436  0.1  0.0 postgres
-3675324       1 root     27332  0.1  0.0 multipathd
-3675370       1 redis    14664  0.0  0.2 redis-server
-      1       0 root     14284  0.0  0.0 systemd
+2222877       1 mysql    138316  0.8 0.0 mariadbd
+3668362       1 root     120732  0.7 0.1 dockerd
+3668775 3668666 fire     111772  0.6 0.0 next-server (v
+2201092       1 root     73320  0.4  0.2 containerd
+2222957       1 root     57964  0.3  0.1 fail2ban-server
+2222728       1 root     55988  0.3  0.0 systemd-journal
+2223359 2223356 www-data 48392  0.3  0.0 php-fpm8.3
+3669043       1 root     38724  0.2  0.0 wings
+2223356       1 root     37784  0.2  0.0 php-fpm8.3
+2223368       1 postgres 31604  0.1  0.0 postgres
+2222730       1 root     27332  0.1  0.0 multipathd
+2223360 2223356 www-data 15276  0.0  0.0 php-fpm8.3
+2219190 1600451 www-data 15220  0.0  0.0 nginx
+2219191 1600451 www-data 15156  0.0  0.0 nginx
+2219197 1600451 www-data 15156  0.0  0.0 nginx
 ```
 
 ### Top 10 Prozesse nach CPU
 
 ```
     PID USER     %CPU %MEM COMMAND
- 935688 root      100  0.0 ps
- 935212 root      1.9  0.0 bash
- 935018 root      1.0  0.0 systemd
+2390499 root      100  0.0 ps
+2390021 root      4.3  0.0 bash
+2389820 root      1.2  0.0 systemd
+2389813 root      0.7  0.0 sshd
 3668792 pteroda+  0.6  0.0 redis-server
- 935161 root      0.4  0.0 sshd
- 935208 root      0.3  0.0 sudo
-3675370 redis     0.2  0.0 redis-server
-2201092 root      0.1  0.4 containerd
+2389959 root      0.5  0.0 sshd
+2222726 redis     0.2  0.0 redis-server
+2201092 root      0.2  0.4 containerd
 3668362 root      0.1  0.7 dockerd
-4132130 root      0.1  0.5 fail2ban-server
+2222957 root      0.1  0.3 fail2ban-server
 ```
 
 **OOM-Ereignisse (7 Tage):** 0.
@@ -245,7 +245,7 @@ udp 127.0.0.54:53
 udp 128.140.99.121%eth0:68
 ```
 
-**Etablierte Verbindungen:** 1.
+**Etablierte Verbindungen:** 2.
 
 ### Konnektivität & DNS
 
@@ -347,7 +347,7 @@ Status
 
 ### Fehlgeschlagene Logins (7 Tage)
 
-Fehlgeschlagene Passwort-Logins: **14864**.
+Fehlgeschlagene Passwort-Logins: **11224**.
 
 ### Letzte Anmeldungen
 
@@ -361,7 +361,7 @@ root     pts/0        213.244.61.249   Sun Aug 23 16:22 - 16:33  (00:11)
 
 ## 📦 Paket-Updates
 
-Verfügbare Updates: **21** (davon sicherheitsrelevant: **18**).
+Verfügbare Updates: **9** (davon sicherheitsrelevant: **5**).
 
 ⚠️ **Reboot erforderlich** (`reboot-required` vorhanden).
 ```
@@ -384,45 +384,33 @@ linux-base
 ### Aktualisierbare Pakete (Auszug)
 
 ```
-Inst python3.12-venv [3.12.3-1ubuntu0.17] (3.12.3-1ubuntu0.18 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64]) []
-Inst libexpat1 [2.6.1-2ubuntu0.7] (2.6.1-2ubuntu0.8 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64]) []
-Inst libpython3.12t64 [3.12.3-1ubuntu0.17] (3.12.3-1ubuntu0.18 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64]) []
-Inst python3.12 [3.12.3-1ubuntu0.17] (3.12.3-1ubuntu0.18 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64]) []
-Inst libpython3.12-stdlib [3.12.3-1ubuntu0.17] (3.12.3-1ubuntu0.18 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64]) []
-Inst python3.12-minimal [3.12.3-1ubuntu0.17] (3.12.3-1ubuntu0.18 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64]) []
-Inst libpython3.12-minimal [3.12.3-1ubuntu0.17] (3.12.3-1ubuntu0.18 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Inst sqlite3 [3.45.1-1ubuntu2.9] (3.45.1-1ubuntu2.11 Ubuntu:24.04/noble-updates [amd64]) []
-Inst libsqlite3-0 [3.45.1-1ubuntu2.9] (3.45.1-1ubuntu2.11 Ubuntu:24.04/noble-updates [amd64])
-Inst rsync [3.2.7-1ubuntu1.5] (3.2.8-0ubuntu0.24.04.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Inst ca-certificates [20260816ubuntu0.24.04.2] (20261130ubuntu0.24.04.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
-Inst libicu74 [74.2-1ubuntu3.1] (74.2-1ubuntu3.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Inst libslang2 [2.3.3-3build2] (2.3.3-3ubuntu0.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Inst docker-compose-plugin [5.8.0-1~ubuntu.24.04~noble] (5.8.1-1~ubuntu.24.04~noble Docker CE:noble [amd64])
-Inst jq [1.7.1-3ubuntu0.24.04.2] (1.7.1-3ubuntu0.24.04.3 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64]) []
-Inst libjq1 [1.7.1-3ubuntu0.24.04.2] (1.7.1-3ubuntu0.24.04.3 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Inst libdbi-perl [1.643-4ubuntu0.4] (1.643-4ubuntu0.5 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Inst libevent-core-2.1-7t64 [2.1.12-stable-9ubuntu2.2] (2.1.12-stable-9ubuntu2.3 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Inst libsasl2-modules-db [2.1.28+dfsg1-5ubuntu3.1] (2.1.28+dfsg1-5ubuntu3.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Inst libsasl2-2 [2.1.28+dfsg1-5ubuntu3.1] (2.1.28+dfsg1-5ubuntu3.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Inst libsasl2-modules [2.1.28+dfsg1-5ubuntu3.1] (2.1.28+dfsg1-5ubuntu3.2 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst qemu-guest-agent [1:8.2.2+ds-0ubuntu1.18] (1:8.2.2+ds-0ubuntu1.20 Ubuntu:24.04/noble-updates [amd64])
+Inst libexpat1 [2.6.1-2ubuntu0.8] (2.6.1-2ubuntu0.9 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst nftables [1.0.9-1ubuntu0.1] (1.0.9-1ubuntu0.2 Ubuntu:24.04/noble-updates [amd64]) []
+Inst libnftables1 [1.0.9-1ubuntu0.1] (1.0.9-1ubuntu0.2 Ubuntu:24.04/noble-updates [amd64])
+Inst libharfbuzz0b [8.3.0-2build2] (8.3.0-2ubuntu0.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst libpq5 [16.15-0ubuntu0.24.04.1] (16.16-0ubuntu0.24.04.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst linux-libc-dev [6.8.0-151.151] (6.8.0-155.155 Ubuntu:24.04/noble-updates [amd64])
+Inst postgresql-client-16 [16.15-0ubuntu0.24.04.1] (16.16-0ubuntu0.24.04.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst postgresql-16 [16.15-0ubuntu0.24.04.1] (16.16-0ubuntu0.24.04.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
 ```
 
 ## 📜 Log-Analyse (7 Tage)
 
-Journald: **16669** Fehler, **65087** Warnungen (7 Tage).
+Journald: **16651** Fehler, **64915** Warnungen (7 Tage).
 
 ### Häufigste Fehlermeldungen
 
 ```
-  12501 systemd[#]: Failed to start plan-players-export.service - Export Plan player counts into players.json for the website.
+  12487 systemd[#]: Failed to start plan-players-export.service - Export Plan player counts into players.json for the website.
    2014 systemd[#]: Failed to start leaderboard-export.service - Export the player leaderboard (playtime + LuckPerms rank) into leaderboard.json.
    2014 systemd[#]: Failed to start economy-export.service - Export the per-server richest-players board (CMI balance + LuckPerms rank) into economy.json.
-     91 sshd[#]: error: kex_exchange_identification: read: Connection reset by peer
-     36 sshd[#]: error: kex_protocol_error: type # seq # [preauth]
-      8 sshd[#]: error: Protocol major versions differ: # vs. #
-      2 sshd[#]: fatal: userauth_finish: send failure packet: Connection reset by peer [preauth]
-      1 sshd[#]: fatal: userauth_pubkey: parse publickey packet: incomplete message [preauth]
-      1 sshd[#]: error: maximum authentication attempts exceeded for root from #.#.#.# port # ssh# [preauth]
+     95 sshd[#]: error: kex_exchange_identification: read: Connection reset by peer
+     30 sshd[#]: error: kex_protocol_error: type # seq # [preauth]
+      4 sshd[#]: error: Protocol major versions differ: # vs. #
+      3 sshd[#]: fatal: userauth_pubkey: parse publickey packet: incomplete message [preauth]
+      2 sshd[#]: error: maximum authentication attempts exceeded for root from #.#.#.# port # ssh# [preauth]
+      1 sshd[#]: error: send_error: write: Connection reset by peer
       1 sshd[#]: error: beginning MaxStartups throttling
 ```
 
@@ -434,11 +422,11 @@ _smartctl (smartmontools) nicht installiert – SMART-Check übersprungen._
 
 ## 🔏 TLS-Zertifikate
 
-- `mc.festas-builds.com`: gültig bis Jan 16 15:43:58 2027 GMT (**45 Tage**).
+- `mc.festas-builds.com`: gültig bis Jan 16 15:43:58 2027 GMT (**38 Tage**).
 
 ## 🗄️ Backups (Heuristik)
 
-- `/var/backups` (0B); neueste Datei: 2026-12-02+00:00:00.4507678000 /var/backups/dpkg.arch.0
+- `/var/backups` (0B); neueste Datei: 2026-12-09+00:00:01.6283096870 /var/backups/dpkg.arch.0
 
 > Aufbewahrung/Off-Site siehe [docs/infrastructure/BACKUPS.md](../../docs/infrastructure/BACKUPS.md).
 
@@ -461,7 +449,7 @@ Diese Posten lassen sich typischerweise gefahrlos freigeben. Im Modus
 ## 🔧 Durchgeführte Wartungsaktionen
 
 
-**Freigegebener Speicher in diesem Lauf:** 281MB.
+**Freigegebener Speicher in diesem Lauf:** 213MB.
 
 ➡️ Nach den Updates ist ein **Reboot erforderlich**.
 
@@ -475,5 +463,5 @@ Diese Posten lassen sich typischerweise gefahrlos freigeben. Im Modus
 
 ---
 
-<sub>Erzeugt am 2026-12-02 02:05:54 UTC · Modus `full` ·
+<sub>Erzeugt am 2026-12-09 02:04:02 UTC · Modus `full` ·
 Details/Anpassung: [tools/server-maintenance/README.md](../../tools/server-maintenance/README.md)</sub>

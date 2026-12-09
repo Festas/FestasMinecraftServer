@@ -1,19 +1,19 @@
 {
-  "apt_security": 18,
-  "apt_upgradable": 21,
+  "apt_security": 5,
+  "apt_upgradable": 9,
   "cpu_cores": 8,
   "disk_root_total_bytes": 322302373888,
-  "disk_root_used_bytes": 112194121728,
+  "disk_root_used_bytes": 112182153216,
   "disk_root_used_pct": 37,
   "docker_containers_running": 4,
   "docker_containers_total": 4,
   "docker_unhealthy": 0,
   "dry_run": 0,
-  "established_conns": 1,
-  "failed_logins_7d": 14864,
+  "established_conns": 2,
+  "failed_logins_7d": 11224,
   "failed_services": 4,
-  "freed_bytes": 294133760,
-  "generated_at": 1796177154,
+  "freed_bytes": 223035392,
+  "generated_at": 1796781842,
   "host": "festas-builds",
   "inode_root_used_pct": 6,
   "internal_only_bind_mismatch": 0,
@@ -26,16 +26,16 @@
     },
     {
       "level": "WARN",
-      "text": "Viele fehlgeschlagene Logins (14864) – Brute-Force? fail2ban prüfen."
+      "text": "Viele fehlgeschlagene Logins (11224) – Brute-Force? fail2ban prüfen."
     },
     {
       "level": "WARN",
-      "text": "18 sicherheitsrelevante Updates ausstehend."
+      "text": "5 sicherheitsrelevante Updates ausstehend."
     }
   ],
   "issues_crit": 0,
   "issues_warn": 3,
-  "journal_errors_7d": 16669,
+  "journal_errors_7d": 16651,
   "kernel": "Linux 6.8.0-138-generic",
   "load1": 0.0,
   "mem_used_pct": 7,
