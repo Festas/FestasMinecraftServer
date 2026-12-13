@@ -96,6 +96,9 @@ Legende: ✅ = Ordner vorhanden unter `<server>/plugins/<Plugin>`. Detail-Doku p
 | FastAsyncWorldEdit | ✅ | ✅ | – | ✅ | [libraries.md](libraries.md) |
 | AxiomPaper | – | ✅ | – | – | [libraries.md](libraries.md) |
 | BlueMap | – | ✅ | – | ✅ | [BlueMap.md](BlueMap.md) |
+| PaperAIBridge | – | Vorlage | – | – | [PaperAIBridge.md](PaperAIBridge.md) |
+
+„Vorlage" bedeutet Planung, nicht ein nachgewiesen installiertes Plugin.
 
 ### Backends – Economy, Shops, Progression
 
@@ -152,6 +155,7 @@ Vollständige Infrastruktur: [`docs/infrastructure/DATENBANKEN.md`](../infrastru
 | LibertyBans | HSQLDB (embedded; MySQL optional) | pro Proxy | Plugin-Ordner |
 | SkinsRestorer / BlueMap | Datei bzw. konfigurierbar | pro Proxy/Server | Plugin-Ordner |
 | Redis | – | geteilt | `172.18.0.1:6380` (LuckPerms-Messaging) |
+| PaperAIBridge (geplant) | Redis-Namespace `festas:ai:*` | survival / externer KI-Stack | siehe [PaperAIBridge.md](PaperAIBridge.md) |
 
 > **SQLite/H2/Flatfile ⇒ keine serverübergreifende Synchronisation.** Nur LuckPerms und Plan teilen
 > aktiv eine zentrale DB. CMI hält Economy **bewusst pro Server** in einer **eigenen** DB
@@ -182,6 +186,8 @@ zur Laufzeit. Details: [`SECRETS.md`](../../SECRETS.md).
   synchronisiert**); der geteilte Wert landet über den Platzhalter oben in den **Backends**.
 - „dormant" = Platzhalter/Default existiert, das Backend ist aber deaktiviert (z. B. HSQLDB/File aktiv
   statt MySQL). Nicht aktivieren, ohne die DB bereitzustellen.
+- PaperAIBridge verwendet eine **deaktivierte, vorgeschlagene** Env-basierte Vorlage; die dortigen
+  Variablen werden von diesen Deploy-Workflows noch nicht injiziert. Details: [PaperAIBridge.md](PaperAIBridge.md).
 
 ---
 

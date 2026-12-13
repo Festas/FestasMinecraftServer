@@ -1,0 +1,23 @@
+# Proposed contract only: the private plugin must implement and validate this schema.
+# Keep disabled until credentials, bounds and protections have been verified.
+enabled: false
+
+redis:
+  host-env: PAPER_AI_BRIDGE_REDIS_HOST
+  port-env: PAPER_AI_BRIDGE_REDIS_PORT
+  username-env: PAPER_AI_BRIDGE_REDIS_USERNAME
+  password-env: PAPER_AI_BRIDGE_REDIS_PASSWORD
+  namespace: 'festas:ai'
+
+settlement-bounds:
+  world: null
+  min-x: null
+  min-y: null
+  min-z: null
+  max-x: null
+  max-y: null
+  max-z: null
+
+tps-protection:
+  min-tps: 18.0
+  max-snapshots-per-second: 1
