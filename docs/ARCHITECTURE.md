@@ -33,6 +33,22 @@ Dokumentation der technischen Architektur des MinecraftMMO Server-Netzwerks.
 
 ---
 
+## Geplant: KI-Stadtarchitekt auf Survival
+
+Der private Stack `Festas/FestasAIArchitect` soll mit einem dedizierten Minecraft-Konto als
+**1.21.4-Client über Velocity** nach `survival` auf Paper 26.2 verbinden. Die nötige
+Protokollübersetzung und der vollständige Login-Pfad sind vor Inbetriebnahme zu verifizieren;
+dieses Repository belegt keine funktionierende Kompatibilität.
+
+Die geplante, serverseitig **nur lesende** `PaperAIBridge` soll Gelände, Biome und Schutzinformationen
+über das bestehende Redis im reservierten Namespace `festas:ai:*` bereitstellen. Der Bot baut
+separat als normaler Spieler: Bridge-Bounds sind kein Ersatz für serverseitig durchgesetzte
+Regions- und Claim-Rechte. `festas:ai:public_status` ist für einen späteren öffentlichen,
+gefilterten Status vorgesehen, noch nicht für die Website angebunden. Sicherheits-, Netzwerk-,
+Deploy- und Startbedingungen stehen in [plugins/PaperAIBridge.md](plugins/PaperAIBridge.md).
+
+---
+
 ## Server-Details
 
 ### 1. Velocity Proxy

@@ -26,6 +26,23 @@ Dieses Dokument beschreibt die Secret- und Deploy-Konventionen für dieses Repos
 
 - `VELOCITY_FORWARDING_SECRET`: Secret für Velocity Modern Forwarding
 
+### Geplant: PaperAIBridge / FestasAIArchitect
+
+Die deaktivierte Bridge-Vorlage nennt `PAPER_AI_BRIDGE_REDIS_HOST`,
+`PAPER_AI_BRIDGE_REDIS_PORT`, `PAPER_AI_BRIDGE_REDIS_USERNAME` und
+`PAPER_AI_BRIDGE_REDIS_PASSWORD` als **vorgeschlagene Umgebungsvariablen** für den
+Paper-Prozess. Diese Namen sind noch keine eingerichteten GitHub-Secrets: Weder Plugin noch
+Env-Auflösung oder Injection sind hier implementiert. Zugangsdaten nur im geschützten
+Laufzeit-Secret-Store des privaten Stacks bzw. Paper-Dienstes bereitstellen, nicht in der
+Repo-Config. Bot-Account-/Session-Daten verbleiben ausschließlich im privaten Stack.
+Für die noch zu implementierenden Komponenten sind `AI_BOT_REDIS_HOST`,
+`AI_BOT_REDIS_PORT`, `AI_BOT_REDIS_USERNAME`, `AI_BOT_REDIS_PASSWORD` sowie
+`AI_STATUS_REDIS_HOST`, `AI_STATUS_REDIS_PORT`, `AI_STATUS_REDIS_USERNAME` und
+`AI_STATUS_REDIS_PASSWORD` als getrennte Env-Namen vorgesehen. Der Website-Exporter ist
+optional. Getrennte, minimal berechtigte Redis-Identitäten für Bridge, Bot und Exporter
+vorsehen; keine bestehenden LuckPerms-Zugangsdaten weitergeben.
+Einrichtung und Grenzen: `docs/plugins/PaperAIBridge.md`.
+
 ### Serverpfade
 
 - `SERVER_PATH_LOBBY`

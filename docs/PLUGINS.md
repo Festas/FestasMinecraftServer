@@ -209,6 +209,11 @@ Vollständige Übersicht aller verwendeten Plugins pro Server.
 
 ### Land, Welten & Building
 
+#### PaperAIBridge (geplant)
+- **Funktion:** Vorgesehene lesende Redis-Bridge für den externen KI-Stadtarchitekten auf Survival.
+- **Status:** Nur deaktivierte Config-Vorlage; Plugin, Schema und Schutzmechanismen müssen im privaten
+  Companion implementiert und geprüft werden. Details: [plugins/PaperAIBridge.md](plugins/PaperAIBridge.md).
+
 #### PlotSquared
 - **Funktion:** Plot-basiertes Claiming (Tycoon-Plots + Freebuild), Merging, Schematics
 
