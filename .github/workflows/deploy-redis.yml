@@ -42,8 +42,35 @@ jobs:
           AI_BRIDGE_REDIS_PASSWORD: ${{ secrets.AI_BRIDGE_REDIS_PASSWORD }}
           AI_BOT_REDIS_PASSWORD: ${{ secrets.AI_BOT_REDIS_PASSWORD }}
           AI_STATUS_REDIS_PASSWORD: ${{ secrets.AI_STATUS_REDIS_PASSWORD }}
+          BIND_IP: ${{ github.event.inputs.bind_ip }}
+          HOST_PORT: ${{ github.event.inputs.host_port }}
         run: |
           set -euo pipefail
+
+          python3 - <<'PY'
+          import ipaddress
+          import os
+          import sys
+
+          bind_ip = os.environ.get("BIND_IP") or "172.18.0.1"
+          try:
+              address = ipaddress.IPv4Address(bind_ip)
+          except ipaddress.AddressValueError:
+              sys.exit("::error::Redis bind_ip must be an IPv4 address")
+          if (
+              not address.is_private
+              or address.is_loopback
+              or address.is_link_local
+              or address.is_unspecified
+              or address.is_multicast
+              or address.is_reserved
+          ):
+              sys.exit("::error::Redis bind_ip must be a private, non-loopback IPv4 address")
+
+          host_port = os.environ.get("HOST_PORT") or "6380"
+          if not host_port.isdecimal() or not 1 <= int(host_port) <= 65535:
+              sys.exit("::error::Redis host_port must be between 1 and 65535")
+          PY
 
           if [ -z "${REDIS_PASSWORD:-}" ]; then
             echo "::error::Missing secret REDIS_PASSWORD"

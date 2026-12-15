@@ -71,6 +71,7 @@
 |---------------------------|-------------------------------------------------|----------------|
 | HuskSync Session-Cache    | Temporäre Daten beim Server-Wechsel             | Alle           |
 | LuckPerms-Messaging       | Live-Push von Rang-/Permission-Änderungen (Pub/Sub) | Alle       |
+| PaperAIBridge / Bot       | reservierte `festas:ai:*`-ACL-Identitäten; aktuell deaktiviert | noch nicht verbunden |
 
 **TTL (Time To Live):**
 - Session-Daten: 30 Minuten
@@ -81,7 +82,11 @@
 [`infra/redis/`](../../infra/redis/README.md) gestartet
 (`docker compose` + `redis.conf` mit injiziertem `REDIS_PASSWORD`). Der Port wird
 nur auf der internen Bridge-Adresse `172.18.0.1:6380` veröffentlicht, nicht
-öffentlich. Details siehe [`infra/redis/README.md`](../../infra/redis/README.md).
+öffentlich. LuckPerms/HuskSync behalten den passwortgeschützten Legacy-User
+`default` mit vollen Rechten; die AI-User in `users.acl` sind `off` und haben
+keine Redis-Rechte, bis tatsächliches Bridge-Protokoll und Live-Netzwerk geprüft
+sind. Ein Namespace ist keine ACL-Grenze. Details siehe
+[`infra/redis/README.md`](../../infra/redis/README.md).
 
 > **Getrennt vom Panel-Redis:** Auf dem Host läuft zusätzlich eine **native**
 > Redis-Instanz (apt + systemd) für das Pterodactyl-Panel auf `127.0.0.1:6379`.
@@ -219,7 +224,7 @@ LuckPerms verwendet eine feste Pool-Größe von **10 Verbindungen**, da es von a
 
 - **SSL/TLS:** Für MariaDB-Verbindungen ist SSL aktiviert (`useSSL: true`). Zertifikate werden über die Docker-Konfiguration bereitgestellt.
 - **Zugangsdaten:** Alle Passwörter und Benutzernamen sind in den Plugin-Konfigurationen als `CHANGE_ME`-Platzhalter hinterlegt und müssen vor dem produktiven Einsatz ersetzt werden.
-- **Netzwerk-Isolation:** MariaDB und Redis sind nur im Docker-internen Netzwerk erreichbar (172.25.0.0/16 bzw. 172.18.0.0/16). Kein externer Zugriff möglich.
+- **Netzwerk-Isolation:** MariaDB nutzt das Docker-Netz (172.25.0.0/16). Game-Redis veröffentlicht zusätzlich den Host-Port 6380 nur auf der internen Bridge-Adresse (standardmäßig 172.18.0.1); Firewall und tatsächliche Docker-/Pterodactyl-Netzmitglieder müssen geprüft sein. Kein Binding auf `0.0.0.0`.
 - **Zugangsbeschränkung:** Jeder Datenbank-Benutzer sollte nur Zugriff auf die benötigten Datenbanken erhalten (Prinzip der minimalen Berechtigung).
 - **Keine Credentials im Repository:** Zugangsdaten dürfen niemals in dieses Git-Repository committed werden.
 

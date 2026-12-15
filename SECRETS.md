@@ -43,6 +43,16 @@ optional. Getrennte, minimal berechtigte Redis-Identitäten für Bridge, Bot und
 vorsehen; keine bestehenden LuckPerms-Zugangsdaten weitergeben.
 Einrichtung und Grenzen: `docs/plugins/PaperAIBridge.md`.
 
+Der `deploy-redis`-Workflow akzeptiert optional die drei GitHub-Secrets
+`AI_BRIDGE_REDIS_PASSWORD`, `AI_BOT_REDIS_PASSWORD` und
+`AI_STATUS_REDIS_PASSWORD` gemeinsam (alle oder keines). Er schreibt nur deren
+SHA-256-ACL-Hashes in die geschützte Redis-Konfiguration; die zugehörigen ACL-User
+bleiben `off` und erhalten keine Befehlsrechte. Das ist noch keine Runtime-Env-Injection
+in Paper oder den privaten Bot und aktiviert keine AI-Verbindung. Diese Secrets erst
+setzen/rotieren, wenn die konkrete Bridge-ACL und Live-Netzwerktopologie auditiert
+wurden. Niemals geheime Werte als Workflow-Input, Kommandozeilenargument oder Log-Wert
+übertragen.
+
 ### Serverpfade
 
 - `SERVER_PATH_LOBBY`

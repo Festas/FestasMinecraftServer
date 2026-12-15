@@ -35,24 +35,32 @@ allein ist ohne diese Implementierung keine durchgesetzte Sicherheitsgarantie.
 - Reserviert: **`festas:ai:*`** für Keys und Pub/Sub-Kanäle; `festas:ai:public_status` ist
   ausschließlich für einen späteren öffentlichen Status vorgesehen. Keine Spieler- oder
   Accountdaten, Tokens, private Baupläne oder sonstige internen Daten in diesem Key ablegen.
-- Das bestehende Redis dient auch LuckPerms. Derzeit ist es passwortgeschützt und über einen
-  eingeschränkt gebundenen Host-Port erreichbar, nicht über das Website-Compose-Netz. Ein
-  Namespace ist **keine** Sicherheitsgrenze: Die bestehende Passwort-Authentifizierung allein
-  isoliert Clients nicht nach Keys oder Kanälen. Vor Anschluss ACLs und separate Benutzer mit
-  ausschließlich nötigen Redis-Kommandos, Key-Mustern und Pub/Sub-Kanälen einrichten und testen;
-  bestehendes LuckPerms-Messaging dabei nicht unterbrechen. Ohne diese Isolation nicht aktivieren.
-- Ein zusätzlicher Compose-Stack kann über ein gemeinsam genutztes, ausdrücklich als `external`
-  deklariertes Docker-Bridge-Netz Redis per Service-Alias erreichen, **wenn** Redis zusätzlich
-  diesem Netzwerk beitritt. Das Netzwerk vorher auf dem Host anlegen; bestehende Netzwerke und
-  Host-Port-Bindings für Paper/LuckPerms beibehalten. Zugriff auf dieses Netzwerk beschränken;
-  kein Port-Publishing auf allen Interfaces oder ins Internet. Alternativ ein bereits für den
-  Bot-Container erreichbares, eng gebundenes Host-Interface nutzen und Firewall/Routen prüfen.
-  `127.0.0.1` im Container ist dessen eigener Namespace, nicht automatisch der Host. Änderungen
-  erst nach Prüfung der tatsächlichen Pterodactyl-/Docker-Topologie und Redis-Konnektivität
-  aller bestehenden Clients durchführen; die Vorlage ändert keine Netzwerk-Konfiguration.
-  Redis lauscht **im Container** auf allen Interfaces; die Host-Port-Bindung und der Schutz
-  der angeschlossenen Docker-Netze sind deshalb entscheidend. Der Redis-Deploy ersetzt die
-  Compose-Datei und erstellt den Container neu: rein lokale Änderungen wären nicht dauerhaft.
+- Das bestehende Redis dient auch LuckPerms und HuskSync. Es verwendet weiter `REDIS_PASSWORD`
+  für den Legacy-ACL-Benutzer `default`, der aus Kompatibilitätsgründen volle Rechte auf Keys,
+  Kanäle und Befehle behält. Dieser Benutzer ist keine Isolation. In
+  `infra/redis/users.acl` sind `ai_bridge`, `ai_bot` und `ai_status` reserviert, aber **aus** und
+  ohne erlaubte Befehle. Der private Plugin-Code und sein echtes Redis-Protokoll liegen nicht in
+  diesem Repo. Daher werden keine Bridge-Kommandos, Key-Muster oder Pub/Sub-Kanäle geraten;
+  AI-Benutzer dürfen erst aktiviert werden, nachdem der konkrete Vertrag geprüft und mit
+  erlaubten RPC-/Snapshot-Aufrufen sowie Negativtests belegt ist. Ohne diesen Gate nicht aktivieren.
+- `infra/redis/docker-compose.redis.ai.yml` ist ein optionaler Netzwerk-Overlay. Ein zusätzlicher
+  Compose-Stack kann Redis über den Service-Alias `redis:6379` erreichen, wenn Redis einem
+  gemeinsam genutzten, ausdrücklich als `external` deklarierten Docker-Netz beitritt. Das
+  Netzwerk vorher auf dem Host anlegen und dessen tatsächliche Mitglieder prüfen. Der
+  `deploy-redis`-Workflow bindet es nur bei einem expliziten manuellen `ai_network`-Input ein;
+  Standard-Deploys und der Host-Port bleiben unverändert. Kein Port wird auf allen Interfaces
+  oder ins Internet veröffentlicht. Zugriff auf das Netzwerk einschränken.
+- Vor jeder Netzwerkänderung die tatsächliche Pterodactyl-/Wings-/Docker-Topologie sowie die
+  Redis-Konnektivität aller bestehenden Clients prüfen; ein Compose-`external`-Netz allein
+  beweist keine Isolation. `127.0.0.1` im Container ist dessen eigener Namespace und nicht
+  automatisch der Host. Redis lauscht im Container auf allen Interfaces; Host-Port-Bindung,
+  Firewall und Netzwerkteilnehmer sind entscheidend. Der Redis-Deploy ersetzt den Container,
+  daher bleiben rein lokale Compose-Anpassungen nicht dauerhaft.
+- Der Redis-Deploy akzeptiert optional getrennte GitHub-Secrets `AI_BRIDGE_REDIS_PASSWORD`,
+  `AI_BOT_REDIS_PASSWORD` und `AI_STATUS_REDIS_PASSWORD`, rendert nur deren SHA-256-ACL-Hashes
+  und hält alle drei reservierten AI-Benutzer trotzdem deaktiviert. Das injiziert keine
+  Umgebungsvariablen in Paper oder den privaten Bot. Runtime-Secret-Injection und tatsächliche
+  Netzwerkparameter müssen erst nach dem Live-Topologie- und Protokoll-Audit eingerichtet werden.
 - `PAPER_AI_BRIDGE_REDIS_HOST`, `PAPER_AI_BRIDGE_REDIS_PORT`,
   `PAPER_AI_BRIDGE_REDIS_USERNAME` und `PAPER_AI_BRIDGE_REDIS_PASSWORD` sind **vorgeschlagene
   Env-Namen**, keine bereits eingerichtete Injection. Das Paper-Service-Environment muss sie
@@ -109,6 +117,37 @@ Statusdatei in das bestehende Datenverzeichnis schreiben. Fehlende, fehlerhafte 
 Daten als nicht verfügbar kennzeichnen; keine Rohdaten, Secrets, Fehlerdetails oder HTML
 durchreichen. Website-Ausgabe als Text behandeln. Redis bleibt für die Website selbst unzugänglich;
 Frontend und Exporter werden hier noch nicht geändert.
+
+## Migration und Integrations-Gate
+
+1. Vor dem Anschluss Docker-Netze, Pterodactyl/Wings-Routen, Host-Firewall und alle bestehenden
+   LuckPerms-/HuskSync-Clients live inventarisieren. Dieses Repo enthält keinen Live-Zugang und
+   keine Compose-Datei des privaten AI-Stacks.
+2. Den realen Bridge-Quellcode/Protokollvertrag vom privaten Plugin-Owner beziehen: exakte
+   Request-/Response-Keys, Pub/Sub-Kanäle (falls verwendet), Redis-Befehle, TTLs und Fehlerpfade.
+   Daraus separate minimale ACLs je Bridge/Bot/Exporter ableiten. Keine `+@all`, Admin-Befehle,
+   Fremd-Key-Muster oder unnötigen Kanäle erlauben.
+3. Die isolierten ACL-Tests unter `infra/redis/tests/` ausführen und um erlaubte RPC-/Snapshot-
+   sowie verbotene Fremd-Key-/Admin-/Kanal-Fälle für genau diesen Vertrag ergänzen. Zuerst gegen
+   einen Test-Redis und ein nicht-produktives privates Netzwerk testen.
+4. Credentials ausschließlich als getrennte GitHub-/Laufzeit-Secrets bereitstellen und im
+   Deployment niemals ausgeben. Die bestehende Pipeline injiziert bislang nur ACL-Hashes auf
+   Redis; Paper-/Bot-Prozess-Environment ist noch nicht angebunden. Der private Stack darf nicht
+   mit LuckPerms-Zugangsdaten konfiguriert werden.
+5. Für Migration Wartungsfenster wählen: Redis wird vom Workflow neu erstellt, daher kurzzeitige
+   Reconnects für bestehende Clients einkalkulieren. Danach Legacy-PING, LuckPerms-Messaging und
+   HuskSync-Wechsel prüfen, erst dann AI-Clients starten.
+6. Rollback: AI-Clients stoppen, `ai_network` beim Redis-Deploy leer lassen und bei einer später
+   aktivierten ACL die letzte bekannte Legacy-kompatible ACL wiederherstellen. Keine Keys löschen,
+   kein `FLUSH*`; Redis-Host-Port und persistentes `redis-data` bleiben erhalten.
+7. Rotation: getrennte AI-Secrets gemeinsam aktualisieren und den Redis-Deploy mit bestätigtem
+   Netzwerknamen ausführen; Hashes bleiben in der geschützten Redis-Konfiguration, Werte nicht in
+   Logs. Anschließend die jeweiligen Paper-/Bot-Runtime-Secrets aktualisieren und neu laden.
+   Solange die Benutzer `off` sind, ist eine Rotation kein Freigabe- oder Aktivierungsschritt.
+
+**Integrations-Gate:** Kein Live-Zugang zur tatsächlichen Pterodactyl-/Compose-Topologie und kein
+Bridge-Protokoll liegt in diesem öffentlichen Repo vor. Die AI-ACLs bleiben daher fail-closed;
+Produktivaktivierung wurde weder vorgenommen noch ausgelöst.
 
 ## Referenzen
 

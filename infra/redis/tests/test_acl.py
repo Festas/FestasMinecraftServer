@@ -100,6 +100,11 @@ class RedisACLTests(unittest.TestCase):
             self._redis("GET", "legacy:test", auth=True).stdout.strip(),
             "ok",
         )
+        self.assertEqual(
+            self._redis("PUBLISH", "legacy:messaging:test", "update", auth=True)
+            .stdout.strip(),
+            "0",
+        )
 
     def test_reserved_ai_users_cannot_use_rpc_keys_admin_or_pubsub(self):
         for user in ("ai_bridge", "ai_bot", "ai_status"):
@@ -108,6 +113,7 @@ class RedisACLTests(unittest.TestCase):
                 ("GET", "unrelated:key"),
                 ("CONFIG", "GET", "*"),
                 ("PUBLISH", "festas:ai:rpc", "message"),
+                ("SUBSCRIBE", "festas:ai:rpc"),
             ):
                 with self.subTest(user=user, command=command):
                     result = self._redis(
@@ -124,6 +130,7 @@ class RedisACLTests(unittest.TestCase):
         }
         passwords["REDIS_PASSWORD"] = TEST_PASSWORD
         rendered = render_acl(ACL_FILE.read_text(), passwords)
+        self.assertNotIn(TEST_PASSWORD, rendered)
         for user, env_name in PASSWORDS.items():
             self.assertIn(f"user {user} off resetkeys resetchannels -@all #", rendered)
             self.assertNotIn(passwords[env_name], rendered)
