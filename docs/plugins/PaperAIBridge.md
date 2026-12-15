@@ -58,7 +58,8 @@ allein ist ohne diese Implementierung keine durchgesetzte Sicherheitsgarantie.
   daher bleiben rein lokale Compose-Anpassungen nicht dauerhaft.
 - Der Redis-Deploy akzeptiert optional getrennte GitHub-Secrets `AI_BRIDGE_REDIS_PASSWORD`,
   `AI_BOT_REDIS_PASSWORD` und `AI_STATUS_REDIS_PASSWORD`, rendert nur deren SHA-256-ACL-Hashes
-  und hält alle drei reservierten AI-Benutzer trotzdem deaktiviert. Das injiziert keine
+  (64 kleingeschriebene Hex-Zeichen aus jeweils 32 zufälligen Bytes) und hält alle drei
+  reservierten AI-Benutzer trotzdem deaktiviert. Das injiziert keine
   Umgebungsvariablen in Paper oder den privaten Bot. Runtime-Secret-Injection und tatsächliche
   Netzwerkparameter müssen erst nach dem Live-Topologie- und Protokoll-Audit eingerichtet werden.
 - `PAPER_AI_BRIDGE_REDIS_HOST`, `PAPER_AI_BRIDGE_REDIS_PORT`,

@@ -51,7 +51,10 @@ bleiben `off` und erhalten keine Befehlsrechte. Das ist noch keine Runtime-Env-I
 in Paper oder den privaten Bot und aktiviert keine AI-Verbindung. Diese Secrets erst
 setzen/rotieren, wenn die konkrete Bridge-ACL und Live-Netzwerktopologie auditiert
 wurden. Niemals geheime Werte als Workflow-Input, Kommandozeilenargument oder Log-Wert
-übertragen.
+übertragen. AI-Passwörter müssen unabhängig voneinander und je 64 kleingeschriebene
+Hex-Zeichen (32 CSPRNG-Bytes) sein, z. B. erzeugt mit `openssl rand -hex 32`; Redis
+ACL-Dateien unterstützen nur SHA-256-Verifier. Das bestehende `REDIS_PASSWORD` bleibt
+unverändert und wird weiterhin in `redis.conf` sowie als passender ACL-Verifier injiziert.
 
 ### Serverpfade
 

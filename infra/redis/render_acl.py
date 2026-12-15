@@ -21,6 +21,7 @@ def render_acl(template, environ):
     default_line = "user default reset on __REDIS_PASSWORD_HASH__ ~* &* +@all"
     if template.count(default_line) != 1:
         raise ValueError("Expected exactly one default ACL password template")
+    # Redis ACL password verifiers support only SHA-256 hashes.
     rendered = template.replace(
         default_line,
         default_line.replace(
@@ -32,6 +33,12 @@ def render_acl(template, environ):
     values = {user: environ.get(name, "") for user, name in PASSWORDS.items()}
     if any(values.values()) and not all(values.values()):
         raise ValueError("Provide all AI Redis passwords or none")
+    if any(
+        len(password) != 64 or any(char not in "0123456789abcdef" for char in password)
+        for password in values.values()
+        if password
+    ):
+        raise ValueError("AI Redis passwords must be 64 lowercase hexadecimal characters")
 
     for user, password in values.items():
         if not password:

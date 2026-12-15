@@ -30,9 +30,10 @@ The workflow:
 
 1. Injects `REDIS_PASSWORD` into `redis.conf` and renders its ACL hash. Optional
    `AI_BRIDGE_REDIS_PASSWORD`, `AI_BOT_REDIS_PASSWORD`, and
-   `AI_STATUS_REDIS_PASSWORD` secrets must be set together; they are stored as
-   ACL hashes only. The AI users remain disabled regardless of whether secrets
-   are present.
+   `AI_STATUS_REDIS_PASSWORD` secrets must be set together as independent
+   64-character lowercase hex values generated from 32 random bytes; they are
+   stored as ACL hashes only. The AI users remain disabled regardless of
+   whether secrets are present.
 2. Copies the config, ACL, and Compose files to `~/festas-redis`. The directory
    is locked down to mode `700`, so the ACL hashes stay private to the deploy
    user (files are mode `644` so the in-container `redis` user can read them).

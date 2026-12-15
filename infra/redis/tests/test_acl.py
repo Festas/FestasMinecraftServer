@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Isolated Redis ACL regression tests; run with python3 -m unittest discover -s infra/redis/tests."""
 
+import hashlib
 import subprocess
 import sys
 import tempfile
@@ -14,7 +15,8 @@ ACL_FILE = ROOT / "infra/redis/users.acl"
 IMAGE = "redis:7.4-alpine"
 TEST_PASSWORD = "redis-acl-test-only"
 AI_TEST_PASSWORDS = {
-    user: f"test-secret-for-{user}" for user in ("ai_bridge", "ai_bot", "ai_status")
+    user: hashlib.sha256(f"test-secret-for-{user}".encode()).hexdigest()
+    for user in ("ai_bridge", "ai_bot", "ai_status")
 }
 sys.path.insert(0, str(ROOT / "infra/redis"))
 from render_acl import PASSWORDS, render_acl  # noqa: E402
@@ -125,7 +127,7 @@ class RedisACLTests(unittest.TestCase):
 
     def test_password_hashes_are_injected_without_enabling_users(self):
         passwords = {
-            env_name: f"test-secret-for-{user}"
+            env_name: AI_TEST_PASSWORDS[user]
             for user, env_name in PASSWORDS.items()
         }
         passwords["REDIS_PASSWORD"] = TEST_PASSWORD
@@ -140,6 +142,14 @@ class RedisACLTests(unittest.TestCase):
                 {
                     "REDIS_PASSWORD": TEST_PASSWORD,
                     next(iter(PASSWORDS.values())): "partial",
+                },
+            )
+        with self.assertRaisesRegex(ValueError, "64 lowercase hexadecimal"):
+            render_acl(
+                ACL_FILE.read_text(),
+                {
+                    "REDIS_PASSWORD": TEST_PASSWORD,
+                    **{name: "too-short" for name in PASSWORDS.values()},
                 },
             )
 
