@@ -1,0 +1,4 @@
+user default reset on __REDIS_PASSWORD_HASH__ ~* &* +@all
+user ai_bridge off resetkeys resetchannels -@all
+user ai_bot off resetkeys resetchannels -@all
+user ai_status off resetkeys resetchannels -@all

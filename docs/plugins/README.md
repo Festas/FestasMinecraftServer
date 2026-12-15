@@ -175,6 +175,7 @@ zur Laufzeit. Details: [`SECRETS.md`](../../SECRETS.md).
 | `__PLAN_DB_HOST/PORT/USER/PASSWORD/DATABASE__` | `PLAN_DB_ENV` | `<server>/plugins/Plan/config.yml`, `proxy/plugins/plan/config.yml` | `deploy-<server>.yml`, `deploy-proxy.yml` |
 | `__CMI_{SURVIVAL,MINING,SKYBLOCK}_DB_USER/PASSWORD__` | `CMI_*_DB_ENV` | `<server>/plugins/CMI/Settings/DataBaseInfo.yml` | `deploy-survival/rpg/skyblock.yml` |
 | `__REDIS_PASSWORD__` | `REDIS_PASSWORD` | `<server>/plugins/LuckPerms/config.yml` (Messaging) | `deploy-<server>.yml`, `deploy-redis.yml` |
+| AI Redis password secrets (`AI_BRIDGE_REDIS_PASSWORD`, `AI_BOT_REDIS_PASSWORD`, `AI_STATUS_REDIS_PASSWORD`) | Optional GitHub Secrets, all-or-none | `infra/redis/users.acl` (SHA-256 hashes only; users remain disabled) | `deploy-redis.yml` |
 | `__VELOCITY_FORWARDING_SECRET__` | `VELOCITY_FORWARDING_SECRET` | `<server>/config/paper-global.yml` (`velocity.secret`) | `sync-server-configs.yml` |
 | `__XPRISON_DASHBOARD_USER/PASSWORD/JWT_SECRET__` | `XPRISON_DASHBOARD_ENV` | `rpg/plugins/X-Prison/addons/Dashboard/config.yml` | `deploy-rpg.yml` |
 | `__XPRIVATEMINES_DASHBOARD_USER/PASSWORD/JWT_SECRET__` | `XPRIVATEMINES_DASHBOARD_ENV` | `rpg/plugins/XPrivateMines/addons/Dashboard/config.yml` | `deploy-rpg.yml` |
@@ -187,7 +188,9 @@ zur Laufzeit. Details: [`SECRETS.md`](../../SECRETS.md).
 - „dormant" = Platzhalter/Default existiert, das Backend ist aber deaktiviert (z. B. HSQLDB/File aktiv
   statt MySQL). Nicht aktivieren, ohne die DB bereitzustellen.
 - PaperAIBridge verwendet eine **deaktivierte, vorgeschlagene** Env-basierte Vorlage; die dortigen
-  Variablen werden von diesen Deploy-Workflows noch nicht injiziert. Details: [PaperAIBridge.md](PaperAIBridge.md).
+  Paper-/Bot-Laufzeitvariablen werden von diesen Deploy-Workflows noch nicht injiziert. Der
+  Redis-Workflow kann nur optionale ACL-Passwort-Hashes aus getrennten Secrets rendern; die AI-ACLs
+  bleiben aus. Details: [PaperAIBridge.md](PaperAIBridge.md).
 
 ---
 

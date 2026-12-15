@@ -16,6 +16,10 @@ on:
         description: 'Host port to publish Redis on (default 6380; keep off 6379 = native Panel Redis)'
         required: false
         default: '6380'
+      ai_network:
+        description: 'Optional pre-existing private Docker network; verify membership before use'
+        required: false
+        default: ''
 
 concurrency:
   group: deploy-redis
@@ -35,8 +39,38 @@ jobs:
       - name: Stage config and inject Redis password
         env:
           REDIS_PASSWORD: ${{ secrets.REDIS_PASSWORD }}
+          AI_BRIDGE_REDIS_PASSWORD: ${{ secrets.AI_BRIDGE_REDIS_PASSWORD }}
+          AI_BOT_REDIS_PASSWORD: ${{ secrets.AI_BOT_REDIS_PASSWORD }}
+          AI_STATUS_REDIS_PASSWORD: ${{ secrets.AI_STATUS_REDIS_PASSWORD }}
+          BIND_IP: ${{ github.event.inputs.bind_ip }}
+          HOST_PORT: ${{ github.event.inputs.host_port }}
         run: |
           set -euo pipefail
+
+          python3 - <<'PY'
+          import ipaddress
+          import os
+          import sys
+
+          bind_ip = os.environ.get("BIND_IP") or "172.18.0.1"
+          try:
+              address = ipaddress.IPv4Address(bind_ip)
+          except ipaddress.AddressValueError:
+              sys.exit("::error::Redis bind_ip must be an IPv4 address")
+          if (
+              not address.is_private
+              or address.is_loopback
+              or address.is_link_local
+              or address.is_unspecified
+              or address.is_multicast
+              or address.is_reserved
+          ):
+              sys.exit("::error::Redis bind_ip must be a private, non-loopback IPv4 address")
+
+          host_port = os.environ.get("HOST_PORT") or "6380"
+          if not host_port.isdecimal() or not 1 <= int(host_port) <= 65535:
+              sys.exit("::error::Redis host_port must be between 1 and 65535")
+          PY
 
           if [ -z "${REDIS_PASSWORD:-}" ]; then
             echo "::error::Missing secret REDIS_PASSWORD"
@@ -54,7 +88,10 @@ jobs:
           umask 077
           mkdir -p staging
           cp infra/redis/docker-compose.redis.yml staging/
+          cp infra/redis/docker-compose.redis.ai.yml staging/
           cp infra/redis/redis.conf staging/
+          cp infra/redis/users.acl staging/
+          python3 infra/redis/render_acl.py staging/users.acl
 
           python3 - <<'PY'
           from pathlib import Path
@@ -83,11 +120,12 @@ jobs:
         env:
           BIND_IP: ${{ github.event.inputs.bind_ip }}
           HOST_PORT: ${{ github.event.inputs.host_port }}
+          AI_REDIS_NETWORK: ${{ github.event.inputs.ai_network }}
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
-          envs: BIND_IP,HOST_PORT
+          envs: BIND_IP,HOST_PORT,AI_REDIS_NETWORK
           script: |
             set -euo pipefail
             trap 'rc=$?; echo "✗ ERROR (exit=$rc) at line ${LINENO}: ${BASH_COMMAND}" >&2; exit "$rc"' ERR
@@ -108,6 +146,8 @@ jobs:
             echo "[2/6] Installing config..."
             install -m 644 "$SRC/redis.conf" "$APP/redis.conf"
             install -m 644 "$SRC/docker-compose.redis.yml" "$APP/docker-compose.redis.yml"
+            install -m 644 "$SRC/docker-compose.redis.ai.yml" "$APP/docker-compose.redis.ai.yml"
+            install -m 644 "$SRC/users.acl" "$APP/users.acl"
             # Host port 6380 keeps this instance off 6379 (native Panel Redis).
             {
               printf 'REDIS_BIND_IP=%s\n' "${BIND_IP:-172.18.0.1}"
@@ -117,13 +157,26 @@ jobs:
 
             echo "[3/6] Pulling image..."
             cd "$APP"
-            docker compose -f docker-compose.redis.yml pull
+            COMPOSE_ARGS=(-f docker-compose.redis.yml)
+            if [ -n "${AI_REDIS_NETWORK:-}" ]; then
+              if ! printf '%s' "$AI_REDIS_NETWORK" | grep -qE '^[A-Za-z0-9][A-Za-z0-9_.-]*$'; then
+                echo "::error::Invalid AI network name"
+                exit 1
+              fi
+              if ! docker network inspect "$AI_REDIS_NETWORK" >/dev/null 2>&1; then
+                echo "::error::The requested AI network does not exist on the host"
+                exit 1
+              fi
+              export AI_REDIS_NETWORK
+              COMPOSE_ARGS+=(-f docker-compose.redis.ai.yml)
+            fi
+            docker compose "${COMPOSE_ARGS[@]}" pull
 
             echo "[4/6] Cleaning up any previous stack/container..."
             # Bring the current compose stack down so a changed port/config is
             # applied cleanly. No -v is passed, so the ./redis-data bind mount
             # (RDB snapshots) is left untouched and the data survives.
-            docker compose -f docker-compose.redis.yml down --remove-orphans || true
+            docker compose "${COMPOSE_ARGS[@]}" down --remove-orphans || true
             # Belt and braces: a container may linger under the fixed name if it
             # was created by an older compose project/config (e.g. the previous
             # 6379 layout). `down` would not recognise it as part of this project
@@ -137,7 +190,7 @@ jobs:
             # redis.conf and any port/config change; --remove-orphans keeps the
             # project clean. A freshly created container reads the bind-mounted
             # redis.conf on startup, so no extra restart/reload is needed.
-            docker compose -f docker-compose.redis.yml up -d --force-recreate --remove-orphans
+            docker compose "${COMPOSE_ARGS[@]}" up -d --force-recreate --remove-orphans
 
             echo "[6/6] Waiting for healthy status..."
             for i in $(seq 1 30); do
@@ -154,7 +207,7 @@ jobs:
               sleep 2
             done
 
-            docker compose -f docker-compose.redis.yml ps
+            docker compose "${COMPOSE_ARGS[@]}" ps
 
       - name: Show failure logs
         if: failure()

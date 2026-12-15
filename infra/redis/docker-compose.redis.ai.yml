@@ -1,0 +1,13 @@
+# Optional private-network overlay. Use only after verifying the external
+# network's membership and the Pterodactyl/Docker topology.
+services:
+  redis:
+    networks:
+      ai-bridge:
+        aliases:
+          - redis
+
+networks:
+  ai-bridge:
+    name: ${AI_REDIS_NETWORK:?Set AI_REDIS_NETWORK after topology validation}
+    external: true
