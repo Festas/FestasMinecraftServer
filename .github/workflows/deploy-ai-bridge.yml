@@ -136,10 +136,11 @@ jobs:
             # Same host as the verified AI production environment (run 49836394815).
             pin='SHA256:Ga+pC0fnY45uv4M/XYubolqzH4FgJrEmDl1pljgSlZU'
             ssh-keyscan -T 10 "$SSH_HOST" > "$dir/candidates" 2>/dev/null
-            while IFS= read -r key; do
-              fingerprint=$(ssh-keygen -lf - <<< "$key" | awk '{print $2}')
+            while read -r host algorithm blob extra; do
+              [[ "$host" == "$SSH_HOST" && -n "$blob" && -z "$extra" ]] || continue
+              fingerprint=$(printf '%s %s\n' "$algorithm" "$blob" | ssh-keygen -lf - | awk '{print $2}') || continue
               if [[ "$fingerprint" == "$pin" ]]; then
-                printf '%s\n' "$key" > "$dir/hosts"
+                printf '%s %s %s\n' "$host" "$algorithm" "$blob" > "$dir/hosts"
                 break
               fi
             done < "$dir/candidates"
