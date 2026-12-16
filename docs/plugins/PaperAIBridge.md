@@ -29,6 +29,9 @@ Unklare oder fehlende Schutzdaten werden immer als `unknown` gemeldet (fail-clos
   Plugin aus einem Commit von `Festas/FestasAIArchitect`, prüft SHA-256, sichert eine vorhandene JAR
   nach `plugins/FestasAIBridge/jar-backups/`, stellt Updates in `plugins/update/` bereit und schreibt `INSTALLED_VERSION`. Aktiv ab dem nächsten
   Survival-Neustart (täglich 03:55 Europe/Berlin). Der normale Survival-Deploy schließt JARs aus.
+  `diagnose` meldet Status und Grenzen der laufenden Bridge. Bei versehentlich vergebenem OP
+  entzieht `diagnose` zusammen mit `remove_bot_op` dem dedizierten Bot den OP-Status live,
+  ohne Survival neu zu starten. Die Bridge akzeptiert absichtlich keine Operator-Konten.
 
 ## Storage, Netzwerk & Secrets
 
