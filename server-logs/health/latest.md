@@ -2,29 +2,33 @@
 
 _Automatisch erzeugt von `tools/server-maintenance/festas-maintenance.sh`._
 
-**Gesamtstatus:** 🟡 **WARNUNG** · erstellt 2026-12-09 02:04:02 UTC · Host `festas-builds`
+**Gesamtstatus:** 🔴 **KRITISCH** · erstellt 2026-12-16 02:03:15 UTC · Host `festas-builds`
 
 | Kennzahl | Wert |
 |---|---|
 | Festplatte `/` | 37 % belegt |
-| RAM | 7 % belegt |
-| Paket-Updates offen | 9 |
-| Fehlgeschlagene Dienste | 4 |
+| RAM | 80 % belegt |
+| Paket-Updates offen | 1 |
+| Fehlgeschlagene Dienste | 0 |
 | Modus dieses Laufs | `full` |
-| Trend | Seit letztem Lauf: -12MB auf `/`. |
+| Trend | Seit letztem Lauf: +1.5GB auf `/`. |
 
 **Wichtigste Befunde:**
 
-- 🟡 4 fehlgeschlagene systemd-Unit(s).
-- 🟡 Viele fehlgeschlagene Logins (11224) – Brute-Force? fail2ban prüfen.
-- 🟡 5 sicherheitsrelevante Updates ausstehend.
+- 🔴 In 7 Tagen 9 OOM-Killer-Ereignisse – RAM/Limits prüfen.
+- 🟡 Container in Restart-/Fehler-Zustand – Logs prüfen.
+- 🟡 RAM-Auslastung 80 % (Schwelle 80 %).
+- 🟡 Interner Dienst 'Plan Analytics' (Port 8804) ist laut Host-Status öffentlich freigegeben – dokumentiert ist nur Reverse-Proxy/Loopback.
+- 🟡 Interner Dienst 'BlueMap Survival' (Port 8102) bindet auf allen Interfaces – dokumentiert ist nur Reverse-Proxy/Loopback.
+- 🟡 Viele fehlgeschlagene Logins (9881) – Brute-Force? fail2ban prüfen.
+- 🟡 1 sicherheitsrelevante Updates ausstehend.
 
 **Empfehlungen (Optimierungspotenzial):**
 
 - Alte Kernel/Pakete entfernen (`apt-get -y autoremove --purge`).
-- Fehlgeschlagene Dienste untersuchen (`systemctl --failed`).
+- Port 8804 (Plan Analytics) in UFW schließen oder nur nach `127.0.0.1` veröffentlichen.
+- Port 8102 (BlueMap Survival) nur nach `127.0.0.1` veröffentlichen; falls bewusst breiter gebunden, Host-Firewall/UFW explizit prüfen.
 - Paket-Updates einspielen (Modus `maintain`/`full`).
-- Host-Reboot einplanen (Kernel/Bibliotheks-Updates aktivieren).
 
 
 ## 🖥️ System-Übersicht
@@ -33,11 +37,11 @@ _Automatisch erzeugt von `tools/server-maintenance/festas-maintenance.sh`._
 |---|---|
 | Host | `festas-builds` |
 | OS | Ubuntu 24.04.5 LTS |
-| Kernel | Linux 6.8.0-138-generic |
+| Kernel | Linux 6.8.0-155-generic |
 | Virtualisierung | kvm |
 | CPU-Kerne | 8 |
-| Load (1/5/15) | 0.00, 0.03, 0.00 |
-| Uptime | up 15 weeks, 3 days, 13 hours, 52 minutes |
+| Load (1/5/15) | 0.18, 0.22, 0.22 |
+| Uptime | up 16 hours, 3 minutes |
 
 ## 💾 Speicherplatz
 
@@ -46,14 +50,17 @@ _Automatisch erzeugt von `tools/server-maintenance/festas-maintenance.sh`._
 
 ```
 Filesystem     Type     Size  Used Avail Use% Mounted on
-/dev/sda1      ext4     301G  105G  184G  37% /
+/dev/sda1      ext4     301G  106G  182G  37% /
 /dev/sda15     vfat     253M  146K  252M   1% /boot/efi
-overlay        overlay  301G  105G  184G  37% /var/lib/docker/rootfs/overlayfs/771e0c9552f3dbab7f47f8346da6b40a01dd19b17396f27cfd440dc97b3cf08b
-overlay        overlay  301G  105G  184G  37% /var/lib/docker/rootfs/overlayfs/be941dded444bd4725031331a62c51031e6db968ff912aba8bf37de8f96fad7c
-overlay        overlay  301G  105G  184G  37% /var/lib/docker/rootfs/overlayfs/bfd613e2007d272beb2a8e1fb4a168746000f1cb438506596ae69ec24bb72430
-overlay        overlay  301G  105G  184G  37% /var/lib/docker/rootfs/overlayfs/8bc34fa36ea89c3c48b356664294fa89e9dff02d6da84231354276e6e1ee783b
+overlay        overlay  301G  106G  182G  37% /var/lib/docker/rootfs/overlayfs/cef7a6697e1ba171f98222fc5da596017c4c485afea45a89027f536e185820c7
+overlay        overlay  301G  106G  182G  37% /var/lib/docker/rootfs/overlayfs/771e0c9552f3dbab7f47f8346da6b40a01dd19b17396f27cfd440dc97b3cf08b
+overlay        overlay  301G  106G  182G  37% /var/lib/docker/rootfs/overlayfs/8bc34fa36ea89c3c48b356664294fa89e9dff02d6da84231354276e6e1ee783b
+overlay        overlay  301G  106G  182G  37% /var/lib/docker/rootfs/overlayfs/898ac8616e791630baf80873a13bc758ddbf59a599a69efaa18e3fb51140aff5
+overlay        overlay  301G  106G  182G  37% /var/lib/docker/rootfs/overlayfs/86bafecd0a19af1cacf4a2269ee55a93d3d7141022c4da53519f9ee7bf7a6fd9
+overlay        overlay  301G  106G  182G  37% /var/lib/docker/rootfs/overlayfs/c0309592ed9bad4dcbb8be821a30974b7efcc92cd4dd45aeb2b44e867b4f0247
+overlay        overlay  301G  106G  182G  37% /var/lib/docker/rootfs/overlayfs/511608cedba404a04f0944da367c5b7c8cc0426c4fd7deebd4cce1a2d6a6932b
 ```
-**Root (`/`):** 105GB / 301GB belegt (37 %), frei: 184GB.
+**Root (`/`):** 106GB / 301GB belegt (37 %), frei: 182GB.
 **Inodes (`/`):** 6 % belegt.
 
 ### Größte Verzeichnisse unter / (eine Ebene)
@@ -84,7 +91,7 @@ overlay        overlay  301G  105G  184G  37% /var/lib/docker/rootfs/overlayfs/8
 | Tmp | `/tmp` | 0B |
 | Home | `/home` | 0B |
 
-**Alte Kernel installiert:** 1 (aktiv: `6.8.0-138-generic`) → `apt-get autoremove` gibt Platz frei.
+**Alte Kernel installiert:** 1 (aktiv: `6.8.0-155-generic`) → `apt-get autoremove` gibt Platz frei.
 
 ## 🐳 Docker & Container
 
@@ -93,25 +100,36 @@ overlay        overlay  301G  105G  184G  37% /var/lib/docker/rootfs/overlayfs/8
 
 ```
 TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
-Images          5         4         1.36GB    822.2MB (60%)
-Containers      4         4         213kB     0B (0%)
+Images          6         6         2.619GB   0B (0%)
+Containers      10        7         237.6kB   12.29kB (5%)
 Local Volumes   7         0         2.863GB   2.863GB (100%)
 Build Cache     9         0         310.6MB   0B
 ```
 
-Wiedergewinnbar laut Docker: **822.2MB (60%)**.
+Wiedergewinnbar laut Docker: **0B (0%)**.
 
 ### Container-Status
 
 ```
-NAMES             STATUS                 SIZE
-cosmic-survivor   Up 2 weeks (healthy)   81.9kB (virtual 53.3MB)
-minecraft-web     Up 2 weeks (healthy)   81.9kB (virtual 68.5MB)
-fire-simulator    Up 2 weeks             24.6kB (virtual 233MB)
-festas-redis      Up 2 weeks (healthy)   24.6kB (virtual 41.1MB)
+NAMES                                  STATUS                      SIZE
+festas-redis                           Up 2 hours (healthy)        24.6kB (virtual 41.6MB)
+b50e2f8c-440f-4910-8f00-29577afbc455   Up 10 hours                 4.1kB (virtual 614MB)
+cfb531d8-3843-4bff-a8d5-b534aa58fc92   Up 11 hours                 4.1kB (virtual 614MB)
+39a0762a-9e53-4b5b-8810-2bf63410800d   Up 11 hours                 4.1kB (virtual 614MB)
+8f7bfcb0-17ec-465f-93c2-86a29695bfa6   Created                     4.1kB (virtual 905MB)
+0af91553-d5ef-42fc-9ed1-97daaf3c4d70   Exited (137) 15 hours ago   4.1kB (virtual 614MB)
+80c1457a-55b2-4671-82a8-60063041558b   Exited (0) 15 hours ago     4.1kB (virtual 614MB)
+cosmic-survivor                        Up 16 hours (healthy)       81.9kB (virtual 53.1MB)
+minecraft-web                          Up 16 hours (healthy)       81.9kB (virtual 68.5MB)
+fire-simulator                         Up 16 hours                 24.6kB (virtual 233MB)
 ```
 
-Container: **4/4** laufend, **0** ungesund.
+Container: **7/10** laufend, **0** ungesund.
+
+**Auffällige Container (Restarting/Exited≠0):**
+```
+0af91553-d5ef-42fc-9ed1-97daaf3c4d70 Exited (137) 15 hours ago
+```
 
 ## 🪶 Pterodactyl / Wings
 
@@ -139,63 +157,58 @@ Wings-Dienst: **aktiv**.
 
 ```
                total        used        free      shared  buff/cache   available
-Mem:            15Gi       1.2Gi       9.3Gi        38Mi       5.2Gi        14Gi
-Swap:          2.0Gi        12Mi       2.0Gi
+Mem:            15Gi        12Gi       284Mi        55Mi       3.1Gi       3.0Gi
+Swap:          2.0Gi        14Mi       2.0Gi
 ```
 
-**RAM-Auslastung:** 7 % belegt.
+**RAM-Auslastung:** 80 % belegt.
 **Swap:** 0 % belegt.
 
 ### Top 15 Prozesse nach RAM (RSS)
 
 ```
     PID    PPID USER       RSS %MEM %CPU COMMAND
-2222877       1 mysql    138316  0.8 0.0 mariadbd
-3668362       1 root     120732  0.7 0.1 dockerd
-3668775 3668666 fire     111772  0.6 0.0 next-server (v
-2201092       1 root     73320  0.4  0.2 containerd
-2222957       1 root     57964  0.3  0.1 fail2ban-server
-2222728       1 root     55988  0.3  0.0 systemd-journal
-2223359 2223356 www-data 48392  0.3  0.0 php-fpm8.3
-3669043       1 root     38724  0.2  0.0 wings
-2223356       1 root     37784  0.2  0.0 php-fpm8.3
-2223368       1 postgres 31604  0.1  0.0 postgres
-2222730       1 root     27332  0.1  0.0 multipathd
-2223360 2223356 www-data 15276  0.0  0.0 php-fpm8.3
-2219190 1600451 www-data 15220  0.0  0.0 nginx
-2219191 1600451 www-data 15156  0.0  0.0 nginx
-2219197 1600451 www-data 15156  0.0  0.0 nginx
+  70836   70809 pteroda+ 8326416 52.0 6.0 java
+  70370   70345 pteroda+ 2264460 14.1 3.9 java
+  72042   72017 pteroda+ 691056  4.3 4.0 java
+   1169       1 mysql    425168  2.6 0.4 mariadbd
+   1193       1 root     83512  0.5  0.7 dockerd
+  11479       1 www-data 75336  0.4  0.0 php
+   1762    1668 fire     68616  0.4  0.0 next-server (v
+  68761   68748 www-data 59792  0.3  0.0 php-fpm8.3
+  71501   68748 www-data 59228  0.3  0.0 php-fpm8.3
+  70110   68748 www-data 58288  0.3  0.0 php-fpm8.3
+   1015       1 root     48252  0.3  0.6 containerd
+  33939       1 root     47972  0.3  0.0 fail2ban-server
+   7748       1 root     44836  0.2  0.0 snapd
+    398       1 root     41228  0.2  0.0 systemd-journal
+  68748       1 root     37660  0.2  0.0 php-fpm8.3
 ```
 
 ### Top 10 Prozesse nach CPU
 
 ```
     PID USER     %CPU %MEM COMMAND
-2390499 root      100  0.0 ps
-2390021 root      4.3  0.0 bash
-2389820 root      1.2  0.0 systemd
-2389813 root      0.7  0.0 sshd
-3668792 pteroda+  0.6  0.0 redis-server
-2389959 root      0.5  0.0 sshd
-2222726 redis     0.2  0.0 redis-server
-2201092 root      0.2  0.4 containerd
-3668362 root      0.1  0.7 dockerd
-2222957 root      0.1  0.3 fail2ban-server
+  70836 pteroda+  6.0 52.0 java
+  67336 root      4.3  0.2 wings
+  72042 pteroda+  4.0  4.3 java
+  70370 pteroda+  3.9 14.1 java
+ 172830 root      1.9  0.0 bash
+   1193 root      0.7  0.5 dockerd
+ 156670 pteroda+  0.6  0.0 redis-server
+   1015 root      0.6  0.3 containerd
+   1169 mysql     0.4  2.6 mariadbd
+ 172750 root      0.3  0.0 sshd
 ```
 
-**OOM-Ereignisse (7 Tage):** 0.
+**OOM-Ereignisse (7 Tage):** 9.
 
 ## 🩺 Dienste & Health
 
 
 ### Fehlgeschlagene Units
 
-```
-● economy-export.service      loaded failed failed Export the per-server richest-players board (CMI balance + LuckPerms rank) into economy.json
-● leaderboard-export.service  loaded failed failed Export the player leaderboard (playtime + LuckPerms rank) into leaderboard.json
-● plan-players-export.service loaded failed failed Export Plan player counts into players.json for the website
-● pteroq.service              loaded failed failed Pterodactyl Queue Worker
-```
+Keine fehlgeschlagenen Units. ✅
 
 ### Kern-Dienste
 
@@ -221,11 +234,17 @@ Swap:          2.0Gi        12Mi       2.0Gi
 ### Offene Ports (LISTEN)
 
 ```
+tcp 0.0.0.0:19132
 tcp 0.0.0.0:22
+tcp 0.0.0.0:25565
+tcp 0.0.0.0:25600
 tcp 0.0.0.0:3306
 tcp 0.0.0.0:443
 tcp 0.0.0.0:6379
 tcp 0.0.0.0:80
+tcp 0.0.0.0:8100
+tcp 0.0.0.0:8102
+tcp 0.0.0.0:8804
 tcp 127.0.0.1:3200
 tcp 127.0.0.1:5432
 tcp 127.0.0.1:8200
@@ -234,18 +253,28 @@ tcp 127.0.0.53%lo:53
 tcp 127.0.0.54:53
 tcp [::1]:5432
 tcp [::1]:6379
+tcp 172.18.0.1:25566
+tcp 172.18.0.1:25568
 tcp 172.18.0.1:6380
 tcp *:2022
 tcp [::]:22
 tcp [::]:443
 tcp [::]:80
 tcp *:8080
+udp 0.0.0.0:19132
+udp 0.0.0.0:25565
+udp 0.0.0.0:25600
+udp 0.0.0.0:8100
+udp 0.0.0.0:8102
+udp 0.0.0.0:8804
 udp 127.0.0.53%lo:53
 udp 127.0.0.54:53
 udp 128.140.99.121%eth0:68
+udp 172.18.0.1:25566
+udp 172.18.0.1:25568
 ```
 
-**Etablierte Verbindungen:** 2.
+**Etablierte Verbindungen:** 53.
 
 ### Konnektivität & DNS
 
@@ -261,65 +290,40 @@ Status: active
 
 To                         Action      From
 --                         ------      ----
+Anywhere on pterodactyl0   ALLOW       Anywhere                  
 25565/tcp                  ALLOW       Anywhere                   # Velocity Proxy
 22/tcp                     ALLOW       Anywhere                  
 80/tcp                     ALLOW       Anywhere                  
 443/tcp                    ALLOW       Anywhere                  
 8080/tcp                   ALLOW       Anywhere                  
-8443/tcp                   ALLOW       Anywhere                   # HTTPS
 19132/udp                  ALLOW       Anywhere                   # GeyserMC Bedrock
-3001                       ALLOW       Anywhere                  
-4567/tcp                   ALLOW       Anywhere                  
 8100/tcp                   ALLOW       Anywhere                   # Bluemap Webinterface
 2022/tcp                   ALLOW       Anywhere                  
-25566                      DENY        Anywhere                  
-25567                      DENY        Anywhere                  
-25568                      DENY        Anywhere                  
-8100                       ALLOW       Anywhere                  
 8101                       ALLOW       Anywhere                  
-3306                       ALLOW       172.25.0.0/16             
-25565:25600/tcp            DENY        Anywhere                  
-25565:25600/udp            DENY        Anywhere                  
 3306/tcp                   ALLOW       172.25.0.0/16             
 6379/tcp                   ALLOW       172.25.0.0/16             
 25599/tcp                  ALLOW       Anywhere                  
 25600/tcp                  ALLOW       Anywhere                  
-Nginx Full                 ALLOW       Anywhere                  
 27015/udp                  ALLOW       Anywhere                  
 27016/udp                  ALLOW       Anywhere                  
-25570                      ALLOW       Anywhere                  
-8201/tcp                   ALLOW       Anywhere                  
 8085/tcp                   ALLOW       Anywhere                  
 8804/tcp                   ALLOW       Anywhere                   # Plan Analytics
-6380                       DENY        Anywhere                  
+Anywhere (v6) on pterodactyl0 ALLOW       Anywhere (v6)             
 25565/tcp (v6)             ALLOW       Anywhere (v6)              # Velocity Proxy
 22/tcp (v6)                ALLOW       Anywhere (v6)             
 80/tcp (v6)                ALLOW       Anywhere (v6)             
 443/tcp (v6)               ALLOW       Anywhere (v6)             
 8080/tcp (v6)              ALLOW       Anywhere (v6)             
-8443/tcp (v6)              ALLOW       Anywhere (v6)              # HTTPS
 19132/udp (v6)             ALLOW       Anywhere (v6)              # GeyserMC Bedrock
-3001 (v6)                  ALLOW       Anywhere (v6)             
-4567/tcp (v6)              ALLOW       Anywhere (v6)             
 8100/tcp (v6)              ALLOW       Anywhere (v6)              # Bluemap Webinterface
 2022/tcp (v6)              ALLOW       Anywhere (v6)             
-25566 (v6)                 DENY        Anywhere (v6)             
-25567 (v6)                 DENY        Anywhere (v6)             
-25568 (v6)                 DENY        Anywhere (v6)             
-8100 (v6)                  ALLOW       Anywhere (v6)             
 8101 (v6)                  ALLOW       Anywhere (v6)             
-25565:25600/tcp (v6)       DENY        Anywhere (v6)             
-25565:25600/udp (v6)       DENY        Anywhere (v6)             
 25599/tcp (v6)             ALLOW       Anywhere (v6)             
 25600/tcp (v6)             ALLOW       Anywhere (v6)             
-Nginx Full (v6)            ALLOW       Anywhere (v6)             
 27015/udp (v6)             ALLOW       Anywhere (v6)             
 27016/udp (v6)             ALLOW       Anywhere (v6)             
-25570 (v6)                 ALLOW       Anywhere (v6)             
-8201/tcp (v6)              ALLOW       Anywhere (v6)             
 8085/tcp (v6)              ALLOW       Anywhere (v6)             
 8804/tcp (v6)              ALLOW       Anywhere (v6)              # Plan Analytics
-6380 (v6)                  DENY        Anywhere (v6)             
 
 ```
 
@@ -333,8 +337,8 @@ Bestätigte UFW-`ALLOW Anywhere`-Freigaben werden zusätzlich explizit als öffe
 
 | Dienst | Port | Soll | Beobachtung |
 |---|---:|---|---|
-| Plan Analytics | `8804` | nur via nginx / Host-Loopback | _kein Listener erkannt_ |
-| BlueMap Survival | `8102` | nur via nginx / Host-Loopback | _kein Listener erkannt_ |
+| Plan Analytics | `8804` | nur via nginx / Host-Loopback | ⚠️ öffentlich freigegeben (0.0.0.0:8804, 0.0.0.0:8804; UFW `ALLOW Anywhere`) |
+| BlueMap Survival | `8102` | nur via nginx / Host-Loopback | ⚠️ bindet auf allen Interfaces (0.0.0.0:8102, 0.0.0.0:8102); intern-only-Vorgabe verletzt, öffentliche Freigabe per UFW nicht bestätigt |
 | BlueMap Mining | `8103` | nur via nginx / Host-Loopback | _kein Listener erkannt_ |
 
 ### fail2ban
@@ -347,71 +351,45 @@ Status
 
 ### Fehlgeschlagene Logins (7 Tage)
 
-Fehlgeschlagene Passwort-Logins: **11224**.
+Fehlgeschlagene Passwort-Logins: **9881**.
 
 ### Letzte Anmeldungen
 
 ```
-root     pts/0        91.192.12.105    Wed Aug 26 06:49 - 06:52  (00:02)
-root     pts/0        213.244.61.249   Sun Aug 23 17:36 - 17:44  (00:08)
-root     pts/0        213.244.61.249   Sun Aug 23 17:19 - 17:21  (00:02)
-root     pts/0        213.244.61.249   Sun Aug 23 16:33 - 16:59  (00:25)
-root     pts/0        213.244.61.249   Sun Aug 23 16:22 - 16:33  (00:11)
+root     pts/1        94.219.62.18     Tue Dec 15 23:36   still logged in
+root     pts/0        213.244.62.130   Tue Dec 15 23:22 - 01:46  (02:23)
+root     pts/0        213.244.62.130   Tue Dec 15 15:54 - 17:35  (01:40)
+root     pts/0        213.244.62.130   Tue Dec 15 15:51 - 15:54  (00:03)
+root     pts/0        213.244.62.130   Tue Dec 15 15:49 - 15:51  (00:01)
 ```
 
 ## 📦 Paket-Updates
 
-Verfügbare Updates: **9** (davon sicherheitsrelevant: **5**).
-
-⚠️ **Reboot erforderlich** (`reboot-required` vorhanden).
-```
-linux-image-6.8.0-139-generic
-linux-base
-libc6
-linux-image-6.8.0-142-generic
-linux-base
-linux-image-6.8.0-146-generic
-linux-base
-linux-image-6.8.0-147-generic
-linux-base
-linux-image-6.8.0-149-generic
-linux-base
-libc6
-linux-image-6.8.0-151-generic
-linux-base
-```
+Verfügbare Updates: **1** (davon sicherheitsrelevant: **1**).
 
 ### Aktualisierbare Pakete (Auszug)
 
 ```
-Inst qemu-guest-agent [1:8.2.2+ds-0ubuntu1.18] (1:8.2.2+ds-0ubuntu1.20 Ubuntu:24.04/noble-updates [amd64])
-Inst libexpat1 [2.6.1-2ubuntu0.8] (2.6.1-2ubuntu0.9 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Inst nftables [1.0.9-1ubuntu0.1] (1.0.9-1ubuntu0.2 Ubuntu:24.04/noble-updates [amd64]) []
-Inst libnftables1 [1.0.9-1ubuntu0.1] (1.0.9-1ubuntu0.2 Ubuntu:24.04/noble-updates [amd64])
-Inst libharfbuzz0b [8.3.0-2build2] (8.3.0-2ubuntu0.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Inst libpq5 [16.15-0ubuntu0.24.04.1] (16.16-0ubuntu0.24.04.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Inst linux-libc-dev [6.8.0-151.151] (6.8.0-155.155 Ubuntu:24.04/noble-updates [amd64])
-Inst postgresql-client-16 [16.15-0ubuntu0.24.04.1] (16.16-0ubuntu0.24.04.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
-Inst postgresql-16 [16.15-0ubuntu0.24.04.1] (16.16-0ubuntu0.24.04.1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst sudo [1.9.15p5-3ubuntu5.24.04.4] (1.9.15p5-3ubuntu5.24.04.5 Ubuntu:24.04/noble-security [amd64])
 ```
 
 ## 📜 Log-Analyse (7 Tage)
 
-Journald: **16651** Fehler, **64915** Warnungen (7 Tage).
+Journald: **15064** Fehler, **62016** Warnungen (7 Tage).
 
 ### Häufigste Fehlermeldungen
 
 ```
-  12487 systemd[#]: Failed to start plan-players-export.service - Export Plan player counts into players.json for the website.
-   2014 systemd[#]: Failed to start leaderboard-export.service - Export the player leaderboard (playtime + LuckPerms rank) into leaderboard.json.
-   2014 systemd[#]: Failed to start economy-export.service - Export the per-server richest-players board (CMI balance + LuckPerms rank) into economy.json.
-     95 sshd[#]: error: kex_exchange_identification: read: Connection reset by peer
-     30 sshd[#]: error: kex_protocol_error: type # seq # [preauth]
-      4 sshd[#]: error: Protocol major versions differ: # vs. #
-      3 sshd[#]: fatal: userauth_pubkey: parse publickey packet: incomplete message [preauth]
-      2 sshd[#]: error: maximum authentication attempts exceeded for root from #.#.#.# port # ssh# [preauth]
-      1 sshd[#]: error: send_error: write: Connection reset by peer
-      1 sshd[#]: error: beginning MaxStartups throttling
+  11279 systemd[#]: Failed to start plan-players-export.service - Export Plan player counts into players.json for the website.
+   1821 systemd[#]: Failed to start leaderboard-export.service - Export the player leaderboard (playtime + LuckPerms rank) into leaderboard.json.
+   1821 systemd[#]: Failed to start economy-export.service - Export the per-server richest-players board (CMI balance + LuckPerms rank) into economy.json.
+    113 sshd[#]: error: kex_exchange_identification: read: Connection reset by peer
+      8 sshd[#]: fatal: userauth_finish: send failure packet: Broken pipe [preauth]
+      7 sshd[#]: fatal: userauth_finish: send failure packet: Connection reset by peer [preauth]
+      7 sshd[#]: error: Protocol major versions differ: # vs. #
+      3 kernel: Memory cgroup out of memory: Killed process # (java) total-vm:#kB, anon-rss:#kB, file-rss:#kB, shmem-rss:#kB, UID:# pgtables:#kB oom_score_adj:#
+      2 sshd[#]: fatal: userauth_pubkey: parse publickey packet: incomplete message [preauth]
+      2 sshd[#]: error: kex_protocol_error: type # seq # [preauth]
 ```
 
 Kernel-I/O-/Dateisystem-Fehler (7 Tage): **0**.
@@ -422,11 +400,11 @@ _smartctl (smartmontools) nicht installiert – SMART-Check übersprungen._
 
 ## 🔏 TLS-Zertifikate
 
-- `mc.festas-builds.com`: gültig bis Jan 16 15:43:58 2027 GMT (**38 Tage**).
+- `mc.festas-builds.com`: gültig bis Jan 16 15:43:58 2027 GMT (**31 Tage**).
 
 ## 🗄️ Backups (Heuristik)
 
-- `/var/backups` (0B); neueste Datei: 2026-12-09+00:00:01.6283096870 /var/backups/dpkg.arch.0
+- `/var/backups` (0B); neueste Datei: 2026-12-16+00:00:01.9728631410 /var/backups/alternatives.tar.0
 
 > Aufbewahrung/Off-Site siehe [docs/infrastructure/BACKUPS.md](../../docs/infrastructure/BACKUPS.md).
 
@@ -439,7 +417,7 @@ Diese Posten lassen sich typischerweise gefahrlos freigeben. Im Modus
 |---|---|---|
 | APT-Paketcache | 0B | `apt-get clean` **(auto)** |
 | Journald-Logs | aktuell ? | `journalctl --vacuum-time=14d` **(auto)** |
-| Docker (dangling/build-cache) | 822.2MB (60%) | `docker system prune -f` **(auto)** |
+| Docker (dangling/build-cache) | 0B (0%) | `docker system prune -f` **(auto)** |
 | Verwaiste Pakete/Kernel | variabel | `apt-get autoremove --purge` **(auto)** |
 | Temp-Dateien | `/tmp` (0B) | `systemd-tmpfiles --clean` **(auto)** |
 
@@ -449,9 +427,7 @@ Diese Posten lassen sich typischerweise gefahrlos freigeben. Im Modus
 ## 🔧 Durchgeführte Wartungsaktionen
 
 
-**Freigegebener Speicher in diesem Lauf:** 213MB.
-
-➡️ Nach den Updates ist ein **Reboot erforderlich**.
+**Freigegebener Speicher in diesem Lauf:** 263MB.
 
 **Protokoll:**
 - Paket-Updates installiert (apt-get upgrade, all).
@@ -463,5 +439,5 @@ Diese Posten lassen sich typischerweise gefahrlos freigeben. Im Modus
 
 ---
 
-<sub>Erzeugt am 2026-12-09 02:04:02 UTC · Modus `full` ·
+<sub>Erzeugt am 2026-12-16 02:03:15 UTC · Modus `full` ·
 Details/Anpassung: [tools/server-maintenance/README.md](../../tools/server-maintenance/README.md)</sub>
