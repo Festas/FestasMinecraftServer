@@ -1,6 +1,8 @@
 # FestasAIBridge (Festas/FestasAIArchitect, plugins/paper-ai-bridge): terrain and
 # claim snapshots plus the guarded architect build path over the private game Redis. The password
 # placeholder is injected by deploy-survival.yml from AI_BRIDGE_REDIS_PASSWORD.
+world-border-mode: true
+spawn-protection-radius: 256
 redis:
   host: 172.18.0.1
   port: 6380
@@ -11,7 +13,7 @@ redis:
   key-prefix: festas:ai
   consumer: paper-bridge
 settlementBounds:
-  # 512x512 around the Survival spawn (about X -10060 / Z 10020), where the bot lives.
+  # Original 512x512 valley for settlement bootstrap.
   world: world
   minX: -10316
   maxX: -9805

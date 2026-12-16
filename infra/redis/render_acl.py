@@ -24,7 +24,7 @@ AI_RULES = {
     ),
     "ai_bot": (
         "~festas:ai:rpc:requests %R~festas:ai:rpc:reply:* %R~festas:ai:snapshot:*"
-        " -@all +ping +select +client|setinfo +xadd +get"
+        " -@all +ping +select +client|setinfo +xadd +get (+set %W~festas:ai:public_status)"
     ),
     "ai_status": "%R~festas:ai:public_status -@all +ping +select +get",
 }

@@ -1,25 +1,18 @@
 name: Deploy FestasAIBridge JAR (survival)
 
-# Builds the read-only Paper bridge from the public Festas/FestasAIArchitect
-# repository at a pinned commit and installs it into the survival plugins folder.
+# Poll public AI main without granting the AI account any server access.
 # The plugin is loaded at the next survival restart (daily 03:55 Europe/Berlin).
 on:
   workflow_dispatch:
-    inputs:
-      ref:
-        description: 'Commit-SHA oder Branch von Festas/FestasAIArchitect (Standard: main)'
-        required: false
-        default: 'main'
+  schedule:
+    - cron: '17 */4 * * *'
 
 permissions:
   contents: read
 
-concurrency:
-  group: deploy-survival
-  cancel-in-progress: false
-
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     outputs:
       sha: ${{ steps.meta.outputs.sha }}
@@ -29,22 +22,41 @@ jobs:
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           repository: Festas/FestasAIArchitect
-          ref: ${{ github.event.inputs.ref }}
+          ref: refs/heads/main
           persist-credentials: false
 
+      - name: Require green CI on the exact AI main revision
+        id: ci
+        run: |
+          set -euo pipefail
+          sha=$(git rev-parse HEAD)
+          url="https://api.github.com/repos/Festas/FestasAIArchitect/actions/workflows/ci-deploy.yml/runs"
+          runs=$(curl -fsS --retry 3 "$url?branch=main&head_sha=$sha&status=success")
+          if jq -e --arg sha "$sha" '.workflow_runs | any(.head_sha == $sha and .conclusion == "success" and
+            (.event == "push" or .event == "workflow_dispatch"))' <<< "$runs" >/dev/null; then
+            echo "verified=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No successful CI for AI main $sha; not staging."
+            [[ "$GITHUB_EVENT_NAME" == schedule ]]
+          fi
+
       - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        if: steps.ci.outputs.verified == 'true'
         with:
           distribution: temurin
           java-version: '25'
 
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
+        if: steps.ci.outputs.verified == 'true'
         with:
           gradle-version: '9.3.1'
 
       - name: Build and test bridge
+        if: steps.ci.outputs.verified == 'true'
         run: gradle -p plugins/paper-ai-bridge build
 
       - name: Collect JAR
+        if: steps.ci.outputs.verified == 'true'
         id: meta
         run: |
           set -euo pipefail
@@ -54,6 +66,7 @@ jobs:
             exit 1
           fi
           install -D -m 644 "${jars[0]}" dist/FestasAIBridge.jar
+          unzip -p dist/FestasAIBridge.jar paper-plugin.yml | grep -x 'name: FestasAIBridge'
           sha=$(git rev-parse HEAD)
           checksum=$(sha256sum dist/FestasAIBridge.jar | cut -d' ' -f1)
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
@@ -61,6 +74,7 @@ jobs:
           echo "Built FestasAIBridge from $sha (sha256 $checksum)"
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: steps.ci.outputs.verified == 'true'
         with:
           name: festas-ai-bridge
           path: dist/FestasAIBridge.jar
@@ -68,29 +82,38 @@ jobs:
 
   install:
     needs: build
+    if: needs.build.outputs.sha != ''
+    concurrency:
+      group: deploy-survival
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          sparse-checkout: |
+            scripts
+            survival/plugins/FestasAIBridge
+
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: festas-ai-bridge
 
-      - name: Verify checksum
+      - name: Verify checksum and both main revisions before using server credentials
         env:
           CHECKSUM: ${{ needs.build.outputs.checksum }}
-        run: echo "$CHECKSUM  FestasAIBridge.jar" | sha256sum -c -
+          SHA: ${{ needs.build.outputs.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ && "$CHECKSUM" =~ ^[0-9a-f]{64}$ ]]
+          echo "$CHECKSUM  FestasAIBridge.jar" | sha256sum -c -
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote https://github.com/Festas/FestasAIArchitect.git refs/heads/main | cut -f1)" = "$SHA"
 
-      - name: Setup SSH
+      - name: Stage JAR and config for the next Survival restart
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-        run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
-
-      - name: Install JAR with backup
-        env:
+          SSH_KNOWN_HOSTS: ${{ vars.SSH_KNOWN_HOSTS }}
+          AI_BRIDGE_REDIS_PASSWORD: ${{ secrets.AI_BRIDGE_REDIS_PASSWORD }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
           SERVER_PATH: ${{ secrets.SERVER_PATH_SURVIVAL }} # Endet auf .../plugins
@@ -98,20 +121,49 @@ jobs:
           CHECKSUM: ${{ needs.build.outputs.checksum }}
         run: |
           set -euo pipefail
-          if [ -z "$SERVER_PATH" ]; then
-            echo "::error::Missing secret SERVER_PATH_SURVIVAL"
-            exit 1
+          umask 077
+          [[ "${SERVER_PATH%/}" == /var/lib/pterodactyl/volumes/cfb531d8-3843-4bff-a8d5-b534aa58fc92/plugins ]]
+          [[ "$SSH_USER" =~ ^[a-z_][a-z0-9_-]*$ && "$SSH_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
+          [[ -n "$SSH_PRIVATE_KEY" ]]
+          [[ "$AI_BRIDGE_REDIS_PASSWORD" =~ ^[0-9a-f]{64}$ ]]
+          dir="$RUNNER_TEMP/bridge"
+          mkdir "$dir"
+          trap 'rm -rf -- "$dir"' EXIT
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$dir/key"
+          if [[ -n "$SSH_KNOWN_HOSTS" ]]; then
+            printf '%s\n' "$SSH_KNOWN_HOSTS" > "$dir/hosts"
+          else
+            # Same host as the verified AI production environment (run 49836394815).
+            pin='SHA256:Ga+pC0fnY45uv4M/XYubolqzH4FgJrEmDl1pljgSlZU'
+            ssh-keyscan -T 10 "$SSH_HOST" > "$dir/candidates" 2>/dev/null
+            while IFS= read -r key; do
+              fingerprint=$(ssh-keygen -lf - <<< "$key" | awk '{print $2}')
+              if [[ "$fingerprint" == "$pin" ]]; then
+                printf '%s\n' "$key" > "$dir/hosts"
+                break
+              fi
+            done < "$dir/candidates"
+            test -s "$dir/hosts" || { echo "::error::Server host key mismatch"; exit 1; }
           fi
-          ssh_opts=(-i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new)
-          scp "${ssh_opts[@]}" FestasAIBridge.jar "$SSH_USER@$SSH_HOST:$SERVER_PATH/FestasAIBridge.jar.upload"
-          ssh -n "${ssh_opts[@]}" "$SSH_USER@$SSH_HOST" "set -eu
-            cd '$SERVER_PATH'
-            echo '$CHECKSUM  FestasAIBridge.jar.upload' | sha256sum -c - >/dev/null
-            if [ -f FestasAIBridge.jar ]; then
-              mkdir -p FestasAIBridge/jar-backups
-              cp -p FestasAIBridge.jar \"FestasAIBridge/jar-backups/FestasAIBridge-\$(date +%Y%m%d-%H%M%S).jar\"
-            fi
-            mv -f FestasAIBridge.jar.upload FestasAIBridge.jar
-            printf '%s %s\n' '$SHA' '$CHECKSUM' > FestasAIBridge/INSTALLED_VERSION
-            ls -l FestasAIBridge.jar"
-          echo "Installed FestasAIBridge $SHA; active after the next survival restart."
+          unset SSH_PRIVATE_KEY
+          python3 - <<'PY' > "$dir/config.yml"
+          import os, pathlib, sys
+          template = pathlib.Path("survival/plugins/FestasAIBridge/config.yml").read_text()
+          token = "__AI_BRIDGE_REDIS_PASSWORD__"
+          if template.count(token) != 1:
+              sys.exit("Expected exactly one Redis placeholder")
+          sys.stdout.write(template.replace(token, os.environ["AI_BRIDGE_REDIS_PASSWORD"]))
+          PY
+          unset AI_BRIDGE_REDIS_PASSWORD
+          opts=(-i "$dir/key" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes
+            -o UserKnownHostsFile="$dir/hosts" -o GlobalKnownHostsFile=/dev/null)
+          target="$SSH_USER@$SSH_HOST"
+          test "$(ssh "${opts[@]}" "$target" id -un)" = "$SSH_USER"
+          # One SSH stream. No password or config digest in remote arguments.
+          tar -cf - FestasAIBridge.jar scripts/stage-ai-bridge.sh -C "$dir" config.yml |
+            ssh "${opts[@]}" "$target" "set -eu; umask 077; cd '$SERVER_PATH'
+              stage=.bridge-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT
+              mkdir \"\$stage\"
+              trap 'rm -rf -- \"\$stage\"' EXIT
+              tar --no-same-owner -xf - -C \"\$stage\"
+              bash \"\$stage/scripts/stage-ai-bridge.sh\" \"\$stage\" $SHA $CHECKSUM"

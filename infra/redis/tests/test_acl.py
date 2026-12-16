@@ -127,6 +127,7 @@ class RedisACLTests(unittest.TestCase):
         self.assertNotIn("NOPERM", self._as("ai_bridge", "DEL", "festas:ai:rpc:lock:x"))
         self.assertEqual(self._as("ai_bot", "GET", "festas:ai:rpc:reply:x").strip(), "{}")
         self.assertEqual(self._as("ai_bot", "GET", "festas:ai:snapshot:x").strip(), "{}")
+        self.assertEqual(self._as("ai_bot", "SET", "festas:ai:public_status", "{}", "EX", "180").strip(), "OK")
 
     def test_ai_users_are_denied_outside_their_scope(self):
         denied = {
@@ -138,6 +139,7 @@ class RedisACLTests(unittest.TestCase):
                 ("EVAL", "return 1", "0"),
             ),
             "ai_bot": (
+                ("SET", "festas:ai:rpc:requests", "forged"),
                 ("SET", "festas:ai:rpc:reply:x", "forged"),
                 ("SET", "festas:ai:snapshot:x", "forged"),
                 ("DEL", "festas:ai:rpc:requests"), ("GET", "legacy:test"),
