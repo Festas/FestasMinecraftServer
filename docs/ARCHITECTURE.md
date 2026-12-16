@@ -40,8 +40,8 @@ Der private Stack `Festas/FestasAIArchitect` soll mit einem dedizierten Minecraf
 Protokollübersetzung und der vollständige Login-Pfad sind vor Inbetriebnahme zu verifizieren;
 dieses Repository belegt keine funktionierende Kompatibilität.
 
-Die geplante, serverseitig **nur lesende** `PaperAIBridge` soll Gelände, Biome und Schutzinformationen
-über das bestehende Redis im reservierten Namespace `festas:ai:*` bereitstellen. Der Bot baut
+Die serverseitig **nur lesende** `FestasAIBridge` stellt Gelände, Biome und Schutzinformationen
+über das bestehende Redis im Namespace `festas:ai:*` bereit. Der Bot baut
 separat als normaler Spieler: Bridge-Bounds sind kein Ersatz für serverseitig durchgesetzte
 Regions- und Claim-Rechte. `festas:ai:public_status` ist für einen späteren öffentlichen,
 gefilterten Status vorgesehen, noch nicht für die Website angebunden. Sicherheits-, Netzwerk-,

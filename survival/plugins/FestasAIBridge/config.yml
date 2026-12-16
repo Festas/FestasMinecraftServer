@@ -1,0 +1,33 @@
+# FestasAIBridge (Festas/FestasAIArchitect, plugins/paper-ai-bridge): read-only
+# terrain and claim snapshots over the private game Redis. The password
+# placeholder is injected by deploy-survival.yml from AI_BRIDGE_REDIS_PASSWORD.
+redis:
+  host: 172.18.0.1
+  port: 6380
+  username: ai_bridge
+  password: '__AI_BRIDGE_REDIS_PASSWORD__'
+  tls: false
+  database: 0
+  key-prefix: festas:ai
+  consumer: paper-bridge
+settlementBounds:
+  world: world
+  minX: -256
+  maxX: 255
+  minZ: -256
+  maxZ: 255
+  minY: -64
+  maxY: 319
+performance:
+  max-chunks-per-request: 16
+  max-chunks-per-tick: 2
+  max-blocks-per-request: 65536
+  max-concurrent-snapshot-jobs: 2
+  request-timeout-ms: 5000
+  requests-per-minute: 30
+  minimum-tps: 18.0
+claimProtection:
+  # Lands and WorldGuard are installed; every unclear result stays "unknown".
+  required: true
+  # UUID of the dedicated bot account after its first Microsoft login. Empty = all claims unknown.
+  bot-uuid: ""
