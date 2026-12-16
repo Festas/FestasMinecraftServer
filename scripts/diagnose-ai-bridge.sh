@@ -29,20 +29,33 @@ awk '
 # Issue only the read-only status command to the verified Survival console.
 state=$(docker inspect -f '{{.State.Running}} {{.Config.Tty}} {{.Config.OpenStdin}} {{.Config.StdinOnce}}' "$server")
 [[ "$state" == 'true true true false' ]]
-since=$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)
-{ sleep 2; printf 'architect status\r'; sleep 1
-  printf 'minecraft:data get entity FestasArchitect Dimension\r'; sleep 1
-  printf 'minecraft:data get entity FestasArchitect playerGameType\r'; sleep 1
-  printf 'minecraft:data get entity FestasArchitect UUID\r'; sleep 1
-  printf '\020\021'; } |
-  timeout 10 script -qec "docker attach --sig-proxy=false $server" /dev/null >/dev/null 2>&1 || true
-docker logs --since "$since" "$server" 2>&1 | grep -oE \
-  'Architect build bridge is (paused|running)|FestasArchitect has the following entity data: ("[a-z0-9_:./-]+"|[0-3]|\[I; -?[0-9]+, -?[0-9]+, -?[0-9]+, -?[0-9]+\])'
-python3 - <<'PY'
+bot_operator() {
+  python3 - <<'PY'
 import json
 from pathlib import Path
 
 bot = "a5261064-fa26-49b7-8059-e483c6378c23"
 players = json.loads(Path("../ops.json").read_text())
-print("dedicated_bot_is_operator=" + str(any(entry["uuid"].lower() == bot for entry in players)).lower())
+matches = [entry for entry in players
+           if entry["uuid"].lower() == bot or entry["name"].lower() == "festasarchitect"]
+if any(entry["uuid"].lower() != bot or entry["name"].lower() != "festasarchitect" for entry in matches):
+    raise SystemExit("Operator list has an unexpected FestasArchitect identity")
+print("true" if matches else "false")
 PY
+}
+before=$(bot_operator)
+command='architect status'
+if [[ "${1:-report}" == remove-bot-op && "$before" == true ]]; then
+  command='minecraft:deop FestasArchitect'
+fi
+since=$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)
+{ sleep 2; printf '%s\r' "$command"; sleep 2
+  printf 'architect status\r'; sleep 1
+  printf '\020\021'; } |
+  timeout 10 script -qec "docker attach --sig-proxy=false $server" /dev/null >/dev/null 2>&1 || true
+docker logs --since "$since" "$server" 2>&1 | grep -oE 'Architect build bridge is (paused|running)' | tail -1
+after=$(bot_operator)
+echo "dedicated_bot_is_operator=$after"
+if [[ "${1:-report}" == remove-bot-op ]]; then
+  [[ "$after" == false ]]
+fi

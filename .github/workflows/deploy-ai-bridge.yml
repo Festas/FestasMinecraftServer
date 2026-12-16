@@ -9,6 +9,10 @@ on:
         description: Report Survival bridge state without staging or changing the server
         type: boolean
         default: false
+      remove_bot_op:
+        description: With diagnose enabled, revoke OP only from the dedicated FestasArchitect account
+        type: boolean
+        default: false
   schedule:
     - cron: '17 */4 * * *'
 
@@ -129,9 +133,11 @@ jobs:
           SHA: ${{ needs.build.outputs.sha }}
           CHECKSUM: ${{ needs.build.outputs.checksum }}
           DIAGNOSE: ${{ inputs.diagnose }}
+          REMOVE_BOT_OP: ${{ inputs.remove_bot_op }}
         run: |
           set -euo pipefail
           umask 077
+          [[ "$REMOVE_BOT_OP" != true || "$DIAGNOSE" == true ]]
           [[ "${SERVER_PATH%/}" == /var/lib/pterodactyl/volumes/cfb531d8-3843-4bff-a8d5-b534aa58fc92/plugins ]]
           [[ "$SSH_USER" =~ ^[a-z_][a-z0-9_-]*$ && "$SSH_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
           [[ -n "$SSH_PRIVATE_KEY" ]]
@@ -160,7 +166,9 @@ jobs:
           target="$SSH_USER@$SSH_HOST"
           test "$(ssh "${opts[@]}" "$target" id -un)" = "$SSH_USER"
           if [[ "$DIAGNOSE" == true ]]; then
-            ssh "${opts[@]}" "$target" "cd '${SERVER_PATH%/}' && bash -s" < scripts/diagnose-ai-bridge.sh
+            mode=report
+            if [[ "$REMOVE_BOT_OP" == true ]]; then mode=remove-bot-op; fi
+            ssh "${opts[@]}" "$target" "cd '${SERVER_PATH%/}' && bash -s -- $mode" < scripts/diagnose-ai-bridge.sh
             exit
           fi
           [[ "$AI_BRIDGE_REDIS_PASSWORD" =~ ^[0-9a-f]{64}$ ]]
