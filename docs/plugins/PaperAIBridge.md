@@ -93,7 +93,7 @@ Unklare oder fehlende Schutzdaten werden immer als `unknown` gemeldet (fail-clos
 Ab FestasAIArchitect#38/#43 kann die Bridge serverseitig bauen (`build.apply`/`build.undo`), ohne OP,
 Creative oder Chat-Befehle für den Bot. In `survival/plugins/FestasAIBridge/config.yml`:
 
-- `architect.zone`: KI-Zone (`world`, X/Z −256…255, Y −64…319). Nichts außerhalb wird verändert.
+- `architect.zone`: KI-Zone (`world`, X −10316…−9805, Z 9764…10275, Y −64…319 – 512×512 um den Survival-Spawn). Nichts außerhalb wird verändert.
 - `build.enabled: true`, `allowed-materials` (Bau-Palette ohne Container, Redstone, TNT, Flüssigkeiten),
   `replaceable-materials` (natürliches Terrain/Vegetation, das überbaut werden darf), `allow-clearing`
   (Luft nur über ersetzbarem Terrain).
