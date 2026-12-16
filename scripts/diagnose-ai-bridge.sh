@@ -25,3 +25,11 @@ awk '
     print substr($0,RSTART,RLENGTH)
   }
 ' ../logs/latest.log
+
+# Issue only the read-only status command to the verified Survival console.
+state=$(docker inspect -f '{{.State.Running}} {{.Config.Tty}} {{.Config.OpenStdin}} {{.Config.StdinOnce}}' "$server")
+[[ "$state" == 'true true true false' ]]
+since=$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)
+{ sleep 2; printf 'architect status\r'; sleep 2; printf '\020\021'; } |
+  timeout 10 script -qec "docker attach --sig-proxy=false $server" /dev/null >/dev/null 2>&1 || true
+docker logs --since "$since" "$server" 2>&1 | grep -oE 'Architect build bridge is (paused|running)' | tail -1
