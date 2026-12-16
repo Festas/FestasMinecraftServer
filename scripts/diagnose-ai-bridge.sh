@@ -30,6 +30,19 @@ awk '
 state=$(docker inspect -f '{{.State.Running}} {{.Config.Tty}} {{.Config.OpenStdin}} {{.Config.StdinOnce}}' "$server")
 [[ "$state" == 'true true true false' ]]
 since=$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)
-{ sleep 2; printf 'architect status\r'; sleep 2; printf '\020\021'; } |
+{ sleep 2; printf 'architect status\r'; sleep 1
+  printf 'minecraft:data get entity FestasArchitect Dimension\r'; sleep 1
+  printf 'minecraft:data get entity FestasArchitect playerGameType\r'; sleep 1
+  printf 'minecraft:data get entity FestasArchitect UUID\r'; sleep 1
+  printf '\020\021'; } |
   timeout 10 script -qec "docker attach --sig-proxy=false $server" /dev/null >/dev/null 2>&1 || true
-docker logs --since "$since" "$server" 2>&1 | grep -oE 'Architect build bridge is (paused|running)' | tail -1
+docker logs --since "$since" "$server" 2>&1 | grep -oE \
+  'Architect build bridge is (paused|running)|FestasArchitect has the following entity data: ("[a-z0-9_:./-]+"|[0-3]|\[I; -?[0-9]+, -?[0-9]+, -?[0-9]+, -?[0-9]+\])'
+python3 - <<'PY'
+import json
+from pathlib import Path
+
+bot = "a5261064-fa26-49b7-8059-e483c6378c23"
+players = json.loads(Path("../ops.json").read_text())
+print("dedicated_bot_is_operator=" + str(any(entry["uuid"].lower() == bot for entry in players)).lower())
+PY
