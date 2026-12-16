@@ -11,11 +11,12 @@ redis:
   key-prefix: festas:ai
   consumer: paper-bridge
 settlementBounds:
+  # 512x512 around the Survival spawn (about X -10060 / Z 10020), where the bot lives.
   world: world
-  minX: -256
-  maxX: 255
-  minZ: -256
-  maxZ: 255
+  minX: -10316
+  maxX: -9805
+  minZ: 9764
+  maxZ: 10275
   minY: -64
   maxY: 319
 performance:
@@ -27,15 +28,15 @@ performance:
   requests-per-minute: 30
   minimum-tps: 18.0
 architect:
-  # Initial architect zone; identical to settlementBounds.
+  # Architect zone; identical to settlementBounds (keep ARCHITECT_ZONE_* in FestasAIArchitect in sync).
   zone:
     world: world
-    minX: -256
-    maxX: 255
+    minX: -10316
+    maxX: -9805
     minY: -64
     maxY: 319
-    minZ: -256
-    maxZ: 255
+    minZ: 9764
+    maxZ: 10275
 build:
   # Server-side write path (FestasAIArchitect#38). Every batch rechecks zone, claims
   # (Lands/WorldGuard, fail-closed), players, loaded chunks, TPS and is undo-journaled.
