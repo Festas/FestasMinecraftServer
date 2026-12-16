@@ -1,20 +1,20 @@
 # FestasAIBridge (früher „PaperAIBridge")
 
-**Lesende Survival-Bridge · öffentliches Repo `Festas/FestasAIArchitect` (`plugins/paper-ai-bridge`) · Redis**
+**Survival-Bridge · öffentliches Repo `Festas/FestasAIArchitect` (`plugins/paper-ai-bridge`) · Redis**
 
 ## Zweck und Status
 
 Das Paper-Plugin `FestasAIBridge` liefert Gelände-Snapshots und Claim-Status (Lands + WorldGuard)
-für den externen Mineflayer-Bot, **ohne die Spielwelt zu verändern**. Der Bot verbindet sich als
-eigener, regulär authentifizierter Spieler über Velocity und führt Bauaktionen selbst aus. Die
-Bridge ist bezüglich der Welt rein lesend und schreibt nur Antworten/Snapshots nach Redis.
+für den externen Mineflayer-Bot und unterstützt geprüfte Bauaktionen. Der Bot verbindet sich als
+eigener, regulär authentifizierter Spieler über Velocity. `assist` und `inscribe` setzen jeweils
+einen Block in Botnähe, sind aber nicht Teil des `build.apply`-Undo-Journals.
 Unklare oder fehlende Schutzdaten werden immer als `unknown` gemeldet (fail-closed).
 
 ## Wo (Server & Config-Pfade)
 
 - `survival/plugins/FestasAIBridge/config.yml`: produktive Konfiguration. Redis `172.18.0.1:6380`
   (wie LuckPerms), Benutzer `ai_bridge`, `key-prefix: festas:ai`, Siedlungsgrenzen in Welt `world`
-  X/Z −256…255, Y −64…319. Das Passwort steht im Repo nur als Platzhalter
+  innerhalb der Live-WorldBorder mit 256 Blöcken Spawnabstand, Y −64…319. Das Passwort steht im Repo nur als Platzhalter
   `__AI_BRIDGE_REDIS_PASSWORD__`; `deploy-survival.yml` ersetzt ihn aus dem Secret
   `AI_BRIDGE_REDIS_PASSWORD` und bricht ab, wenn das Secret fehlt oder ungültig ist.
 - `claimProtection.bot-uuid` ist die beim Survival-Login bestätigte UUID von FestasArchitect.
@@ -25,16 +25,16 @@ Unklare oder fehlende Schutzdaten werden immer als `unknown` gemeldet (fail-clos
   oder Bypass-Rechte. Der Schutz ersetzt weder einen begehbaren Startpunkt noch eine
   freigegebene Testwelt. Direkte Lebenspunktänderungen durch Plugins sind nicht abgedeckt.
   Gezieltes Laden: `sk reload architect_guard`, Abschalten: `sk unload architect_guard`.
-- JAR: Workflow **Deploy FestasAIBridge JAR (survival)** (`deploy-ai-bridge.yml`, manuell) baut das
+- JAR: Workflow **Deploy FestasAIBridge JAR (survival)** (`deploy-ai-bridge.yml`, alle vier Stunden oder manuell) baut das
   Plugin aus einem Commit von `Festas/FestasAIArchitect`, prüft SHA-256, sichert eine vorhandene JAR
-  nach `plugins/FestasAIBridge/jar-backups/` und schreibt `INSTALLED_VERSION`. Aktiv ab dem nächsten
+  nach `plugins/FestasAIBridge/jar-backups/`, stellt Updates in `plugins/update/` bereit und schreibt `INSTALLED_VERSION`. Aktiv ab dem nächsten
   Survival-Neustart (täglich 03:55 Europe/Berlin). Der normale Survival-Deploy schließt JARs aus.
 
 ## Storage, Netzwerk & Secrets
 
 - Namespace **`festas:ai:*`**, keine Pub/Sub-Kanäle. Keys: Stream `festas:ai:rpc:requests`
   (Consumer-Group der Bridge), `festas:ai:rpc:reply:<id>`, `festas:ai:rpc:lock:<id>`,
-  `festas:ai:snapshot:<id>`, später `festas:ai:public_status` (nur öffentliche Statusfelder).
+  `festas:ai:snapshot:<id>`, `festas:ai:public_status` (nur öffentliche Statusfelder).
 - Das bestehende Redis dient auch LuckPerms und HuskSync; deren Benutzer `default`
   (`REDIS_PASSWORD`) behält volle Rechte. Die AI-Benutzer in `infra/redis/users.acl` werden vom
   Redis-Deploy **nur aktiviert, wenn alle drei Secrets** `AI_BRIDGE_REDIS_PASSWORD`,
@@ -42,7 +42,7 @@ Unklare oder fehlende Schutzdaten werden immer als `unknown` gemeldet (fail-clos
   bleiben sie `off`. Rechte (`infra/redis/render_acl.py`, geprüft in `infra/redis/tests/`):
   - `ai_bridge`: `festas:ai:rpc:*`, `festas:ai:snapshot:*`; `PING SELECT GET SET DEL XREADGROUP
     XAUTOCLAIM XACK XTRIM XGROUP CREATE XINFO GROUPS`.
-  - `ai_bot`: `XADD` nur auf `festas:ai:rpc:requests`, nur lesend `GET` auf Replies/Snapshots.
+  - `ai_bot`: `XADD` nur auf `festas:ai:rpc:requests`, nur lesend `GET` auf Replies/Snapshots, isolierter `SET`-Selektor für `festas:ai:public_status`.
   - `ai_status`: nur `GET festas:ai:public_status`.
   Keine Admin-Befehle, kein Scripting, kein Pub/Sub, keine Fremd-Keys.
 - `infra/redis/docker-compose.redis.ai.yml` ist ein optionaler Netzwerk-Overlay für einen
@@ -93,7 +93,7 @@ Unklare oder fehlende Schutzdaten werden immer als `unknown` gemeldet (fail-clos
 Ab FestasAIArchitect#38/#43 kann die Bridge serverseitig bauen (`build.apply`/`build.undo`), ohne OP,
 Creative oder Chat-Befehle für den Bot. In `survival/plugins/FestasAIBridge/config.yml`:
 
-- `architect.zone`: KI-Zone (`world`, X −10316…−9805, Z 9764…10275, Y −64…319 – 512×512 um den Survival-Spawn). Nichts außerhalb wird verändert.
+- `architect.zone`: Starttal (`world`, X −10316…−9805, Z 9764…10275). Bei `world-border-mode: true` gelten die Live-WorldBorder und der Spawnabstand. PlotSquared-Welten bleiben ausgeschlossen.
 - `build.enabled: true`, `allowed-materials` (Bau-Palette ohne Container, Redstone, TNT, Flüssigkeiten),
   `replaceable-materials` (natürliches Terrain/Vegetation, das überbaut werden darf), `allow-clearing`
   (Luft nur über ersetzbarem Terrain).
