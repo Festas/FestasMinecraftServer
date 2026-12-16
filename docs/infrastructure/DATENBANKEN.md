@@ -71,7 +71,7 @@
 |---------------------------|-------------------------------------------------|----------------|
 | HuskSync Session-Cache    | Temporäre Daten beim Server-Wechsel             | Alle           |
 | LuckPerms-Messaging       | Live-Push von Rang-/Permission-Änderungen (Pub/Sub) | Alle       |
-| PaperAIBridge / Bot       | reservierte `festas:ai:*`-ACL-Identitäten; aktuell deaktiviert | noch nicht verbunden |
+| FestasAIBridge / Bot      | eigene `festas:ai:*`-ACL-Identitäten (aktiv bei gesetzten Secrets) | Bridge via Survival-Deploy |
 
 **TTL (Time To Live):**
 - Session-Daten: 30 Minuten

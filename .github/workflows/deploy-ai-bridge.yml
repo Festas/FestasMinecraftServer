@@ -1,0 +1,117 @@
+name: Deploy FestasAIBridge JAR (survival)
+
+# Builds the read-only Paper bridge from the public Festas/FestasAIArchitect
+# repository at a pinned commit and installs it into the survival plugins folder.
+# The plugin is loaded at the next survival restart (daily 03:55 Europe/Berlin).
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Commit-SHA oder Branch von Festas/FestasAIArchitect (Standard: main)'
+        required: false
+        default: 'main'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-survival
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.meta.outputs.sha }}
+      checksum: ${{ steps.meta.outputs.checksum }}
+    steps:
+      - name: Checkout FestasAIArchitect
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          repository: Festas/FestasAIArchitect
+          ref: ${{ github.event.inputs.ref }}
+          persist-credentials: false
+
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
+        with:
+          gradle-version: '9.3.1'
+
+      - name: Build and test bridge
+        run: gradle -p plugins/paper-ai-bridge build
+
+      - name: Collect JAR
+        id: meta
+        run: |
+          set -euo pipefail
+          mapfile -t jars < <(find plugins/paper-ai-bridge/build/libs -maxdepth 1 -name '*.jar' ! -name '*-plain.jar')
+          if [ "${#jars[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly one bridge JAR, found ${#jars[@]}"
+            exit 1
+          fi
+          install -D -m 644 "${jars[0]}" dist/FestasAIBridge.jar
+          sha=$(git rev-parse HEAD)
+          checksum=$(sha256sum dist/FestasAIBridge.jar | cut -d' ' -f1)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "checksum=$checksum" >> "$GITHUB_OUTPUT"
+          echo "Built FestasAIBridge from $sha (sha256 $checksum)"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: festas-ai-bridge
+          path: dist/FestasAIBridge.jar
+          retention-days: 30
+
+  install:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: festas-ai-bridge
+
+      - name: Verify checksum
+        env:
+          CHECKSUM: ${{ needs.build.outputs.checksum }}
+        run: echo "$CHECKSUM  FestasAIBridge.jar" | sha256sum -c -
+
+      - name: Setup SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+
+      - name: Install JAR with backup
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SERVER_PATH: ${{ secrets.SERVER_PATH_SURVIVAL }} # Endet auf .../plugins
+          SHA: ${{ needs.build.outputs.sha }}
+          CHECKSUM: ${{ needs.build.outputs.checksum }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SERVER_PATH" ]; then
+            echo "::error::Missing secret SERVER_PATH_SURVIVAL"
+            exit 1
+          fi
+          ssh_opts=(-i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new)
+          scp "${ssh_opts[@]}" FestasAIBridge.jar "$SSH_USER@$SSH_HOST:$SERVER_PATH/FestasAIBridge.jar.upload"
+          ssh -n "${ssh_opts[@]}" "$SSH_USER@$SSH_HOST" "set -eu
+            cd '$SERVER_PATH'
+            echo '$CHECKSUM  FestasAIBridge.jar.upload' | sha256sum -c - >/dev/null
+            if [ -f FestasAIBridge.jar ]; then
+              mkdir -p FestasAIBridge/jar-backups
+              cp -p FestasAIBridge.jar \"FestasAIBridge/jar-backups/FestasAIBridge-\$(date +%Y%m%d-%H%M%S).jar\"
+            fi
+            mv -f FestasAIBridge.jar.upload FestasAIBridge.jar
+            printf '%s %s\n' '$SHA' '$CHECKSUM' > FestasAIBridge/INSTALLED_VERSION
+            ls -l FestasAIBridge.jar"
+          echo "Installed FestasAIBridge $SHA; active after the next survival restart."

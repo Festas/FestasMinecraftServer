@@ -26,21 +26,16 @@ Dieses Dokument beschreibt die Secret- und Deploy-Konventionen für dieses Repos
 
 - `VELOCITY_FORWARDING_SECRET`: Secret für Velocity Modern Forwarding
 
-### Geplant: PaperAIBridge / FestasAIArchitect
+### FestasAIBridge / FestasAIArchitect
 
-Die deaktivierte Bridge-Vorlage nennt `PAPER_AI_BRIDGE_REDIS_HOST`,
-`PAPER_AI_BRIDGE_REDIS_PORT`, `PAPER_AI_BRIDGE_REDIS_USERNAME` und
-`PAPER_AI_BRIDGE_REDIS_PASSWORD` als **vorgeschlagene Umgebungsvariablen** für den
-Paper-Prozess. Diese Namen sind noch keine eingerichteten GitHub-Secrets: Weder Plugin noch
-Env-Auflösung oder Injection sind hier implementiert. Zugangsdaten nur im geschützten
-Laufzeit-Secret-Store des privaten Stacks bzw. Paper-Dienstes bereitstellen, nicht in der
-Repo-Config. Bot-Account-/Session-Daten verbleiben ausschließlich im privaten Stack.
-Für die noch zu implementierenden Komponenten sind `AI_BOT_REDIS_HOST`,
-`AI_BOT_REDIS_PORT`, `AI_BOT_REDIS_USERNAME`, `AI_BOT_REDIS_PASSWORD` sowie
-`AI_STATUS_REDIS_HOST`, `AI_STATUS_REDIS_PORT`, `AI_STATUS_REDIS_USERNAME` und
-`AI_STATUS_REDIS_PASSWORD` als getrennte Env-Namen vorgesehen. Der Website-Exporter ist
-optional. Getrennte, minimal berechtigte Redis-Identitäten für Bridge, Bot und Exporter
-vorsehen; keine bestehenden LuckPerms-Zugangsdaten weitergeben.
+- `AI_BRIDGE_REDIS_PASSWORD`, `AI_BOT_REDIS_PASSWORD`, `AI_STATUS_REDIS_PASSWORD`: je 64
+  kleingeschriebene Hex-Zeichen (`openssl rand -hex 32`). Nur wenn alle drei gesetzt sind,
+  aktiviert `deploy-redis.yml` die minimal berechtigten AI-Redis-Benutzer. `deploy-survival.yml`
+  injiziert `AI_BRIDGE_REDIS_PASSWORD` in `survival/plugins/FestasAIBridge/config.yml`.
+  Bot- und Status-Passwort müssen im Repo `Festas/FestasAIArchitect` denselben Wert haben.
+- `SERVER_PATH_SURVIVAL` wird auch von `deploy-ai-bridge.yml` für die Plugin-JAR genutzt.
+- Bot-Account-/Session-Daten und `GEMINI_API_KEY` verbleiben ausschließlich im AI-Repo bzw. auf
+  dem Host. Keine LuckPerms-Zugangsdaten weitergeben.
 Einrichtung und Grenzen: `docs/plugins/PaperAIBridge.md`.
 
 Der `deploy-redis`-Workflow akzeptiert optional die drei GitHub-Secrets

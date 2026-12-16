@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render reserved Redis ACL password hashes without enabling AI users."""
+"""Render Redis ACL password hashes; AI users get least-privilege rules only with all secrets."""
 
 import hashlib
 import os
@@ -11,6 +11,22 @@ PASSWORDS = {
     "ai_bridge": "AI_BRIDGE_REDIS_PASSWORD",
     "ai_bot": "AI_BOT_REDIS_PASSWORD",
     "ai_status": "AI_STATUS_REDIS_PASSWORD",
+}
+
+# Derived from the FestasAIArchitect Bridge protocol (BridgeWorker/RedisRespClient,
+# packages/shared/src/redis-bridge.ts, docs/DATA_CONTRACTS.md). No Pub/Sub, no
+# admin commands, only keys below festas:ai. %R~ grants read-only key access.
+AI_RULES = {
+    "ai_bridge": (
+        "~festas:ai:rpc:* ~festas:ai:snapshot:* -@all +ping +select"
+        " +get +set +del +xreadgroup +xautoclaim +xack +xtrim"
+        " +xgroup|create +xinfo|groups"
+    ),
+    "ai_bot": (
+        "~festas:ai:rpc:requests %R~festas:ai:rpc:reply:* %R~festas:ai:snapshot:*"
+        " -@all +ping +select +client|setinfo +xadd +get"
+    ),
+    "ai_status": "%R~festas:ai:public_status -@all +ping +select +get",
 }
 
 
@@ -47,7 +63,10 @@ def render_acl(template, environ):
         if rendered.count(line) != 1:
             raise ValueError(f"Expected exactly one disabled ACL template for {user}")
         digest = hashlib.sha256(password.encode("utf-8")).hexdigest()
-        rendered = rendered.replace(line, f"{line} #{digest}")
+        rendered = rendered.replace(
+            line,
+            f"user {user} reset on #{digest} resetchannels {AI_RULES[user]}",
+        )
     return rendered
 
 
