@@ -88,6 +88,23 @@ Unklare oder fehlende Schutzdaten werden immer als `unknown` gemeldet (fail-clos
    begrenzt. Ein eigenes BlockPlace-Limit war in den geprüften Paper-Configs nicht erkennbar.
    Bau- und Paketfrequenz konservativ halten und live beobachten, keine pauschalen Bypässe vergeben.
 
+## Architect-Schreibpfad (autonomes Bauen)
+
+Ab FestasAIArchitect#38/#43 kann die Bridge serverseitig bauen (`build.apply`/`build.undo`), ohne OP,
+Creative oder Chat-Befehle für den Bot. In `survival/plugins/FestasAIBridge/config.yml`:
+
+- `architect.zone`: KI-Zone (`world`, X/Z −256…255, Y −64…319). Nichts außerhalb wird verändert.
+- `build.enabled: true`, `allowed-materials` (Bau-Palette ohne Container, Redstone, TNT, Flüssigkeiten),
+  `replaceable-materials` (natürliches Terrain/Vegetation, das überbaut werden darf), `allow-clearing`
+  (Luft nur über ersetzbarem Terrain).
+- Jeder Batch prüft erneut Zone, Lands/WorldGuard-Claims (nur `allowed`, sonst Abbruch), Spieler im
+  Zielvolumen, geladene Chunks und TPS ≥ 18; Vorher-Zustände landen im Undo-Journal
+  (`plugins/FestasAIBridge/`).
+- **Not-Aus:** `/architect pause|resume|status|undo <jobId>` mit `festas.architect.admin`
+  (nur Admin/Owner, nie dem Bot). Pause bleibt über Neustarts erhalten.
+
+Config und JAR werden erst beim nächsten Survival-Neustart aktiv.
+
 ## Website-Status (später, nicht aktiviert)
 
 Das bestehende Muster: `tools/plan-players-export/` exportiert Plan-Daten atomar als JSON in
