@@ -17,8 +17,14 @@ Unklare oder fehlende Schutzdaten werden immer als `unknown` gemeldet (fail-clos
   X/Z −256…255, Y −64…319. Das Passwort steht im Repo nur als Platzhalter
   `__AI_BRIDGE_REDIS_PASSWORD__`; `deploy-survival.yml` ersetzt ihn aus dem Secret
   `AI_BRIDGE_REDIS_PASSWORD` und bricht ab, wenn das Secret fehlt oder ungültig ist.
-- `claimProtection.bot-uuid` bleibt leer, bis das Bot-Konto sich erstmals angemeldet hat; bis dahin
-  sind alle Claim-Abfragen `unknown` und der Bot baut nirgends.
+- `claimProtection.bot-uuid` ist die beim Survival-Login bestätigte UUID von FestasArchitect.
+  Bei Kontowechsel auch `Skript/scripts/architect_guard.sk` anpassen. Die Bridge liest die
+  Konfiguration beim Start. Die UUID ist keine Bau- oder Claim-Freigabe.
+- Nur auf Survival unterbindet `architect_guard.sk` abbrechbare Schadensereignisse für den
+  Bot (inklusive Ertrinken) und seine direkten Angriffe auf Spieler. Keine OP-, Creative-
+  oder Bypass-Rechte. Der Schutz ersetzt weder einen begehbaren Startpunkt noch eine
+  freigegebene Testwelt. Direkte Lebenspunktänderungen durch Plugins sind nicht abgedeckt.
+  Gezieltes Laden: `sk reload architect_guard`, Abschalten: `sk unload architect_guard`.
 - JAR: Workflow **Deploy FestasAIBridge JAR (survival)** (`deploy-ai-bridge.yml`, manuell) baut das
   Plugin aus einem Commit von `Festas/FestasAIArchitect`, prüft SHA-256, sichert eine vorhandene JAR
   nach `plugins/FestasAIBridge/jar-backups/` und schreibt `INSTALLED_VERSION`. Aktiv ab dem nächsten

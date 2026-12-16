@@ -29,5 +29,5 @@ performance:
 claimProtection:
   # Lands and WorldGuard are installed; every unclear result stays "unknown".
   required: true
-  # UUID of the dedicated bot account after its first Microsoft login. Empty = all claims unknown.
-  bot-uuid: ""
+  # FestasArchitect; keep in sync with Skript/scripts/architect_guard.sk.
+  bot-uuid: "a5261064-fa26-49b7-8059-e483c6378c23"
