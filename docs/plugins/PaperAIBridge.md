@@ -30,6 +30,23 @@ Unklare oder fehlende Schutzdaten werden immer als `unknown` gemeldet (fail-clos
   nach `plugins/FestasAIBridge/jar-backups/` und schreibt `INSTALLED_VERSION`. Aktiv ab dem nächsten
   Survival-Neustart (täglich 03:55 Europe/Berlin). Der normale Survival-Deploy schließt JARs aus.
 
+## Geplanter Architect-Schreibpfad
+
+Der Schreibpfad einschließlich `/architect pause|resume|status|undo <jobId>` und
+`festas.architect.admin` ist noch nicht verfügbar: Der Upstream-PR
+[#38](https://github.com/Festas/FestasAIArchitect/pull/38) ist ein Entwurf. Die aktuelle Bridge
+bleibt lesend; unbekannte `architect`-Config-Schlüssel würden keinen Schutz aktivieren. Vor einer
+Aktivierung müssen der endgültige Config-Vertrag, das installierte JAR und die Prüfungen für Bounds,
+Claims, Allowlist, TPS, Journal und persistenten Not-Aus zusammen überprüft werden.
+
+Die vorgesehene KI-Zone heißt `festas-ai-city` in `world`, X/Z −256…255 und Y −64…319;
+Einrichtung und Prüfung erfolgen wie in [WorldGuard.md](WorldGuard.md) beschrieben. Bestehende
+Lands-Claims bleiben unangetastet: Der Schreibpfad muss sie auch bei Überlappung respektieren und
+geschützte oder unklare Positionen ausschließen; dies vor dem ersten Bau live verifizieren.
+WorldGuard-Mitgliedschaft ersetzt keinen Lands-Claim-Check. Solange der Not-Aus nicht nachweislich
+funktioniert, keine Schreibaufträge freigeben. Änderungen an Bridge-Config/JAR erfordern einen
+Survival-Neustart, keinen Proxy-Neustart.
+
 ## Storage, Netzwerk & Secrets
 
 - Namespace **`festas:ai:*`**, keine Pub/Sub-Kanäle. Keys: Stream `festas:ai:rpc:requests`
