@@ -45,13 +45,17 @@ Unklare oder fehlende Schutzdaten werden immer als `unknown` gemeldet (fail-clos
 
 ## Bot-Zugang und Schutz
 
-1. **Versionen und Routing:** Im Repo sind weder ViaVersion-/ViaBackwards-Configs noch installierte
-   JARs nachgewiesen; JARs sind kein verlässlicher Repo-Inventarstand. Auf den tatsächlich laufenden
-   Instanzen kompatible Builds und Unterstützung der gesamten Kette **1.21.4 → Paper 26.2**
-   prüfen und fehlende Übersetzungskomponenten installieren. ViaBackwards benötigt ViaVersion;
-   Position und unterstützte Versionen anhand der tatsächlich eingesetzten Releases verifizieren.
-   Velocity nutzt Online-Mode und schickt neue Verbindungen zunächst in die Lobby. Der Bot benötigt
-   ein gültiges Konto und einen zulässigen Weg nach `survival`; kein globales Routing ändern.
+1. **Versionen und Routing:** Der Server läuft auf Paper 26.2, während der Chat-Pilot Mineflayer
+   mit Protokoll 1.21.4 verwendet. Der manuelle Workflow
+   `.github/workflows/install-via-protocol.yml` installiert ausschließlich auf Velocity die
+   offiziellen ViaVersion- und ViaBackwards-JARs 5.13.0. Die Downloads sind auf feste SHA-256-
+   Hashes gepinnt und werden vor dem Kopieren geprüft; vorhandene gleichnamige JARs werden
+   gesichert. ViaBackwards benötigt ViaVersion. Die Upstream-Releases nennen Unterstützung bis
+   Minecraft 26.4; das ist ein Kompatibilitätshinweis, aber kein Live-Test dieser Serverkette.
+   Der Workflow startet Velocity nicht neu: Ein Neustart trennt alle verbundenen Spieler und
+   braucht eine vorherige Betreiberwarnung bzw. ein Wartungsfenster. Erst danach die tatsächliche
+   Verbindung **1.21.4 → Velocity → Lobby → Survival 26.2** unabhängig prüfen. Velocity nutzt
+   Online-Mode und routet neue Verbindungen zunächst in die Lobby. Kein globales Routing ändern.
 2. **Reconnect und Betrieb:** Velocity setzt `login-ratelimit = 3000` ms, Survival in `bukkit.yml`
    `connection-throttle: 4000` ms. Exponentielles Reconnect-Backoff mit Jitter oberhalb beider
    Werte und Behandlung des täglichen Survival-Neustarts um 03:55 Europe/Berlin vorsehen; die
