@@ -1,0 +1,143 @@
+name: Install Minecraft protocol translators on Velocity
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_install:
+        description: Install the pinned ViaVersion and ViaBackwards releases on the Velocity proxy
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-proxy
+  cancel-in-progress: false
+
+jobs:
+  install:
+    if: inputs.confirm_install
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VIAVERSION_SHA256: ee701c51831df6a3e448fcbd25524c44a91fda0f5ce43b05cc4fe384c44f0c6f
+      VIABACKWARDS_SHA256: 29bf2a19ea4cb32029694053646fb4f60cddf71987394c1fd6e48444854bc0bf
+      VIAVERSION_URL: https://github.com/ViaVersion/ViaVersion/releases/download/5.13.0/ViaVersion-5.13.0.jar
+      VIABACKWARDS_URL: https://github.com/ViaVersion/ViaBackwards/releases/download/5.13.0/ViaBackwards-5.13.0.jar
+    steps:
+      - name: Download and verify official releases
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --silent --show-error "$VIAVERSION_URL" -o ViaVersion.jar
+          curl --fail --location --retry 3 --silent --show-error "$VIABACKWARDS_URL" -o ViaBackwards.jar
+          printf '%s  %s\n' "$VIAVERSION_SHA256" ViaVersion.jar "$VIABACKWARDS_SHA256" ViaBackwards.jar | sha256sum --check
+
+      - name: Prepare SSH
+        shell: bash
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          [[ "$SSH_HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]]
+          [[ "$SSH_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
+          [[ -n "$SSH_PRIVATE_KEY" ]]
+          install -d -m 700 "$RUNNER_TEMP/ssh"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$RUNNER_TEMP/ssh/id"
+          chmod 600 "$RUNNER_TEMP/ssh/id"
+          ssh-keyscan -H "$SSH_HOST" > "$RUNNER_TEMP/ssh/known_hosts"
+          chmod 600 "$RUNNER_TEMP/ssh/known_hosts"
+          cat > "$RUNNER_TEMP/ssh/config" <<EOF
+          Host proxy
+            HostName $SSH_HOST
+            User $SSH_USER
+            IdentityFile $RUNNER_TEMP/ssh/id
+            IdentitiesOnly yes
+            IdentityAgent none
+            BatchMode yes
+            StrictHostKeyChecking yes
+            UserKnownHostsFile $RUNNER_TEMP/ssh/known_hosts
+            GlobalKnownHostsFile /dev/null
+            UpdateHostKeys no
+            PasswordAuthentication no
+            KbdInteractiveAuthentication no
+            PreferredAuthentications publickey
+            ClearAllForwardings yes
+            RequestTTY no
+            ConnectTimeout 15
+          EOF
+          chmod 600 "$RUNNER_TEMP/ssh/config"
+
+      - name: Install verified plugins with backups
+        shell: bash
+        env:
+          SERVER_PATH_PROXY: ${{ secrets.SERVER_PATH_PROXY }}
+          VIAVERSION_SHA256: ee701c51831df6a3e448fcbd25524c44a91fda0f5ce43b05cc4fe384c44f0c6f
+          VIABACKWARDS_SHA256: 29bf2a19ea4cb32029694053646fb4f60cddf71987394c1fd6e48444854bc0bf
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$SERVER_PATH_PROXY" =~ ^/[A-Za-z0-9_./-]+/plugins$ ]]
+          [[ "$SERVER_PATH_PROXY" != *"/../"* && "$SERVER_PATH_PROXY" != */.. ]]
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+
+          scp -F "$RUNNER_TEMP/ssh/config" ViaVersion.jar "proxy:via-version-${RUN_ID}.jar"
+          scp -F "$RUNNER_TEMP/ssh/config" ViaBackwards.jar "proxy:via-backwards-${RUN_ID}.jar"
+          ssh -F "$RUNNER_TEMP/ssh/config" proxy bash -s -- \
+            "$SERVER_PATH_PROXY" "$RUN_ID" "$VIAVERSION_SHA256" "$VIABACKWARDS_SHA256" <<'REMOTE'
+          set -euo pipefail
+          plugins="$1"
+          run_id="$2"
+          via_version_sha="$3"
+          via_backwards_sha="$4"
+          version_upload="$HOME/via-version-${run_id}.jar"
+          backwards_upload="$HOME/via-backwards-${run_id}.jar"
+          version_stage="$plugins/.ViaVersion.jar.new.${run_id}"
+          backwards_stage="$plugins/.ViaBackwards.jar.new.${run_id}"
+          trap 'rm -f -- "$version_upload" "$backwards_upload" "$version_stage" "$backwards_stage"' EXIT
+
+          if [[ "$plugins" != /*/plugins || ! -d "$plugins" || -L "$plugins" ]]; then
+            echo 'Proxy plugin directory is missing or invalid.' >&2
+            exit 1
+          fi
+          plugins="$(cd -- "$plugins" && pwd -P)"
+          [[ "$(basename "$plugins")" == plugins ]]
+          [[ -f "$version_upload" && ! -L "$version_upload" ]]
+          [[ -f "$backwards_upload" && ! -L "$backwards_upload" ]]
+          printf '%s  %s\n' "$via_version_sha" "$version_upload" | sha256sum --check --status
+          printf '%s  %s\n' "$via_backwards_sha" "$backwards_upload" | sha256sum --check --status
+
+          install -m 644 "$version_upload" "$version_stage"
+          install -m 644 "$backwards_upload" "$backwards_stage"
+          printf '%s  %s\n' "$via_version_sha" "$version_stage" | sha256sum --check --status
+          printf '%s  %s\n' "$via_backwards_sha" "$backwards_stage" | sha256sum --check --status
+
+          backup_root="$(dirname "$plugins")/via-protocol-backups"
+          backup_dir="$backup_root/$(date -u +%Y%m%dT%H%M%SZ)-${run_id}"
+          install -d -m 700 "$backup_dir"
+          for name in ViaVersion ViaBackwards; do
+            target="$plugins/${name}.jar"
+            if [[ -L "$target" ]]; then
+              echo "Refusing to replace symlink: ${name}.jar" >&2
+              exit 1
+            fi
+            if [[ -e "$target" ]]; then
+              [[ -f "$target" ]]
+              cp -p -- "$target" "$backup_dir/${name}.jar"
+            fi
+          done
+
+          mv -f -- "$version_stage" "$plugins/ViaVersion.jar"
+          mv -f -- "$backwards_stage" "$plugins/ViaBackwards.jar"
+          echo 'Installed verified ViaVersion 5.13.0 and ViaBackwards 5.13.0. Backup created when prior JARs existed.'
+          echo 'Restart the Velocity proxy during a planned maintenance window to load them.'
+          REMOTE
+
+      - name: Remove SSH material
+        if: always()
+        shell: bash
+        run: rm -rf -- "$RUNNER_TEMP/ssh"

@@ -18,6 +18,14 @@ Vollständige Übersicht aller verwendeten Plugins pro Server.
 
 ## Velocity Proxy Plugins
 
+### Protocol-Kompatibilität
+
+#### ViaVersion + ViaBackwards
+- **Funktion:** Erlaubt älteren Minecraft-Clients, den neueren 26.2-Netzwerkserver über Velocity zu betreten.
+- **Version:** Upstream 5.13.0; ViaBackwards benötigt ViaVersion.
+- **Installation:** `.github/workflows/install-via-protocol.yml` lädt offizielle Releases mit fest gepinnten SHA-256-Prüfsummen und sichert vorhandene JARs. Die Installation startet Velocity absichtlich nicht neu.
+- **Betrieb:** Erst nach einem angekündigten Proxy-Neustart wirksam. Die konkrete Kette 1.21.4 → Velocity → Lobby → 26.2 muss anschließend im Spiel getestet werden; Upstream-Supportangaben ersetzen keinen Live-Test.
+
 ### Core Plugins
 
 #### ForceResourcepacks
