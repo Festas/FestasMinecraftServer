@@ -30,6 +30,47 @@ Web-Editor (`/lp editor`) ist der bevorzugte Weg, Gruppen/Nodes zu ändern.
 - Rang setzen: `/lp user <player> group set <group>` bzw. Track: `/lp user <player> promote <track>`.
 - Kontext-basierte Rechte (pro Server/Welt) → `contexts.json` + `config.yml`.
 
+## Geplante Architect-Berechtigung (Survival)
+
+Der Schreibpfad von FestasAIArchitect ist noch **nicht implementiert**; Upstream
+[#38](https://github.com/Festas/FestasAIArchitect/pull/38) ist weiterhin ein Draft. Die
+Berechtigung `festas.architect.admin` und die geplanten Befehle
+`/architect pause|resume|status|undo <jobId>` sind daher nur vorgemerkt und derzeit nicht nutzbar.
+Erst nach Merge/Implementierung und Prüfung des tatsächlich installierten Builds Änderungen an der
+LuckPerms-Datenbank erwägen.
+
+Wenn der Schreibpfad freigegeben wird, soll der Node ausschließlich bestehenden, live bestätigten
+Admin-/Owner-Gruppen erteilt werden und möglichst auf `server=survival` begrenzt sein. Beispiel für
+eine **erst nach Verifikation auszuführende** Gruppenänderung:
+
+```text
+/lp group <live-verifizierte-admin-oder-owner-gruppe> permission set festas.architect.admin true server=survival
+```
+
+Die LuckPerms-Datenbank `s4_perms` ist geteilt: Ein solcher Eintrag wird dort netzwerkweit
+gespeichert; der Kontext `server=survival` begrenzt, wo er gilt. Keine Änderung an `config.yml`
+vornehmen und keinen kontextlosen/globalen Grant setzen.
+
+**Gruppennamen nicht erraten:** Die Repo-Datei
+`survival/plugins/Skript/scripts/ranks_setup.sk` führt bei ihrem Setup Gruppen wie `security`,
+`manager`, `vorstand` und `inhaber` auf; sie beweist weder, dass diese aktuell in der Live-DB
+vorhanden sind, noch welche davon Admin-/Owner-Zugriff haben. `adminvater` erscheint dort unter
+Donator-Rängen und darf nicht allein wegen seines Namens als Admin-Gruppe gelten. Vor jeder
+Änderung die aktuellen Gruppen und ihre Rolle mit dem Betreiber anhand der Live-DB bestätigen
+(z. B. `/lp listgroups` und Gruppeninformationen/Vererbung im LuckPerms-Web-Editor).
+
+**Vor und nach einem Grant effektiv prüfen:** Für die bestätigten Zielgruppen und Testkonten den
+direkten Node, Eltern-/Vererbungsgruppen und deren Nodes prüfen. Insbesondere direkte und geerbte
+`*`, `festas.*`, `festas.architect.*` sowie `festas.architect.admin` einschließlich Kontexten
+ausschließen bzw. bewerten; danach die effektive Berechtigung im Kontext `server=survival` mit
+LuckPerms prüfen. Auch Operator-/OP-Status separat kontrollieren, da er Berechtigungsprüfungen
+umgehen kann. Keine Wildcards oder OP-Rechte als Ersatz vergeben.
+
+Für den Bot können die Standardgruppe oder eine dedizierte minimal berechtigte Gruppe bestehen
+bleiben bzw. genutzt werden; notwendige Minimalgruppen sind nicht pauschal auszuschließen. Dem Bot
+keine Admin-/Bypass-Rechte und insbesondere nicht `festas.architect.admin` erteilen – auch nicht
+vorübergehend.
+
 ## Cross-Server / Gotchas
 - **Eine geteilte DB** → Änderungen gelten überall. `config.yml` je Server nur bei server-spezifischen
   Kontexten unterschiedlich; DB-Zugang identisch (Platzhalter).
