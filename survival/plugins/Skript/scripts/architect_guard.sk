@@ -1,0 +1,12 @@
+options:
+    architect: a5261064-fa26-49b7-8059-e483c6378c23
+
+on damage of player:
+    if "%uuid of victim%" is "{@architect}":
+        cancel event
+    else if attacker is a player:
+        if "%uuid of attacker%" is "{@architect}":
+            cancel event
+
+on script load:
+    send "FestasArchitect damage guard loaded" to console

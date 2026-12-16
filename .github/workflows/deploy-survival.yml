@@ -6,6 +6,10 @@ on:
     paths: ['survival/plugins/**']
   workflow_dispatch:
     inputs:
+      architect_only:
+        description: 'Nur Architect-Schutz und Bridge-Konfiguration übertragen und das Schutzskript laden'
+        type: boolean
+        default: false
       replace_folder:
         description: 'Einzelnen Plugin-Ordner gezielt hochladen/überschreiben (z.B. MMOCore) - leer lassen für normalen Deploy. Es werden NIE Dateien auf dem Server gelöscht.'
         required: false
@@ -232,7 +236,50 @@ jobs:
           SSH_USER: ${{ secrets.SSH_USER }}
           SERVER_PATH: ${{ secrets.SERVER_PATH_SURVIVAL }} # Endet auf .../plugins
           REPLACE_FOLDER: ${{ github.event.inputs.replace_folder }}
+          ARCHITECT_ONLY: ${{ inputs.architect_only }}
         run: |
+          if [[ "$ARCHITECT_ONLY" == true ]]; then
+            set -euo pipefail
+            [[ "$GITHUB_REF" == refs/heads/main && -z "$REPLACE_FOLDER" ]]
+            server=cfb531d8-3843-4bff-a8d5-b534aa58fc92
+            [[ "${SERVER_PATH%/}" == "/var/lib/pterodactyl/volumes/$server/plugins" ]]
+            target="$SSH_USER@$SSH_HOST"
+            opts=(-i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o BatchMode=yes)
+            for file in Skript/scripts/architect_guard.sk FestasAIBridge/config.yml; do
+              src="survival/plugins/$file"
+              dest="$SERVER_PATH/$file"
+              scp "${opts[@]}" "$src" "$target:$dest"
+              digest=$(sha256sum "$src" | cut -d' ' -f1)
+              printf '%s  %s\n' "$digest" "$dest" | ssh "${opts[@]}" "$target" 'sha256sum --check --status'
+              echo "Verified: $file"
+            done
+            ssh "${opts[@]}" "$target" bash -s -- "$server" <<'REMOTE'
+          set -euo pipefail
+          server=$1
+          docker info >/dev/null
+          # Never attach to a console that closes its input when we detach.
+          state=$(docker inspect -f '{{.State.Running}} {{.Config.Tty}} {{.Config.OpenStdin}} {{.Config.StdinOnce}}' "$server")
+          if [[ "$state" != 'true true true false' ]]; then
+            echo "::error::Console unavailable ($state); run sk reload architect_guard in Survival."
+            exit 1
+          fi
+          since=$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)
+          # Docker's detach sequence (Ctrl-P, Ctrl-Q) can return nonzero. Check the actual load marker.
+          result=0
+          { sleep 2; printf 'sk reload architect_guard\r'; sleep 2; printf '\020\021'; } |
+            timeout 10 script -qec "docker attach --sig-proxy=false $server" /dev/null >/dev/null 2>&1 || result=$?
+          sleep 2
+          if ! docker logs --since "$since" "$server" 2>&1 | awk '
+            /FestasArchitect damage guard loaded/ { loaded=1 }
+            /[Ee]ncountered [1-9]|[Ll]ine [0-9]+:.*architect_guard|[Ee]rror.*architect_guard/ { failed=1 }
+            END { exit !(loaded && !failed) }'; then
+            echo "::error::Guard reload unconfirmed (console exit $result); check Survival console."
+            exit 1
+          fi
+          echo "Survival confirmed architect_guard load."
+          REMOTE
+            exit 0
+          fi
           # Input validation: reject path traversal and only allow a single safe
           # folder name (must start with an alphanumeric/underscore; no '/', no '..',
           # no leading '.' or '-'). This prevents REPLACE_FOLDER values like '.' or
