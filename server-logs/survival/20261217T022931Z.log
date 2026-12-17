@@ -1,0 +1,54 @@
+[00:00:56] [Server thread/INFO]: Festas lost connection: Disconnected
+[00:00:56] [Server thread/INFO]: Festas left the game
+[00:03:34] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[00:03:34] [Server thread/INFO]: FestasArchitect left the game
+[00:03:43] [User Authenticator #50/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[00:03:43] [Server thread/INFO]: FestasArchitect joined the game
+[00:03:43] [Server thread/INFO]: FestasArchitect[/128.140.99.121:50186] logged in with entity id 43038 at ([minecraft:overworld]-9981.699190656225, 74.0, 10024.123336173012)
+[00:11:44] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[00:11:44] [Server thread/INFO]: FestasArchitect left the game
+[00:11:53] [User Authenticator #51/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[00:11:53] [Server thread/INFO]: FestasArchitect joined the game
+[00:11:53] [Server thread/INFO]: FestasArchitect[/128.140.99.121:37808] logged in with entity id 43751 at ([minecraft:overworld]-9981.697963058674, 74.0, 10024.089536532634)
+[00:22:22] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[00:22:22] [Server thread/INFO]: FestasArchitect left the game
+[00:22:31] [User Authenticator #52/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[00:22:31] [Server thread/INFO]: FestasArchitect joined the game
+[00:22:31] [Server thread/INFO]: FestasArchitect[/128.140.99.121:37410] logged in with entity id 44804 at ([minecraft:overworld]-9994.6941470627, 72.0, 10019.3308128266)
+[00:31:57] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[00:31:57] [Server thread/INFO]: FestasArchitect left the game
+[00:32:06] [User Authenticator #53/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[00:32:06] [Server thread/INFO]: FestasArchitect joined the game
+[00:32:06] [Server thread/INFO]: FestasArchitect[/128.140.99.121:48950] logged in with entity id 45830 at ([minecraft:overworld]-9994.6941470627, 72.0, 10019.3308128266)
+[00:32:06] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[00:32:06] [Server thread/INFO]: FestasArchitect left the game
+[00:32:13] [User Authenticator #54/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[00:32:13] [Server thread/INFO]: FestasArchitect joined the game
+[00:32:13] [Server thread/INFO]: FestasArchitect[/128.140.99.121:48974] logged in with entity id 45831 at ([minecraft:overworld]-9994.6941470627, 72.0, 10019.3308128266)
+[00:41:00] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[00:41:00] [Server thread/INFO]: FestasArchitect left the game
+[00:41:10] [User Authenticator #55/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[00:41:10] [Server thread/INFO]: FestasArchitect joined the game
+[00:41:10] [Server thread/INFO]: FestasArchitect[/128.140.99.121:59356] logged in with entity id 47312 at ([minecraft:overworld]-9994.6941470627, 72.0, 10019.3308128266)
+[00:49:43] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[00:49:43] [Server thread/INFO]: FestasArchitect left the game
+[00:49:52] [User Authenticator #56/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[00:49:52] [Server thread/INFO]: FestasArchitect joined the game
+[00:49:52] [Server thread/INFO]: FestasArchitect[/128.140.99.121:33192] logged in with entity id 48170 at ([minecraft:overworld]-9994.6941470627, 72.0, 10019.3308128266)
+[00:57:18] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[00:57:18] [Server thread/INFO]: FestasArchitect left the game
+[00:57:27] [User Authenticator #57/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[00:57:27] [Server thread/INFO]: FestasArchitect joined the game
+[00:57:27] [Server thread/INFO]: FestasArchitect[/128.140.99.121:51674] logged in with entity id 48920 at ([minecraft:overworld]-9994.6941470627, 72.0, 10019.3308128266)
+[01:09:15] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[01:09:15] [Server thread/INFO]: FestasArchitect left the game
+[01:09:25] [User Authenticator #58/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[01:09:25] [Server thread/INFO]: FestasArchitect joined the game
+[01:09:25] [Server thread/INFO]: FestasArchitect[/128.140.99.121:51876] logged in with entity id 50071 at ([minecraft:overworld]-9994.6941470627, 72.0, 10019.3308128266)
+[02:40:04] [Server thread/INFO]: FestasArchitect neue Bilanz: 18,000.00€
+[02:40:04] [Server thread/INFO]: Displaying particle minecraft:happy_villager
+[02:40:04] [Server thread/INFO]:  Neuer Rang: Chiller
+[02:40:04] [luckperms-command-executor/INFO]: [LP] Promoting festasarchitect along track autorank from knecht to chiller in context global.
+[02:40:04] [luckperms-command-executor/INFO]: [LP] default ---> lauch ---> knecht ---> chiller ---> ticker ---> hustler ---> macher ---> tuersteher ---> bratan ---> bre ---> ehrenmann ---> loewe ---> maschine ---> baba ---> maincharacter
+[02:40:04] [luckperms-worker-7/INFO]: [LuckPerms] [Messaging] Sending log with id: abf594b4-4d65-46c7-b7a7-7114faf2a353
+[02:40:04] [luckperms-worker-6/INFO]: [LuckPerms] [Messaging] Sending user ping for 'festasarchitect' with id: 211efc74-57a1-466b-84e9-fa742652c70f

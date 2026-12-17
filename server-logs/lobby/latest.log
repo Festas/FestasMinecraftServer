@@ -1,21 +1,47 @@
-[01:27:25] [luckperms-worker-0/WARN]: [LuckPerms] Redis pubsub connection dropped, trying to re-open the connection
-me.lucko.luckperms.lib.jedis.exceptions.JedisConnectionException: Unexpected end of stream.
-	at me.lucko.luckperms.lib.jedis.util.RedisInputStream.ensureFill(RedisInputStream.java:259) ~[?:?]
-	at me.lucko.luckperms.lib.jedis.util.RedisInputStream.readByte(RedisInputStream.java:55) ~[?:?]
-	at me.lucko.luckperms.lib.jedis.Protocol.process(Protocol.java:131) ~[?:?]
-	at me.lucko.luckperms.lib.jedis.Protocol.read(Protocol.java:221) ~[?:?]
-	at me.lucko.luckperms.lib.jedis.Connection.protocolRead(Connection.java:379) ~[?:?]
-	at me.lucko.luckperms.lib.jedis.Connection.readProtocolWithCheckingBroken(Connection.java:392) ~[?:?]
-	at me.lucko.luckperms.lib.jedis.Connection.getUnflushedObject(Connection.java:349) ~[?:?]
-	at me.lucko.luckperms.lib.jedis.JedisPubSubBase.process(JedisPubSubBase.java:115) ~[?:?]
-	at me.lucko.luckperms.lib.jedis.JedisPubSubBase.proceed(JedisPubSubBase.java:92) ~[?:?]
-	at me.lucko.luckperms.lib.jedis.UnifiedJedis.subscribe(UnifiedJedis.java:3821) ~[?:?]
-	at me.lucko.luckperms.common.messaging.redis.RedisMessenger$Subscription.run(RedisMessenger.java:140) ~[?:?]
-	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1753) ~[?:?]
-	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1745) ~[?:?]
-	at java.base/java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(ForkJoinTask.java:1662) ~[?:?]
-	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511) ~[?:?]
-	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450) ~[?:?]
-	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019) ~[?:?]
-	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187) ~[?:?]
-[01:27:30] [luckperms-worker-0/INFO]: [LuckPerms] Redis pubsub connection re-established
+[00:03:38] [User Authenticator #50/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[00:03:38] [Server thread/INFO]: FestasArchitect joined the game
+[00:03:38] [Server thread/INFO]: FestasArchitect[/128.140.99.121:34694] logged in with entity id 578 at ([minecraft:overworld]295.5, 50.0, -1175.5)
+[00:03:43] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[00:03:43] [Server thread/INFO]: FestasArchitect left the game
+[00:11:48] [User Authenticator #51/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[00:11:48] [Server thread/INFO]: FestasArchitect joined the game
+[00:11:48] [Server thread/INFO]: FestasArchitect[/128.140.99.121:42044] logged in with entity id 590 at ([minecraft:overworld]295.5, 50.0, -1175.5)
+[00:11:53] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[00:11:53] [Server thread/INFO]: FestasArchitect left the game
+[00:22:26] [User Authenticator #52/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[00:22:26] [Server thread/INFO]: FestasArchitect joined the game
+[00:22:26] [Server thread/INFO]: FestasArchitect[/128.140.99.121:54470] logged in with entity id 602 at ([minecraft:overworld]295.5, 50.0, -1175.5)
+[00:22:31] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[00:22:31] [Server thread/INFO]: FestasArchitect left the game
+[00:32:00] [User Authenticator #53/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[00:32:01] [Server thread/INFO]: FestasArchitect joined the game
+[00:32:01] [Server thread/INFO]: FestasArchitect[/128.140.99.121:48794] logged in with entity id 614 at ([minecraft:overworld]295.5, 50.0, -1175.5)
+[00:32:06] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[00:32:06] [Server thread/INFO]: FestasArchitect left the game
+[00:32:08] [User Authenticator #54/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[00:32:08] [Server thread/INFO]: FestasArchitect joined the game
+[00:32:08] [Server thread/INFO]: FestasArchitect[/128.140.99.121:51948] logged in with entity id 626 at ([minecraft:overworld]295.5, 50.0, -1175.5)
+[00:32:13] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[00:32:13] [Server thread/INFO]: FestasArchitect left the game
+[00:41:04] [User Authenticator #55/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[00:41:04] [Server thread/INFO]: FestasArchitect joined the game
+[00:41:04] [Server thread/INFO]: FestasArchitect[/128.140.99.121:51290] logged in with entity id 627 at ([minecraft:overworld]295.5, 50.0, -1175.5)
+[00:41:10] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[00:41:10] [Server thread/INFO]: FestasArchitect left the game
+[00:49:46] [User Authenticator #56/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[00:49:47] [Server thread/INFO]: FestasArchitect joined the game
+[00:49:47] [Server thread/INFO]: FestasArchitect[/128.140.99.121:39582] logged in with entity id 639 at ([minecraft:overworld]295.5, 50.0, -1175.5)
+[00:49:52] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[00:49:52] [Server thread/INFO]: FestasArchitect left the game
+[00:57:22] [User Authenticator #57/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[00:57:22] [Server thread/INFO]: FestasArchitect joined the game
+[00:57:22] [Server thread/INFO]: FestasArchitect[/128.140.99.121:45806] logged in with entity id 651 at ([minecraft:overworld]295.5, 50.0, -1175.5)
+[00:57:27] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[00:57:27] [Server thread/INFO]: FestasArchitect left the game
+[01:09:19] [User Authenticator #58/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[01:09:19] [Server thread/INFO]: FestasArchitect joined the game
+[01:09:19] [Server thread/INFO]: FestasArchitect[/128.140.99.121:45128] logged in with entity id 663 at ([minecraft:overworld]295.5, 50.0, -1175.5)
+[01:09:25] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[01:09:25] [Server thread/INFO]: FestasArchitect left the game
+[02:40:04] [luckperms-worker-2/INFO]: [LP] LOG > (Console) [U] (festasarchitect)
+[02:40:04] [luckperms-worker-2/INFO]: [LP] LOG > promote autorank
