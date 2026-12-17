@@ -59,6 +59,7 @@ done
 now=$(docker inspect -f '{{.State.Running}} {{.State.StartedAt}}' "$server")
 echo "survival_running=${now%% *} started=${now#* }"
 [[ "$now" == "true "* && "${now#true }" != "$before" ]]
+sleep 30  # let Paper rotate the previous latest.log
 for i in $(seq 1 36); do
   # Paper writes to logs/latest.log (rotated at startup), not to the container's stdout log.
   if [[ ../logs/latest.log -nt "$marker" ]] && grep -q 'Bounded Paper bridge enabled' ../logs/latest.log; then
