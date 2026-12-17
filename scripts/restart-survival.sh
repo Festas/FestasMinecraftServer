@@ -11,7 +11,8 @@ console() {
     timeout 8 script -qec "docker attach --sig-proxy=false $server" /dev/null >/dev/null 2>&1 || true
 }
 before=$(docker inspect -f '{{.State.StartedAt}}' "$server")
-since=$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)
+marker=$(mktemp)
+trap 'rm -f "$marker"' EXIT
 
 wings_token() {
   local file=/etc/pterodactyl/config.yml
@@ -58,8 +59,10 @@ done
 now=$(docker inspect -f '{{.State.Running}} {{.State.StartedAt}}' "$server")
 echo "survival_running=${now%% *} started=${now#* }"
 [[ "$now" == "true "* && "${now#true }" != "$before" ]]
+sleep 30  # let Paper rotate the previous latest.log
 for i in $(seq 1 36); do
-  if docker logs --since "$since" "$server" 2>&1 | grep -q 'Bounded Paper bridge enabled'; then
+  # Paper writes to logs/latest.log (rotated at startup), not to the container's stdout log.
+  if [[ ../logs/latest.log -nt "$marker" ]] && grep -q 'Bounded Paper bridge enabled' ../logs/latest.log; then
     echo "bridge_enabled=true"; exit 0
   fi
   sleep 10
