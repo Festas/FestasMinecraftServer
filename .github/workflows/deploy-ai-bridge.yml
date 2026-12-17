@@ -1,7 +1,8 @@
 name: Deploy FestasAIBridge JAR (survival)
 
 # Poll public AI main without granting the AI account any server access.
-# The plugin is loaded at the next survival restart (daily 03:55 Europe/Berlin).
+# The plugin is loaded at the next survival restart (daily 03:55 Europe/Berlin), or right away
+# with restart_survival (2-minute player warning, save-all, Wings restart).
 on:
   workflow_dispatch:
     inputs:
@@ -11,6 +12,10 @@ on:
         default: false
       remove_bot_op:
         description: With diagnose enabled, revoke OP only from the dedicated FestasArchitect account
+        type: boolean
+        default: false
+      restart_survival:
+        description: After staging, warn players and restart Survival now so the bridge update loads immediately
         type: boolean
         default: false
   schedule:
@@ -134,6 +139,7 @@ jobs:
           CHECKSUM: ${{ needs.build.outputs.checksum }}
           DIAGNOSE: ${{ inputs.diagnose }}
           REMOVE_BOT_OP: ${{ inputs.remove_bot_op }}
+          RESTART_SURVIVAL: ${{ inputs.restart_survival }}
         run: |
           set -euo pipefail
           umask 077
@@ -190,3 +196,6 @@ jobs:
               trap 'rm -rf -- \"\$stage\"' EXIT
               tar --no-same-owner -xf - -C \"\$stage\"
               bash \"\$stage/scripts/stage-ai-bridge.sh\" \"\$stage\" $SHA $CHECKSUM"
+          if [[ "$RESTART_SURVIVAL" == true ]]; then
+            ssh "${opts[@]}" "$target" "cd '${SERVER_PATH%/}' && bash -s" < scripts/restart-survival.sh
+          fi

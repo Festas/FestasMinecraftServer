@@ -106,7 +106,10 @@ Creative oder Chat-Befehle für den Bot. In `survival/plugins/FestasAIBridge/con
 - **Not-Aus:** `/architect pause|resume|status|undo <jobId>` mit `festas.architect.admin`
   (nur Admin/Owner, nie dem Bot). Pause bleibt über Neustarts erhalten.
 
-Config und JAR werden erst beim nächsten Survival-Neustart aktiv.
+Config und JAR werden erst beim nächsten Survival-Neustart aktiv. Mit der Workflow-Option
+`restart_survival` warnt `scripts/restart-survival.sh` die Spieler 2 Minuten vorher, speichert und startet
+Survival sofort über die lokale Wings-API neu (Fallback: CMI `RestartWarning`). `build.reach: 48` erlaubt
+der Bridge, verifizierte Blöcke bis 48 Blöcke um den Bot zu setzen.
 
 ## Website-Status (später, nicht aktiviert)
 
