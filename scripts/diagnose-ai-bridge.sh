@@ -51,9 +51,16 @@ fi
 since=$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)
 { sleep 2; printf '%s\r' "$command"; sleep 2
   printf 'architect status\r'; sleep 1
+  printf 'minecraft:data get entity FestasArchitect Pos\r'; sleep 1
   printf '\020\021'; } |
   timeout 10 script -qec "docker attach --sig-proxy=false $server" /dev/null >/dev/null 2>&1 || true
 docker logs --since "$since" "$server" 2>&1 | grep -oE 'Architect build bridge is (paused|running)' | tail -1
+sleep 1
+# Fixed-format presence/position of the dedicated bot only.
+pos=$(grep -aoE 'FestasArchitect has the following entity data: \[-?[0-9.]+d, -?[0-9.]+d, -?[0-9.]+d\]' ../logs/latest.log | tail -1 |
+  grep -oE '\[.*\]' || true)
+if [[ -n "$pos" ]]; then echo "bot_in_survival_pos=$pos"; else echo "bot_in_survival=false_or_unknown"; fi
+grep -aoE 'FestasArchitect (joined the game|left the game|lost connection: .{0,60})' ../logs/latest.log | tail -4 || true
 after=$(bot_operator)
 echo "dedicated_bot_is_operator=$after"
 if [[ "${1:-report}" == remove-bot-op ]]; then
