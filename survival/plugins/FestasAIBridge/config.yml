@@ -47,6 +47,8 @@ build:
   max-volume: 262144
   max-blocks-per-tick: 64
   timeout-ms: 300000
+  # Max distance between the online bot and each target (FestasAIArchitect ARCHITECT_BRIDGE_REACH=47).
+  reach: 48
   allow-clearing: true
   allowed-materials:
     - minecraft:oak_planks
