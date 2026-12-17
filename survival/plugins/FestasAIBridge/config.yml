@@ -331,6 +331,27 @@ build:
     - minecraft:white_wall_banner
     - minecraft:red_banner
     - minecraft:red_wall_banner
+    - minecraft:anvil
+    - minecraft:blue_stained_glass_pane
+    - minecraft:candle
+    - minecraft:cartography_table
+    - minecraft:cauldron
+    - minecraft:crafting_table
+    - minecraft:fletching_table
+    - minecraft:grindstone
+    - minecraft:light_blue_stained_glass_pane
+    - minecraft:loom
+    - minecraft:orange_stained_glass_pane
+    - minecraft:potted_azure_bluet
+    - minecraft:potted_cornflower
+    - minecraft:potted_fern
+    - minecraft:potted_oxeye_daisy
+    - minecraft:potted_red_tulip
+    - minecraft:purple_stained_glass_pane
+    - minecraft:red_stained_glass_pane
+    - minecraft:smithing_table
+    - minecraft:stonecutter
+    - minecraft:yellow_stained_glass_pane
   # Natural terrain/vegetation the architect may overwrite. Never containers or player blocks.
   replaceable-materials:
     - minecraft:grass_block
