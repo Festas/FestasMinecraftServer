@@ -18,7 +18,7 @@ wings_token() {
   { cat "$file" 2>/dev/null || sudo -n cat "$file" 2>/dev/null; } | python3 -c '
 import re, sys
 text = sys.stdin.read()
-token = re.search(r"^token:\s*\"?([^\"\s]+)", text, re.M)
+token = re.search(r"^token:[ \t]*[\x27\"]?([^\x27\"\s]+)", text, re.M)
 api = re.search(r"^api:\n((?:[ \t].*\n)+)", text, re.M)
 port = re.search(r"^\s+port:\s*(\d+)", api.group(1), re.M) if api else None
 ssl = re.search(r"^\s+ssl:\n\s+enabled:\s*(true|false)", api.group(1), re.M) if api else None
@@ -33,11 +33,15 @@ if read -r token port scheme < <(wings_token); then
   sleep 50
   console 'cmi save-all'
   sleep 10
-  curl -fsS -k -o /dev/null -X POST "$scheme://127.0.0.1:$port/api/servers/$server/power" \
+  if curl -fsS -k -o /dev/null -X POST "$scheme://127.0.0.1:$port/api/servers/$server/power" \
     -H "Authorization: Bearer $token" -H 'Accept: application/json' -H 'Content-Type: application/json' \
-    --data '{"action":"restart","wait_seconds":90}'
+    --data '{"action":"restart","wait_seconds":90}'; then
+    echo "restart_method=wings"
+  else
+    console 'cmi schedule RestartWarning'
+    echo "restart_method=cmi"
+  fi
   unset token
-  echo "restart_method=wings"
 else
   # Same sequence as the nightly CMI RestartWarning (5-minute warning, save-all, stop).
   console 'cmi schedule RestartWarning'
