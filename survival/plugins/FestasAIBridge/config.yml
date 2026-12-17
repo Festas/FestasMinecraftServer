@@ -50,6 +50,9 @@ build:
   # Max distance between the online bot and each target (FestasAIArchitect ARCHITECT_BRIDGE_REACH=47).
   reach: 48
   allow-clearing: true
+  # Lets the architect renovate only blocks the bridge itself placed (ownership ledger, journal backfill);
+  # any player or world change revokes ownership. Claims, zone and allowlist checks still apply.
+  replace-own-builds: true
   allowed-materials:
     - minecraft:oak_planks
     - minecraft:oak_stairs
