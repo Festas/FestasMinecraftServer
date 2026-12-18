@@ -30,13 +30,16 @@ awk '
     print "bridge_loaded=" substr($0,RSTART,RLENGTH)
   }
   /Bounded Paper bridge enabled/ && match($0, /atlas=(true|false)/) { print "bridge_" substr($0,RSTART,RLENGTH) }
+  /Bounded Paper bridge enabled/ && match($0, /trail=(true|false)/) { print "bridge_" substr($0,RSTART,RLENGTH) }
+  /Architect trail enabled for the configured architect account only[.]/ { print "trail_sampler=on" }
+  /The architect trail could not be (shown on|applied to) (a )?BlueMap/ { trail_warnings++ }
   match($0, /Architect atlas enabled; BlueMap (found|not found)[.]/) { print "atlas_bluemap=" substr($0, RSTART + 33, RLENGTH - 34) }
   /(The stored architect atlas could not be shown|The architect atlas could not be shown on BlueMap|BlueMap is installed but its API is unavailable)[.;]/ { atlas_warnings++ }
   /Paper AI Bridge disabled/ { print "bridge_disabled=true" }
   match($0, /Claim provider unavailable for (Lands|WorldGuard|PlotSquared)/) {
     print substr($0,RSTART,RLENGTH)
   }
-  END { if (atlas_warnings) print "atlas_apply_warnings=" atlas_warnings }
+  END { if (atlas_warnings) print "atlas_apply_warnings=" atlas_warnings; if (trail_warnings) print "trail_apply_warnings=" trail_warnings }
 ' ../logs/latest.log
 
 # Issue only the read-only status command to the verified Survival console.

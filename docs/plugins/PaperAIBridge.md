@@ -156,6 +156,18 @@ endet mit `atlas=<true|false>`. `diagnose-ai-bridge.sh` meldet `bridge_atlas`, `
 von `atlas.json` (nie den Inhalt). **Die ältere Bridge kennt `atlas.publish` nicht**: Der Bot meldet dann
 `Architect atlas unavailable` und versucht es nach 5 Minuten erneut, Bauen und alles andere bleibt unberührt.
 
+### Ab FestasAIBridge 0.5.0: Spur des Architekten
+
+Mit `atlas.trail: true` (Plugin-Standard `false`, Produktion `true`; setzt `atlas.enabled` und
+`claimProtection.bot-uuid` voraus) zeichnet die Bridge den Weg **ausschließlich des Architekten-Kontos** als Linie in das
+BlueMap-Set `festas-trail`. Es wird kein anderer Spieler gelesen oder gezeigt: Die Suche läuft nur über die
+konfigurierte UUID. Alle 5 Sekunden eine Position, Schritte unter 1,5 Blöcken zählen nicht, ein Sprung über 48 Blöcke
+oder ein Weltwechsel beginnt eine neue Spur; höchstens 256 Punkte im Speicher, 64 Eckpunkte im Marker. Das Set liegt
+bewusst außerhalb von `festas-atlas-*`, ein neuer Atlas entfernt es also nie. Nichts wird gespeichert; nach einem
+Neustart beginnt die Spur neu. Log: `Architect trail enabled for the configured architect account only.`, die Zeile
+`Bounded Paper bridge enabled …` endet mit `trail=<true|false>`; `diagnose-ai-bridge.sh` meldet `bridge_trail` und
+`trail_sampler`. Ein älteres JAR ignoriert den unbekannten Schlüssel.
+
 Config und JAR werden erst beim nächsten Survival-Neustart aktiv. Mit der Workflow-Option
 `restart_survival` warnt `scripts/restart-survival.sh` die Spieler 2 Minuten vorher, speichert und startet
 Survival sofort über die lokale Wings-API neu (Fallback: CMI `RestartWarning`). `build.reach: 48` erlaubt

@@ -29,7 +29,7 @@ Lokal (Filestorage in `storages/`). Keine Deploy-Secrets. Web-Auslieferung über
 - Nur **survival/rpg** (kein BlueMap auf lobby/skyblock).
 - Webserver-Port mit nginx abgleichen; große Render-Daten sind Serverstand (nicht im Repo).
 - `webserver.conf` `ip` nicht ändern (der Wings-Container braucht `0.0.0.0`).
-- Marker-Sets mit Präfix `festas-atlas-` gehören der Bridge und werden bei jeder Veröffentlichung ersetzt.
+- Marker-Sets mit Präfix `festas-atlas-` gehören der Bridge und werden bei jeder Veröffentlichung ersetzt. Das Set `festas-trail` (Weg des Architekten, ab FestasAIBridge 0.5.0) gehört ebenfalls der Bridge und wird nie von Hand gepflegt.
 
 ## Server-übergreifende Konsistenz
 survival und rpg haben eigene Karten/Ports – bewusst getrennt; gemeinsame Render-Politik bei Bedarf angleichen.

@@ -457,3 +457,6 @@ claimProtection:
 # Display only: the architect's world memory is mirrored to BlueMap as marker sets named festas-atlas-*.
 atlas:
   enabled: true
+  # FestasAIBridge >= 0.5.0: the recent path of the architect account (claimProtection.bot-uuid) as the BlueMap set
+  # festas-trail. Only that one account is sampled; no player is ever tracked. In memory only.
+  trail: true
