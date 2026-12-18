@@ -1,0 +1,97 @@
+[00:01:45] [Netty epoll Worker #4/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [connected player] FestasArchitect (/128.140.99.121:34748) has disconnected
+[00:01:45] [Netty epoll Worker #4/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] FestasArchitect -> survival has disconnected
+[00:01:48] [Netty epoll Worker #4/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] FestasArchitect (/128.140.99.121:33776) has connected
+[00:01:48] [Netty epoll Worker #4/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] FestasArchitect -> lobby has connected
+[00:01:54] [Netty epoll Worker #4/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] FestasArchitect -> survival has connected
+[00:01:54] [Netty epoll Worker #4/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] FestasArchitect -> lobby has disconnected
+[00:01:54] [ForceResourcepacks - Task Executor #303/ERROR] [com.velocitypowered.proxy.event.VelocityEventManager]: Couldn't pass ResourcePackStatusEvent to forceresourcepacks 1.12.33 (build 813)
+java.lang.IncompatibleClassChangeError: Failed same module check: subclass de.themoep.resourcepacksplugin.libs.minedown.adventure.Util$TextControl is in module 'unnamed module' with loader com.velocitypowered.proxy.plugin.PluginClassLoader @8ed9cf, and sealed class net.kyori.adventure.text.format.TextFormat is in module 'unnamed module' with loader 'app'
+	at de.themoep.resourcepacksplugin.libs.minedown.adventure.MineDownParser.parse(MineDownParser.java:234)
+	at de.themoep.resourcepacksplugin.libs.minedown.adventure.MineDown.toComponent(MineDown.java:99)
+	at de.themoep.resourcepacksplugin.libs.minedown.adventure.MineDown.parse(MineDown.java:77)
+	at de.themoep.resourcepacksplugin.velocity.ForceResourcepacks.sendActionBar(ForceResourcepacks.java:519)
+	at de.themoep.resourcepacksplugin.core.ActionManager.runActions(ActionManager.java:310)
+	at de.themoep.resourcepacksplugin.velocity.listeners.StatusEventListener.onStatusChange(StatusEventListener.java:70)
+	at com.velocitypowered.proxy.event.UntargetedEventHandler$VoidHandler.lambda$buildHandler$0(UntargetedEventHandler.java:56)
+	at com.velocitypowered.proxy.event.VelocityEventManager.fire(VelocityEventManager.java:677)
+	at com.velocitypowered.proxy.event.VelocityEventManager.lambda$fire$0(VelocityEventManager.java:542)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[00:04:40] [Netty epoll Worker #2/ERROR] [com.velocitypowered.proxy.connection.MinecraftConnection]: [initial connection] /23.176.184.152:59392: read timed out
+[00:05:59] [Netty epoll Worker #4/INFO] [com.velocitypowered.proxy.connection.client.ConnectedPlayer]: [connected player] FestasArchitect (/128.140.99.121:33776): kicked from server survival: Server closed
+[00:05:59] [Netty epoll Worker #4/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] FestasArchitect -> survival has disconnected
+[00:05:59] [Netty epoll Worker #4/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] FestasArchitect -> lobby has connected
+[00:06:09] [Netty epoll Worker #4/ERROR] [com.velocitypowered.proxy.connection.client.ConnectedPlayer]: [connected player] FestasArchitect (/128.140.99.121:33776): unable to connect to server survival
+io.netty.channel.ConnectTimeoutException: connection timed out after 5000 ms: cfb531d8-3843-4bff-a8d5-b534aa58fc92/172.25.0.4:25568
+	at io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe$1.run(AbstractEpollChannel.java:669)
+	at io.netty.util.concurrent.PromiseTask.runTask(PromiseTask.java:98)
+	at io.netty.util.concurrent.ScheduledFutureTask.run(ScheduledFutureTask.java:160)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:148)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:141)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:535)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:201)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1204)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[00:07:04] [Netty epoll Worker #4/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] FestasArchitect -> survival has connected
+[00:07:04] [Netty epoll Worker #4/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] FestasArchitect -> lobby has disconnected
+[00:33:19] [Netty epoll Worker #8/ERROR] [com.velocitypowered.proxy.connection.MinecraftConnection]: [initial connection] /23.176.184.152:42144: read timed out
+[00:43:26] [Netty epoll Worker #4/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [connected player] FestasArchitect (/128.140.99.121:33776) has disconnected
+[00:43:26] [Netty epoll Worker #4/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] FestasArchitect -> survival has disconnected
+[00:43:30] [Netty epoll Worker #7/INFO] [com.velocitypowered.proxy.connection.client.AuthSessionHandler]: [connected player] FestasArchitect (/128.140.99.121:56070) has connected
+[00:43:30] [Netty epoll Worker #7/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] FestasArchitect -> lobby has connected
+[00:43:36] [Netty epoll Worker #7/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] FestasArchitect -> survival has connected
+[00:43:36] [Netty epoll Worker #7/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] FestasArchitect -> lobby has disconnected
+[00:43:36] [ForceResourcepacks - Task Executor #313/ERROR] [com.velocitypowered.proxy.event.VelocityEventManager]: Couldn't pass ResourcePackStatusEvent to forceresourcepacks 1.12.33 (build 813)
+java.lang.IncompatibleClassChangeError: Failed same module check: subclass de.themoep.resourcepacksplugin.libs.minedown.adventure.Util$TextControl is in module 'unnamed module' with loader com.velocitypowered.proxy.plugin.PluginClassLoader @8ed9cf, and sealed class net.kyori.adventure.text.format.TextFormat is in module 'unnamed module' with loader 'app'
+	at de.themoep.resourcepacksplugin.libs.minedown.adventure.MineDownParser.parse(MineDownParser.java:234)
+	at de.themoep.resourcepacksplugin.libs.minedown.adventure.MineDown.toComponent(MineDown.java:99)
+	at de.themoep.resourcepacksplugin.libs.minedown.adventure.MineDown.parse(MineDown.java:77)
+	at de.themoep.resourcepacksplugin.velocity.ForceResourcepacks.sendActionBar(ForceResourcepacks.java:519)
+	at de.themoep.resourcepacksplugin.core.ActionManager.runActions(ActionManager.java:310)
+	at de.themoep.resourcepacksplugin.velocity.listeners.StatusEventListener.onStatusChange(StatusEventListener.java:70)
+	at com.velocitypowered.proxy.event.UntargetedEventHandler$VoidHandler.lambda$buildHandler$0(UntargetedEventHandler.java:56)
+	at com.velocitypowered.proxy.event.VelocityEventManager.fire(VelocityEventManager.java:677)
+	at com.velocitypowered.proxy.event.VelocityEventManager.lambda$fire$0(VelocityEventManager.java:542)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[00:47:11] [Netty epoll Worker #7/INFO] [com.velocitypowered.proxy.connection.client.ConnectedPlayer]: [connected player] FestasArchitect (/128.140.99.121:56070): kicked from server survival: Server closed
+[00:47:11] [Netty epoll Worker #7/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] FestasArchitect -> survival has disconnected
+[00:47:11] [Netty epoll Worker #7/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] FestasArchitect -> lobby has connected
+[00:47:21] [Netty epoll Worker #7/ERROR] [com.velocitypowered.proxy.connection.client.ConnectedPlayer]: [connected player] FestasArchitect (/128.140.99.121:56070): unable to connect to server survival
+io.netty.channel.ConnectTimeoutException: connection timed out after 5000 ms: cfb531d8-3843-4bff-a8d5-b534aa58fc92/172.25.0.4:25568
+	at io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe$1.run(AbstractEpollChannel.java:669)
+	at io.netty.util.concurrent.PromiseTask.runTask(PromiseTask.java:98)
+	at io.netty.util.concurrent.ScheduledFutureTask.run(ScheduledFutureTask.java:160)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:148)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:141)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:535)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:201)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1204)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[00:48:16] [Netty epoll Worker #7/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] FestasArchitect -> survival has connected
+[00:48:17] [Netty epoll Worker #7/INFO] [com.velocitypowered.proxy.connection.MinecraftConnection]: [server connection] FestasArchitect -> lobby has disconnected
+[00:48:17] [ForceResourcepacks - Task Executor #317/ERROR] [com.velocitypowered.proxy.event.VelocityEventManager]: Couldn't pass ResourcePackStatusEvent to forceresourcepacks 1.12.33 (build 813)
+java.lang.IncompatibleClassChangeError: Failed same module check: subclass de.themoep.resourcepacksplugin.libs.minedown.adventure.Util$TextControl is in module 'unnamed module' with loader com.velocitypowered.proxy.plugin.PluginClassLoader @8ed9cf, and sealed class net.kyori.adventure.text.format.TextFormat is in module 'unnamed module' with loader 'app'
+	at de.themoep.resourcepacksplugin.libs.minedown.adventure.MineDownParser.parse(MineDownParser.java:234)
+	at de.themoep.resourcepacksplugin.libs.minedown.adventure.MineDown.toComponent(MineDown.java:99)
+	at de.themoep.resourcepacksplugin.libs.minedown.adventure.MineDown.parse(MineDown.java:77)
+	at de.themoep.resourcepacksplugin.velocity.ForceResourcepacks.sendActionBar(ForceResourcepacks.java:519)
+	at de.themoep.resourcepacksplugin.core.ActionManager.runActions(ActionManager.java:310)
+	at de.themoep.resourcepacksplugin.velocity.listeners.StatusEventListener.onStatusChange(StatusEventListener.java:70)
+	at com.velocitypowered.proxy.event.UntargetedEventHandler$VoidHandler.lambda$buildHandler$0(UntargetedEventHandler.java:56)
+	at com.velocitypowered.proxy.event.VelocityEventManager.fire(VelocityEventManager.java:677)
+	at com.velocitypowered.proxy.event.VelocityEventManager.lambda$fire$0(VelocityEventManager.java:542)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[01:15:13] [Netty epoll Worker #15/ERROR] [com.velocitypowered.proxy.connection.MinecraftConnection]: [initial connection] /23.176.184.152:47806: read timed out
+[01:21:46] [Netty epoll Worker #12/ERROR] [com.velocitypowered.proxy.connection.MinecraftConnection]: [initial connection] /23.176.184.152:59620: read timed out
+[01:25:34] [SkinsRestorer - Task Executor #165/INFO] [skinsrestorer]: A new version of SkinsRestorer (15.12.7) is available: https://modrinth.com/plugin/skinsrestorer/version/15.12.7
+[02:53:34] [SkinsRestorer - Task Executor #169/INFO] [skinsrestorer]: A new version of SkinsRestorer (15.12.7) is available: https://modrinth.com/plugin/skinsrestorer/version/15.12.7
+[03:25:21] [Netty epoll Worker #10/ERROR] [com.velocitypowered.proxy.connection.MinecraftConnection]: [initial connection] /23.176.184.152:38858: read timed out
