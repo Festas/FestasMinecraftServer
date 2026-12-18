@@ -27,7 +27,8 @@ performance:
   max-blocks-per-request: 65536
   max-concurrent-snapshot-jobs: 2
   request-timeout-ms: 5000
-  requests-per-minute: 30
+  # 60 for paired writes/readbacks and frontier, 18 for a 3x3 survey, plus chat and movement.
+  requests-per-minute: 90
   minimum-tps: 18.0
 architect:
   # Architect zone; identical to settlementBounds (keep ARCHITECT_ZONE_* in FestasAIArchitect in sync).
@@ -45,7 +46,8 @@ build:
   # Emergency stop: /architect pause (permission festas.architect.admin).
   enabled: true
   max-volume: 262144
-  max-blocks-per-tick: 64
+  # Upper ceiling; the bridge sizes each slice from measured per-block cost and MSPT.
+  max-blocks-per-tick: 128
   timeout-ms: 300000
   # Max distance between the online bot and each target (FestasAIArchitect ARCHITECT_BRIDGE_REACH=47).
   reach: 48
@@ -53,6 +55,10 @@ build:
   # Lets the architect renovate only blocks the bridge itself placed (ownership ledger, journal backfill);
   # any player or world change revokes ownership. Claims, zone and allowlist checks still apply.
   replace-own-builds: true
+  # Nur feste Schiffsrümpfe und Brückenpfeiler; keine neuen Flüssigkeiten.
+  displace-water: true
+  # Eigener Ausbau nach dem Bau: Chronik, Bewohner, Biome und eingefasste Kanäle.
+  living-details: true
   allowed-materials:
     - minecraft:oak_planks
     - minecraft:oak_stairs
@@ -275,6 +281,11 @@ build:
     - minecraft:gravel
     - minecraft:sand
     - minecraft:hay_block
+    - minecraft:farmland
+    - minecraft:wheat
+    - minecraft:carrots
+    - minecraft:potatoes
+    - minecraft:rail
     - minecraft:bookshelf
     - minecraft:white_wool
     - minecraft:red_wool
@@ -290,7 +301,7 @@ build:
     - minecraft:sea_lantern
     - minecraft:shroomlight
     - minecraft:iron_bars
-    - minecraft:chain
+    - minecraft:iron_chain
     - minecraft:ladder
     - minecraft:flower_pot
     - minecraft:short_grass
