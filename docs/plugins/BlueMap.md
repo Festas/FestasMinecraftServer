@@ -20,6 +20,21 @@ Lokal (Filestorage in `storages/`). Keine Deploy-Secrets. Auslieferung im Web ü
 - **Welt zur Karte hinzufügen/ausschließen** → `maps/<welt>.conf`.
 - **Port/Bind** → `webserver.conf` (muss zum nginx-Upstream passen).
 - Render-Qualität/Sichtbarkeit → `maps/` + `core.conf`.
+- **Architekten-Karte:** `survival/plugins/BlueMap/maps/architect.conf` rendert die Hauptwelt ein zweites Mal,
+  nur im 3000×3000-Block-Kasten um die KI-Siedlung (`render-mask`), und blendet **keine** Höhlen aus
+  (`remove-caves-below-y: -10000`). Die Karte `world` versteckt beleuchtete Räume unter Y 55, dort wären
+  Minen, Katakomben und Kavernenstädte des Architekten unsichtbar. Wächst die Siedlung über den Kasten,
+  die `render-mask`-Werte erweitern. Wirksam nach Survival-Neustart oder `/bluemap reload`; der erste
+  Render braucht Zeit (`render-thread-count: 1`).
+- **Architekten-Atlas:** FestasAIBridge ≥ 0.4.0 legt Marker-Sets `festas-atlas-*` (Regionen, Bauten, Routen,
+  Chronik, Qualität) auf alle Karten der Welt `world`. Quelle, Vertrag und Sicherheit stehen in
+  [`docs/plugins/PaperAIBridge.md`](PaperAIBridge.md). Marker liegen nur im Speicher von BlueMap; die
+  Bridge hält sie in `plugins/FestasAIBridge/atlas.json` und wendet sie bei jedem BlueMap-Start/`/bluemap reload`
+  erneut an. Eigene Marker-Sets anderer Plugins oder aus `marker-sets` bleiben unberührt, nur
+  `festas-atlas-*` wird ersetzt.
+- **Screenshots ohne Spieler:** Workflow `BlueMap screenshots` (`.github/workflows/bluemap-shots.yml`,
+  nur manuell) fotografiert die öffentliche Karte aus vier Richtungen plus Flachansicht und zählt die
+  Marker-Sets. Ergebnis als Artefakt `bluemap-shots` (7 Tage).
 
 ## Cross-Server / Gotchas
 - Vorhanden auf **survival + rpg**; skyblock/lobby ohne BlueMap.

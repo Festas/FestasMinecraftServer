@@ -15,18 +15,28 @@ if [[ -f "$plugin/config.yml" ]]; then
   stat -c 'bridge_config_modified=%y' "$plugin/config.yml"
   grep -E '^(world-border-mode: (true|false)|spawn-protection-radius: [0-9]+|  (requests-per-minute|max-blocks-per-tick|reach): [0-9]+|  (required|enabled): (true|false))$' "$plugin/config.yml"
 fi
+# The stored atlas is shown as size and age only; its content is public map data but is never printed here.
+if [[ -f "$plugin/atlas.json" ]]; then
+  stat -c 'atlas_stored_bytes=%s atlas_stored_modified=%y' "$plugin/atlas.json"
+else
+  echo 'atlas_stored=none'
+fi
 awk '
-  match($0, /(Enabling|Loading server plugin) (FestasAIBridge|Lands|WorldGuard|PlotSquared) v[[:alnum:].+_-]+/) {
+  match($0, /(Enabling|Loading server plugin) (FestasAIBridge|BlueMap|Lands|WorldGuard|PlotSquared) v[[:alnum:].+_-]+/) {
     print substr($0,RSTART,RLENGTH)
   }
   /Bounded Paper bridge enabled/ { print "bridge_enabled=true" }
   /Bounded Paper bridge enabled/ && match($0, /living-details=(true|false); displace-water=(true|false); slice-ceiling=[0-9]+/) {
     print "bridge_loaded=" substr($0,RSTART,RLENGTH)
   }
+  /Bounded Paper bridge enabled/ && match($0, /atlas=(true|false)/) { print "bridge_" substr($0,RSTART,RLENGTH) }
+  match($0, /Architect atlas enabled; BlueMap (found|not found)[.]/) { print "atlas_bluemap=" substr($0, RSTART + 33, RLENGTH - 34) }
+  /(The stored architect atlas could not be shown|The architect atlas could not be shown on BlueMap|BlueMap is installed but its API is unavailable)[.;]/ { atlas_warnings++ }
   /Paper AI Bridge disabled/ { print "bridge_disabled=true" }
   match($0, /Claim provider unavailable for (Lands|WorldGuard|PlotSquared)/) {
     print substr($0,RSTART,RLENGTH)
   }
+  END { if (atlas_warnings) print "atlas_apply_warnings=" atlas_warnings }
 ' ../logs/latest.log
 
 # Issue only the read-only status command to the verified Survival console.

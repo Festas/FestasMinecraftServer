@@ -21,10 +21,15 @@ Lokal (Filestorage in `storages/`). Keine Deploy-Secrets. Web-Auslieferung über
 - **Welt zur Karte** hinzufügen/ausschließen → `maps/<welt>.conf`.
 - **Port/Bind** → `webserver.conf` (muss zum nginx-Upstream passen).
 - Render-Qualität/Sichtbarkeit → `maps/` + `core.conf`.
+- **Architekten-Karte** `maps/architect.conf` (Untergrund sichtbar, `render-mask` um die KI-Siedlung) und
+  **Atlas-Marker** `festas-atlas-*` (von FestasAIBridge ≥ 0.4.0 geschrieben, nicht per Hand pflegen).
+- Sicht prüfen: Workflow `BlueMap screenshots` (manuell).
 
 ## Leitplanken
 - Nur **survival/rpg** (kein BlueMap auf lobby/skyblock).
 - Webserver-Port mit nginx abgleichen; große Render-Daten sind Serverstand (nicht im Repo).
+- `webserver.conf` `ip` nicht ändern (der Wings-Container braucht `0.0.0.0`).
+- Marker-Sets mit Präfix `festas-atlas-` gehören der Bridge und werden bei jeder Veröffentlichung ersetzt.
 
 ## Server-übergreifende Konsistenz
 survival und rpg haben eigene Karten/Ports – bewusst getrennt; gemeinsame Render-Politik bei Bedarf angleichen.
