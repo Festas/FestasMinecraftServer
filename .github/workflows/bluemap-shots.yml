@@ -1,0 +1,88 @@
+name: BlueMap screenshots
+
+# Read-only look at the public BlueMap from a hosted runner: perspective shots from four sides, a flat
+# overview, and a count of the marker sets the architect atlas published. Nothing is written to the server.
+on:
+  workflow_dispatch:
+    inputs:
+      map:
+        description: BlueMap map id (world, architect, ...)
+        type: string
+        default: architect
+      x:
+        description: Centre X
+        type: string
+        default: '-10060'
+      y:
+        description: Centre Y
+        type: string
+        default: '70'
+      z:
+        description: Centre Z
+        type: string
+        default: '10020'
+      distance:
+        description: Camera distance in blocks
+        type: string
+        default: '160'
+      base_url:
+        description: Public BlueMap address (https, festas-builds.com only)
+        type: string
+        default: https://survival.festas-builds.com
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bluemap-shots
+  cancel-in-progress: false
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Validate inputs
+        env:
+          MAP: ${{ inputs.map }}
+          BASE_URL: ${{ inputs.base_url }}
+          NUMBERS: ${{ inputs.x }} ${{ inputs.y }} ${{ inputs.z }} ${{ inputs.distance }}
+        run: |
+          [[ "$MAP" =~ ^[A-Za-z0-9_-]{1,64}$ ]] || { echo 'map is invalid'; exit 1; }
+          [[ "$BASE_URL" =~ ^https://([a-z0-9-]+\.)*festas-builds\.com/?$ ]] || { echo 'base_url must be an https festas-builds.com address'; exit 1; }
+          for n in $NUMBERS; do [[ "$n" =~ ^-?[0-9]{1,9}(\.[0-9]+)?$ ]] || { echo 'coordinates must be numbers'; exit 1; }; done
+
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.66.1
+          npx playwright install --with-deps chromium
+
+      - name: Take screenshots
+        env:
+          MAP: ${{ inputs.map }}
+          BASE_URL: ${{ inputs.base_url }}
+          X: ${{ inputs.x }}
+          Y: ${{ inputs.y }}
+          Z: ${{ inputs.z }}
+          DISTANCE: ${{ inputs.distance }}
+          OUT_DIR: shots
+        run: node scripts/bluemap-shots.mjs
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: bluemap-shots
+          path: shots
+          if-no-files-found: warn
+          retention-days: 7

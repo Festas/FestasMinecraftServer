@@ -32,6 +32,7 @@ warnt bei Bind-Mismatches (Nicht-Loopback oder nur `[::1]` trotz nginx-Upstream
 | Bereich | Datei |
 |--------|-------|
 | BlueMap Survival Port | `survival/plugins/BlueMap/webserver.conf` |
+| BlueMap Survival Karten | `survival/plugins/BlueMap/maps/*.conf` (neu: `architect.conf`) |
 | BlueMap Mining Port | `rpg/plugins/BlueMap/webserver.conf` |
 | Nginx-Vhost Survival | `nginx/sites-available/survival.festas-builds.com.conf` |
 | Nginx-Vhost Mining | `nginx/sites-available/mining.festas-builds.com.conf` |
@@ -130,6 +131,25 @@ server {
 
 > **Wichtig:** `proxy_buffering off` und `proxy_read_timeout 3600s` sind notwendig,
 > damit die **Server-Sent Events (SSE)** für Live-Player-Marker funktionieren.
+
+---
+
+## Architekten-Karte, Atlas und Screenshots (Survival)
+
+- **Karte `architect`** (`maps/architect.conf`): Hauptwelt, nur Kasten x −11560…−8560, z 8520…11520, ohne
+  Höhlenausblendung. Zweck: Untergrundbauten des KI-Architekten sehen. Kostet Renderzeit und Speicher nur für
+  diesen Kasten. URL: `https://survival.festas-builds.com/#architect`. Änderungen an `maps/*.conf` werden durch
+  `deploy-survival.yml` hochgeladen und gelten nach Survival-Neustart oder `/bluemap reload`.
+- **Atlas:** FestasAIBridge ≥ 0.4.0 mit `atlas.enabled: true` zeichnet Regionen (Flächen), Bauten (Grundrisse,
+  Aufzug nach Höhe), Routen (Linien), Chronik (Punkte) und eine standardmäßig versteckte Qualitätsebene auf die
+  Karten der Welt `world`. Die Daten kommen vom Bot über die bestehende Redis-Bridge (`atlas.publish`); es
+  gibt keinen neuen Port und keine neue Zugangsdaten. Fehlt BlueMap, speichert die Bridge das Atlas-Dokument
+  nur und wendet es beim nächsten BlueMap-Start an.
+- **Screenshots:** Workflow `BlueMap screenshots` (`workflow_dispatch`) lädt die öffentliche Karte im Headless-
+  Chromium des Runners (Software-WebGL), speichert sechs PNGs und eine `summary.json` (Marker-Sets je Anzahl und
+  Typ) als Artefakt. Er liest nur und schreibt nichts auf den Server.
+- **Prüfen:** `https://survival.festas-builds.com/maps/<map>/live/markers.json` enthält die Sets
+  `festas-atlas-regions|constructs|routes|chronicle|quality`.
 
 ---
 

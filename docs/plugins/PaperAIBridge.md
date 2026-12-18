@@ -139,6 +139,23 @@ Der JAR-Workflow prüft vor dem Build den erfolgreichen KI-CI-Lauf für genau de
 und den Zustand von `architect status` prüfen. Ältere Bridges verstehen weder v3 noch die erweiterte
 v2-Bedingung. Beide neuen Schalter sind im Plugin selbst standardmäßig deaktiviert.
 
+### Ab FestasAIBridge 0.4.0: BlueMap-Atlas
+
+Der Bot veröffentlicht sein Weltgedächtnis (Regionen, Bauten mit Grundriss, Routen, Chronik, Qualität) über
+dieselbe Redis-Bridge mit der Operation `atlas.publish`. Die Bridge validiert streng (höchstens 8 Sets und
+2000 Marker, Koordinaten innerhalb ±30 Mio., nur Klartext, Welt muss die Bridge-Welt sein), speichert das
+Dokument atomar in `plugins/FestasAIBridge/atlas.json` und schreibt es als Marker-Sets `festas-atlas-*` auf alle
+BlueMap-Karten dieser Welt. BlueMap ist optional (`paper-plugin.yml`, `required: false`): ohne BlueMap bleibt es
+bei der Speicherung. Der Atlas ändert keine Blöcke und braucht weder Claims noch Bau-Freigabe; er ist unabhängig
+von `/architect pause` und per `atlas.enabled` (Plugin-Standard `false`, Produktion `true`) abschaltbar
+(Antwort dann `PAUSED`). Popups werden serverseitig erneut HTML-escaped. Marker liegen nur im BlueMap-Speicher
+und werden bei jedem `BlueMapAPI.onEnable` aus `atlas.json` wiederhergestellt.
+
+Log: `Architect atlas enabled; BlueMap found.` (oder `not found`), die Zeile `Bounded Paper bridge enabled …`
+endet mit `atlas=<true|false>`. `diagnose-ai-bridge.sh` meldet `bridge_atlas`, `atlas_bluemap` und Größe/Alter
+von `atlas.json` (nie den Inhalt). **Die ältere Bridge kennt `atlas.publish` nicht**: Der Bot meldet dann
+`Architect atlas unavailable` und versucht es nach 5 Minuten erneut, Bauen und alles andere bleibt unberührt.
+
 Config und JAR werden erst beim nächsten Survival-Neustart aktiv. Mit der Workflow-Option
 `restart_survival` warnt `scripts/restart-survival.sh` die Spieler 2 Minuten vorher, speichert und startet
 Survival sofort über die lokale Wings-API neu (Fallback: CMI `RestartWarning`). `build.reach: 48` erlaubt
