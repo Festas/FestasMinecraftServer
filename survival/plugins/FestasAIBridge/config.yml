@@ -45,7 +45,8 @@ build:
   # Emergency stop: /architect pause (permission festas.architect.admin).
   enabled: true
   max-volume: 262144
-  max-blocks-per-tick: 64
+  # Upper ceiling; the bridge sizes each slice from measured per-block cost and MSPT.
+  max-blocks-per-tick: 128
   timeout-ms: 300000
   # Max distance between the online bot and each target (FestasAIArchitect ARCHITECT_BRIDGE_REACH=47).
   reach: 48
@@ -53,6 +54,10 @@ build:
   # Lets the architect renovate only blocks the bridge itself placed (ownership ledger, journal backfill);
   # any player or world change revokes ownership. Claims, zone and allowlist checks still apply.
   replace-own-builds: true
+  # Nur feste Schiffsrümpfe und Brückenpfeiler; keine neuen Flüssigkeiten.
+  displace-water: true
+  # Eigener Ausbau nach dem Bau: Chronik, Bewohner, Biome und eingefasste Kanäle.
+  living-details: true
   allowed-materials:
     - minecraft:oak_planks
     - minecraft:oak_stairs
@@ -275,6 +280,11 @@ build:
     - minecraft:gravel
     - minecraft:sand
     - minecraft:hay_block
+    - minecraft:farmland
+    - minecraft:wheat
+    - minecraft:carrots
+    - minecraft:potatoes
+    - minecraft:rail
     - minecraft:bookshelf
     - minecraft:white_wool
     - minecraft:red_wool

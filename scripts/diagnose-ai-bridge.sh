@@ -20,6 +20,9 @@ awk '
     print substr($0,RSTART,RLENGTH)
   }
   /Bounded Paper bridge enabled/ { print "bridge_enabled=true" }
+  /Bounded Paper bridge enabled/ && match($0, /living-details=(true|false); displace-water=(true|false); slice-ceiling=[0-9]+/) {
+    print "bridge_loaded=" substr($0,RSTART,RLENGTH)
+  }
   /Paper AI Bridge disabled/ { print "bridge_disabled=true" }
   match($0, /Claim provider unavailable for (Lands|WorldGuard|PlotSquared)/) {
     print substr($0,RSTART,RLENGTH)

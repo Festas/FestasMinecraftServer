@@ -82,11 +82,10 @@ Unklare oder fehlende Schutzdaten werden immer als `unknown` gemeldet (fail-clos
    Lands, WorldGuard und ggf. PlotSquared gemeinsam prüfen. Die Bridge-Grenzen schützen allein
    **nicht** gegen Bauaktionen des Spielers außerhalb der Zone. Bei widersprüchlichen oder
    fehlenden Schutzdaten nichts bauen; Grenzen und Claims auch serverseitig durchsetzen.
-5. **Last & Threading:** Die vorgeschlagenen `min-tps: 18.0` und höchstens ein Snapshot pro Sekunde
-   sind noch nicht implementiert. Chunk-/Schutz-APIs nur nach Paper-/Plugin-Threading-Vertrag
-   abfragen; sichere Snapshots serverseitig erstellen und nur deren Verarbeitung/Redis-I/O
-   asynchron ausführen. Größe, Frequenz und Warteschlangen begrenzen; bei niedriger TPS,
-   Fehlern oder Redis-Ausfall pausieren, nicht unkontrolliert erneut versuchen. Paper konfiguriert
+5. **Last & Threading:** `minimum-tps: 18.0`, höchstens 30 RPCs pro Minute, zwei Snapshot-Jobs,
+   16 Chunks je Anfrage, zwei Chunks je Tick, 65.536 Positionen pro Aufnahme. Chunk-/Schutz-APIs und
+   Weltänderungen laufen auf dem Hauptthread; Snapshot-Auswertung, Journal- und Redis-I/O sind
+   asynchron. Auch reine Luftvolumen sind nach einem Abriss gültige Antworten. Paper konfiguriert
    ein allgemeines Packet-Limit von 500 pro 7 Sekunden mit Kick; `place_recipe` ist gesondert
    begrenzt. Ein eigenes BlockPlace-Limit war in den geprüften Paper-Configs nicht erkennbar.
    Bau- und Paketfrequenz konservativ halten und live beobachten, keine pauschalen Bypässe vergeben.
@@ -100,11 +99,32 @@ Creative oder Chat-Befehle für den Bot. In `survival/plugins/FestasAIBridge/con
 - `build.enabled: true`, `allowed-materials` (Bau-Palette ohne Container, Redstone, TNT, Flüssigkeiten),
   `replaceable-materials` (natürliches Terrain/Vegetation, das überbaut werden darf), `allow-clearing`
   (Luft nur über ersetzbarem Terrain).
-- Jeder Batch prüft erneut Zone, Lands/WorldGuard-Claims (nur `allowed`, sonst Abbruch), Spieler im
+- Jeder v2-Batch prüft erneut Zone, Lands/WorldGuard-Claims (nur `allowed`, sonst Abbruch), Spieler im
   Zielvolumen, geladene Chunks und TPS ≥ 18; Vorher-Zustände landen im Undo-Journal
   (`plugins/FestasAIBridge/`).
 - **Not-Aus:** `/architect pause|resume|status|undo <jobId>` mit `festas.architect.admin`
   (nur Admin/Owner, nie dem Bot). Pause bleibt über Neustarts erhalten.
+
+### Ab FestasAIBridge 0.3.0
+
+Die Bridge verarbeitet v2-Aufträge in adaptiven Teilmengen, maximal 128 Blöcke pro Tick.
+Gemessener Zeitbedarf je Block und Paper-MSPT bestimmen die nächste Größe. Die Obergrenze ist
+keine garantierte Rate. Bei Rückbau und Gerüstabbau prüft Paper `expectedMaterial` zusätzlich zum
+Journal. `displace-water` erlaubt nur feste Rumpf- und Pfeilermaterialien statt Wasser, kein Entleeren
+von Gewässern. Ackerboden, Feldfrüchte und Schienen gehören zur Survival-Palette.
+
+`living-details` schaltet **separate** `build.apply`-Aufträge v3 nach der Bauabnahme frei:
+Biome in 4³-Zellen, Bewohner (Schaf, Kuh, Dorfbewohner), verfasste Bücher auf neuen Lesepulten und
+Wasser/Lava in geschlossenen, verglasten Steinziegelkanälen. Kein freies NBT, kein Zugriff auf
+fremde Inventare. Die Bridge prüft den eigenen Unterbau und die Live-Bedingungen je Detail.
+Diese Schritte sind nicht per v2-Undo rückgängig zu machen. Die Bridge erkennt Wiederholungen
+anhand des Istzustands bzw. persistenter Chunk-Quittungen für Bewohner und Lesepulte.
+
+Der JAR-Workflow prüft vor dem Build den erfolgreichen KI-CI-Lauf für genau den ausgecheckten
+`main`-Commit. `INSTALLED_VERSION` allein beweist keine Aktivierung. Nach einem Neustart mit
+`diagnose` die Prüfsumme der **aktiven** JAR, die Plugin-Version, `bridge_enabled`, `bridge_loaded`
+und den Zustand von `architect status` prüfen. Ältere Bridges verstehen weder v3 noch die erweiterte
+v2-Bedingung. Beide neuen Schalter sind im Plugin selbst standardmäßig deaktiviert.
 
 Config und JAR werden erst beim nächsten Survival-Neustart aktiv. Mit der Workflow-Option
 `restart_survival` warnt `scripts/restart-survival.sh` die Spieler 2 Minuten vorher, speichert und startet
