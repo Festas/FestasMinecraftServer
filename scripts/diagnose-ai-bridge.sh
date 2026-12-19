@@ -70,7 +70,7 @@ since=$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)
   printf '\020\021'; } |
   timeout 10 script -qec "docker attach --sig-proxy=false $server" /dev/null >/dev/null 2>&1 || true
 docker logs --since "$since" "$server" 2>&1 |
-  grep -oE 'Architect build bridge is (paused|running)|bot_in_survival=(true|false)|bridge_perf=mspt_us:[0-9]+ tps_100:[0-9]+ next_slice:[0-9]+ placed:[0-9]+ peak_slice_us:[0-9]+' |
+  grep -oE 'Architect build bridge is (paused|running)|bot_in_survival=(true|false)|bridge_perf=mspt_us:[0-9]+ tps_100:[0-9]+ next_slice:[0-9]+ placed:[0-9]+ peak_slice_us:[0-9]+( stamped:[0-9]+)?' |
   tail -3
 after=$(bot_operator)
 echo "dedicated_bot_is_operator=$after"

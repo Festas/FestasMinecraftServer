@@ -172,6 +172,31 @@ Neustart beginnt die Spur neu. Log: `Architect trail enabled for the configured 
 `Bounded Paper bridge enabled …` endet mit `trail=<true|false>`; `diagnose-ai-bridge.sh` meldet `bridge_trail` und
 `trail_sampler`. Ein älteres JAR ignoriert den unbekannten Schlüssel.
 
+### Ab FestasAIBridge 0.6.0: Bulk-Stamps und Weltkarte
+
+Beides braucht **keine neuen Config-Schlüssel**; es gelten `build.*` (Erlaubnisliste, `architect.zone`, Claims, Marker),
+`performance.requests-per-minute` (90, für alle Familien zusammen) und `performance.max-concurrent-snapshot-jobs` (2).
+
+* **`build.stamp`** (Schreibpfad v4) setzt eine ganze Kachel (bis 120.000 Blöcke) mit einer Anfrage. Die Bridge prüft
+  einmal vorab (Palette gegen `build.allowed-materials`, Claims je Säule und Abschnitt, Spielermarker je Chunk) und setzt
+  die Blöcke in Haupt-Thread-Scheiben, deren Zeitbudget der durchschnittlichen Tickzeit folgt (14 ms je Tick bei unter 20 ms,
+  dann 8, 4 und 1,5 ms, ab 46 ms nur 0,5 ms); höchstens 128 Chunks je Stamp. Blöcke, die sie nicht ändern darf (Claim, Spielerbau, Marker,
+  Spieler im Weg), zählt sie als `refusedBlocks`, ohne den Stamp abzubrechen; Flüssigkeiten lässt sie nie ab. Es gibt
+  **kein Undo-Journal** (uneingeschränkte Sandbox auf ausdrücklichen Wunsch des Eigentümers); wiederholte Stamps setzen nur,
+  was fehlt. Läuft ein `build.apply`-Job, antwortet die Bridge mit `LIMIT`, und umgekehrt.
+* **`world.index`, `world.macro`, `world.columns`** lesen die Welt ohne Bot in der Nähe: die Regionsdateien (Liste, Größe,
+  Zeit), je Region 16 × 16 Zellen zu 32 × 32 Blöcken (Höhe, Wasser, Rauheit, Bäume, Bebauung, Biom, Schutz) und exakte Säulen
+  eines Rechtecks. Sie laden Chunks nur, wenn sie schon erzeugt sind (`getChunkAtAsync(.., false)`), erzeugen also nichts,
+  und arbeiten mit höchstens 8 ms je Tick; bei TPS unter `minimum-tps` antworten sie `LIMIT`. Ist der Weltordner nicht
+  lesbar (andere Verzeichnisstruktur), liefert `world.index` eine Probeliste um den Spawn (`source:"probe"`).
+* **`world.pregen`** startet **Chunky** mit festen Befehlen (`chunky world|center|radius|shape circle|pattern concentric|start`),
+  Radius 64–2048, Mitte innerhalb der Weltgrenze, 120 s Abkühlzeit; es gibt keinen frei wählbaren Konsolenbefehl. Ohne
+  das Plugin Chunky antwortet die Bridge `UNLOADED`.
+* Diagnose: `bridge_perf=… placed:N peak_slice_us:N stamped:N` (`stamped` zählt die per Stamp gesetzten Blöcke). Ein
+  älteres JAR kennt weder `build.stamp` noch `world.*`: Der Bot fällt dann für 15 Minuten auf den Läufer-Pfad und die
+  Erkundung zu Fuß zurück; nichts bricht ab. Ablauf, Verträge und Grenzen: `docs/GIGABUILD.md` und
+  `docs/DATA_CONTRACTS.md` im Repository `FestasAIArchitect`.
+
 Config und JAR werden erst beim nächsten Survival-Neustart aktiv. Mit der Workflow-Option
 `restart_survival` warnt `scripts/restart-survival.sh` die Spieler 2 Minuten vorher, speichert und startet
 Survival sofort über die lokale Wings-API neu (Fallback: CMI `RestartWarning`). `build.reach: 48` erlaubt
