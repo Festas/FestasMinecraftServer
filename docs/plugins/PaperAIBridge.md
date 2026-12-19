@@ -31,7 +31,8 @@ Unklare oder fehlende Schutzdaten werden immer als `unknown` gemeldet (fail-clos
   Survival-Neustart (täglich 03:55 Europe/Berlin). Der normale Survival-Deploy schließt JARs aus.
   `diagnose` meldet Status und Betriebsgrenzen der Bridge. Bei versehentlich vergebenem OP
   entzieht `diagnose` zusammen mit `remove_bot_op` dem dedizierten Bot den OP-Status live,
-  ohne Survival neu zu starten. Die Bridge akzeptiert absichtlich keine Operator-Konten.
+  ohne Survival neu zu starten. Die Bridge akzeptiert Operator-Konten nur mit
+  `build.allow-operator-bot: true` (vom Eigentümer ausdrücklich freigegeben); ohne den Schalter bleibt sie fail-closed.
 
 ## Storage, Netzwerk & Secrets
 
@@ -77,7 +78,8 @@ Unklare oder fehlende Schutzdaten werden immer als `unknown` gemeldet (fail-clos
    ein eigenes Pack zu; Annahme/Verarbeitung durch Mineflayer und den Lobby-zu-Survival-Wechsel
    testen, statt eine globale Ausnahme einzurichten.
 4. **Bauen absichern:** Separates Konto und minimal berechtigte, Survival-kontextgebundene
-   LuckPerms-Gruppe verwenden, kein OP, kein Wildcard- oder globales Schutz-Bypass-Recht.
+   LuckPerms-Gruppe verwenden, OP nur mit ausdrücklicher Freigabe des Eigentümers (`build.allow-operator-bot`),
+   kein Wildcard- oder globales Schutz-Bypass-Recht.
    Baurechte explizit nur in der dafür freigegebenen Region/Claim bzw. dem Plot gewähren und
    Lands, WorldGuard und ggf. PlotSquared gemeinsam prüfen. Die Bridge-Grenzen schützen allein
    **nicht** gegen Bauaktionen des Spielers außerhalb der Zone. Bei widersprüchlichen oder
@@ -92,8 +94,10 @@ Unklare oder fehlende Schutzdaten werden immer als `unknown` gemeldet (fail-clos
 
 ## Architect-Schreibpfad (autonomes Bauen)
 
-Ab FestasAIArchitect#38/#43 kann die Bridge serverseitig bauen (`build.apply`/`build.undo`), ohne OP,
-Creative oder Chat-Befehle für den Bot. In `survival/plugins/FestasAIBridge/config.yml`:
+Ab FestasAIArchitect#38/#43 kann die Bridge serverseitig bauen (`build.apply`/`build.undo`), ohne Creative
+oder Chat-Befehle für den Bot. OP hat der Bot auf ausdrückliche Anweisung des Eigentümers; die Bridge nimmt
+ein Operator-Konto nur mit `build.allow-operator-bot: true` an (Standard `false`). OP ändert den Schreibpfad
+nicht: Weltblöcke ändert weiterhin nur die Bridge. In `survival/plugins/FestasAIBridge/config.yml`:
 
 - `architect.zone`: Starttal (`world`, X −10316…−9805, Z 9764…10275). Bei `world-border-mode: true` gelten die Live-WorldBorder und der Spawnabstand. PlotSquared-Welten bleiben ausgeschlossen.
 - `build.enabled: true`, `allowed-materials` (Bau-Palette ohne Container, Redstone, TNT, Flüssigkeiten),
@@ -119,7 +123,7 @@ Chat-/Bewegungsaufrufe. **Die ältere Bridge akzeptiert maximal 30:** Die neue K
 zusammen mit der 0.3.0-JAR aktivieren, nicht alleine neu laden.
 
 `architect status` meldet mit `bot_in_survival` den gerade von Paper erkannten Bauakteur
-(richtige UUID, online, lebend, Survival-Modus, richtige Welt und kein OP). Die Diagnose
+(richtige UUID, online, lebend, Survival-Modus, richtige Welt und kein OP; mit `allow-operator-bot` ist OP erlaubt). Die Diagnose
 benötigt weder Koordinaten noch alte Anmeldemeldungen. `bridge_perf` liefert die durchschnittliche Tickzeit
 in Mikrosekunden, Ein-Minuten-TPS × 100, nächste adaptive Teilgröße, tatsächlich geschriebene
 v2-Blöcke ohne Undo und die längste gemessene Teilverarbeitung in Mikrosekunden seit Start.
