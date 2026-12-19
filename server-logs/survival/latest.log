@@ -1,148 +1,148 @@
-[00:47:27] [ServerMain/INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Linux 6.8.0-155-generic (amd64)
-[00:47:27] [ServerMain/INFO]: [bootstrap] Loading Paper 26.2-112-main@c9e894d (2026-08-11T05:18:39Z) for Minecraft 26.2
-[00:47:27] [ServerMain/INFO]: [PluginInitializerManager] Initializing plugins...
-[00:47:28] [ServerMain/INFO]: [PluginInitializerManager] Initialized 34 plugins
-[00:47:28] [ServerMain/INFO]: [PluginInitializerManager] Paper plugins (2):
- - CommandAPI (12.0.0), FestasAIBridge (0.2.0)
-[00:47:28] [ServerMain/INFO]: [PluginInitializerManager] Bukkit plugins (32):
+[00:24:38] [ServerMain/INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Linux 6.8.0-155-generic (amd64)
+[00:24:38] [ServerMain/INFO]: [bootstrap] Loading Paper 26.2-112-main@c9e894d (2026-08-11T05:18:39Z) for Minecraft 26.2
+[00:24:38] [ServerMain/INFO]: [PluginInitializerManager] Initializing plugins...
+[00:24:39] [ServerMain/INFO]: [PluginInitializerManager] Initialized 34 plugins
+[00:24:39] [ServerMain/INFO]: [PluginInitializerManager] Paper plugins (2):
+ - CommandAPI (12.0.0), FestasAIBridge (0.5.0)
+[00:24:39] [ServerMain/INFO]: [PluginInitializerManager] Bukkit plugins (32):
  - Autorank (5.2.4), AxiomPaper (5.0.4+26.2), BlueMap (5.23), CMI (9.8.9.8), CMIEInjector (1.0.2.4), CMILib (1.5.9.9), ChestShop (1.5.1), Chunky (1.5.3), DeluxeMenus (1.14.1-Release), FastAsyncWorldEdit (2.15.4-SNAPSHOT-1370+dd6a724), GlobalMarketPlus (1.4.1.5), HeadDatabase (4.24.0), Jobs (5.2.6.6), Lands (8.1.0), LibsDisguises (26.8.13), LuckPerms (5.5.71), Multiverse-Core (5.8.0), Multiverse-Inventories (5.3.5), NBTAPI (2.16.0), Oraxen (1.218.0), PlaceholderAPI (2.12.3), Plan (5.8 build 3605), PlotSquared (7.6.0-Premium), ProtocolLib (5.4.0), Rankup (3.15.3), ShopGUIPlus (1.113.0), Skript (2.16.1), TAB-Bridge (6.2.2), Vault (2.20.2), VoidGen (2.3.8), WorldGuard (7.0.18+2392-fa605e6), packetevents (2.13.0)
-[00:47:28] [ServerMain/INFO]: [CommandAPI] Loaded version PaperNMS_26_2
-[00:47:28] [ServerMain/INFO]: [CommandAPI] Hooked into Spigot successfully for Chat/ChatComponents
-[00:47:28] [ServerMain/INFO]: [CommandAPI] Hooked into Adventure for AdventureChat/AdventureChatComponents
-[00:47:28] [ServerMain/INFO]: [CommandAPI] Hooked into Paper for paper-specific API implementations
-[00:47:28] [ServerMain/INFO]: [CommandAPI] Loaded platform CommandAPIPaper > CommandAPIBukkit
-[00:47:31] [DataConverter MCTypeRegistry init thread/INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
-[00:47:31] [ServerMain/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
-[00:47:31] [DataConverter MCTypeRegistry init thread/INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 317.3ms
-[00:47:33] [ServerMain/INFO]: Loaded 1585 recipes
-[00:47:33] [ServerMain/INFO]: Loaded 1696 advancements
-[00:47:33] [Server thread/INFO]: Starting minecraft server version 26.2
-[00:47:33] [Server thread/INFO]: Loading properties
-[00:47:33] [Server thread/INFO]: This server is running Paper version 26.2-112-main@c9e894d (2026-08-11T05:18:39Z) (Implementing API version 26.2.build.112-stable)
-[00:47:33] [Server thread/INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
-[00:47:33] [Server thread/INFO]: Server Ping Player Sample Count: 12
-[00:47:33] [Server thread/INFO]: Using 4 threads for Netty based IO
-[00:47:33] [Server thread/INFO]: [MoonriseCommon] Paper is using 2 worker threads, 1 I/O threads
-[00:47:33] [Server thread/INFO]: Default game type: SURVIVAL
-[00:47:33] [Server thread/INFO]: Generating keypair
-[00:47:33] [Server thread/INFO]: Starting Minecraft server on 0.0.0.0:25568
-[00:47:33] [Server thread/INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
-[00:47:33] [Server thread/INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
-[00:47:33] [Server thread/INFO]: [SpigotLibraryLoader] [BlueMap] Loading 1 libraries... please wait
-[00:47:33] [Server thread/INFO]: [SpigotLibraryLoader] [BlueMap] Loaded library /home/container/libraries/com/flowpowered/flow-math/1.0.3/flow-math-1.0.3.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loading 10 libraries... please wait
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/redisson/redisson/3.48.0/redisson-3.48.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/netty/netty-common/4.1.121.Final/netty-common-4.1.121.Final.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/netty/netty-codec/4.1.121.Final/netty-codec-4.1.121.Final.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/netty/netty-buffer/4.1.121.Final/netty-buffer-4.1.121.Final.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/netty/netty-transport/4.1.121.Final/netty-transport-4.1.121.Final.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/netty/netty-resolver/4.1.121.Final/netty-resolver-4.1.121.Final.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/netty/netty-resolver-dns/4.1.121.Final/netty-resolver-dns-4.1.121.Final.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/netty/netty-codec-dns/4.1.121.Final/netty-codec-dns-4.1.121.Final.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/netty/netty-handler/4.1.121.Final/netty-handler-4.1.121.Final.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/netty/netty-transport-native-unix-common/4.1.121.Final/netty-transport-native-unix-common-4.1.121.Final.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/javax/cache/cache-api/1.1.1/cache-api-1.1.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/projectreactor/reactor-core/3.6.2/reactor-core-3.6.2.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/reactivex/rxjava3/rxjava/3.1.8/rxjava-3.1.8.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/esotericsoftware/kryo/5.6.2/kryo-5.6.2.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/esotericsoftware/reflectasm/1.11.9/reflectasm-1.11.9.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/objenesis/objenesis/3.4/objenesis-3.4.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/esotericsoftware/minlog/1.3.1/minlog-1.3.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/fasterxml/jackson/core/jackson-annotations/2.18.2/jackson-annotations-2.18.2.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.18.2/jackson-dataformat-yaml-2.18.2.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/yaml/snakeyaml/2.3/snakeyaml-2.3.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/fasterxml/jackson/core/jackson-core/2.18.2/jackson-core-2.18.2.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/fasterxml/jackson/core/jackson-databind/2.18.2/jackson-databind-2.18.2.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.18.2/jackson-datatype-jsr310-2.18.2.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/bytebuddy/byte-buddy/1.15.3/byte-buddy-1.15.3.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/jodd/jodd-util/6.3.0/jodd-util-6.3.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/apache/commons/commons-lang3/3.17.0/commons-lang3-3.17.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/zaxxer/HikariCP/4.0.3/HikariCP-4.0.3.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/slf4j/slf4j-jdk14/1.7.32/slf4j-jdk14-1.7.32.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/slf4j/slf4j-api/1.7.32/slf4j-api-1.7.32.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/adventure-api/4.26.1/adventure-api-4.26.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/adventure-key/4.26.1/adventure-key-4.26.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/examination-api/1.3.0/examination-api-1.3.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/examination-string/1.3.0/examination-string-1.3.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/jetbrains/annotations/26.0.2-1/annotations-26.0.2-1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/adventure-text-minimessage/4.26.1/adventure-text-minimessage-4.26.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-legacy/4.26.1/adventure-text-serializer-legacy-4.26.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-plain/4.26.1/adventure-text-serializer-plain-4.26.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-gson/4.26.1/adventure-text-serializer-gson-4.26.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-json/4.26.1/adventure-text-serializer-json-4.26.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/option/1.1.0/option-1.1.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/google/code/gson/gson/2.8.0/gson-2.8.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/google/auto/service/auto-service-annotations/1.1.1/auto-service-annotations-1.1.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-commons/4.26.1/adventure-text-serializer-commons-4.26.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loading 11 libraries... please wait
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/springframework/spring-expression/6.0.6/spring-expression-6.0.6.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/springframework/spring-core/6.0.6/spring-core-6.0.6.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/springframework/spring-jcl/6.0.6/spring-jcl-6.0.6.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/apache/httpcomponents/httpmime/4.5.13/httpmime-4.5.13.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/apache/httpcomponents/httpcore/4.4.13/httpcore-4.4.13.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/commons-logging/commons-logging/1.2/commons-logging-1.2.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/commons-codec/commons-codec/1.11/commons-codec-1.11.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/joml/joml/1.10.5/joml-1.10.5.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-ansi/5.2.0/adventure-text-serializer-ansi-5.2.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-api/5.2.0/adventure-api-5.2.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/ansi/1.1.1/ansi-1.1.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-minimessage/5.2.0/adventure-text-minimessage-5.2.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-plain/5.2.0/adventure-text-serializer-plain-5.2.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-platform-bukkit/4.4.1/adventure-platform-bukkit-4.4.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-platform-api/4.4.1/adventure-platform-api-4.4.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-bungeecord/4.4.1/adventure-text-serializer-bungeecord-4.4.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-legacy/4.21.0/adventure-text-serializer-legacy-4.21.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-nbt/4.21.0/adventure-nbt-4.21.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/examination-api/1.3.0/examination-api-1.3.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/examination-string/1.3.0/examination-string-1.3.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-gson/4.21.0/adventure-text-serializer-gson-4.21.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-json/4.21.0/adventure-text-serializer-json-4.21.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/option/1.1.0/option-1.1.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/com/google/auto/service/auto-service-annotations/1.1.1/auto-service-annotations-1.1.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-commons/4.21.0/adventure-text-serializer-commons-4.21.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-gson-legacy-impl/4.21.0/adventure-text-serializer-gson-legacy-impl-4.21.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-json-legacy-impl/4.21.0/adventure-text-serializer-json-legacy-impl-4.21.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-platform-facet/4.4.1/adventure-platform-facet-4.4.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-platform-viaversion/4.4.1/adventure-platform-viaversion-4.4.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/gs/mclo/java/2.2.1/java-2.2.1.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/team/unnamed/creative-api/1.7.3/creative-api-1.7.3.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-key/4.9.3/adventure-key-4.9.3.jar
-[00:47:34] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/jetbrains/annotations/23.1.0/annotations-23.1.0.jar
-[00:47:34] [Server thread/INFO]: [PlaceholderAPI] Loading server plugin PlaceholderAPI v2.12.3
-[00:47:35] [Server thread/INFO]: [LuckPerms] Loading server plugin LuckPerms v5.5.71
-[00:47:35] [Server thread/INFO]: [LuckPerms] Loading configuration...
-[00:47:35] [Server thread/INFO]: [Vault] Loading server plugin Vault v2.20.2
-[00:47:35] [Server thread/INFO]: [FastAsyncWorldEdit] Loading server plugin FastAsyncWorldEdit v2.15.4-SNAPSHOT-1370+dd6a724
-[00:47:35] [Server thread/INFO]: Got request to register class com.sk89q.worldedit.bukkit.BukkitServerInterface with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@18cab08c]
-[00:47:35] [Server thread/INFO]: [WorldGuard] Loading server plugin WorldGuard v7.0.18+2392-fa605e6
-[00:47:35] [Server thread/INFO]: [BlueMap] Loading server plugin BlueMap v5.23
-[00:47:35] [Server thread/INFO]: [ProtocolLib] Loading server plugin ProtocolLib v5.4.0
-[00:47:35] [Server thread/WARN]: [ProtocolLib] Version (MC: 26.2.0) has not yet been tested! Proceed with caution.
-[00:47:35] [Server thread/INFO]: [CMILib] Loading server plugin CMILib v1.5.9.9
-[00:47:35] [Server thread/INFO]: [VoidGen] Loading server plugin VoidGen v2.3.8
-[00:47:35] [Server thread/INFO]: [PlotSquared] Loading server plugin PlotSquared v7.6.0-Premium
-[00:47:35] [Server thread/INFO]: [NBTAPI] Loading server plugin NBTAPI v2.16.0
-[00:47:36] [Server thread/INFO]: [NBTAPI] [NBTAPI] Found Minecraft: 26.2.build.112! Trying to find NMS support
-[00:47:36] [Server thread/INFO]: [NBTAPI] [NBTAPI] NMS support 'MC26_2' loaded!
-[00:47:36] [Server thread/INFO]: [NBTAPI] [NBTAPI] Using the plugin 'NBTAPI' to create a bStats instance!
-[00:47:36] [Server thread/INFO]: [Skript] Loading server plugin Skript v2.16.1
-[00:47:36] [Server thread/INFO]: [Lands] Loading server plugin Lands v8.1.0
-[00:47:36] [Thread-5/WARN]: [NBTAPI] [NBTAPI] The NBT-API in 'NBTAPI' seems to be outdated!
-[00:47:36] [Thread-5/WARN]: [NBTAPI] [NBTAPI] Current Version: '2.16.0' Newest Version: 2.16.1'
-[00:47:36] [Thread-5/WARN]: [NBTAPI] [NBTAPI] Please update the NBTAPI or the plugin that contains the api(nag the mod author when the newest release has an old version, not the NBTAPI dev)!
-[00:47:36] [Server thread/INFO]: [Lands] theme Loaded 27 theme token(s), 1 GUI, 1 dialog and 7 Bedrock override(s).
-[00:47:36] [Server thread/INFO]: [Lands] Using default item currency for economy. You can edit the currency item for each locale in the corresponding GUI language files. Strict mode: false
-[00:47:36] [Server thread/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
-[00:47:36] [Server thread/INFO]: [Lands] Using SQLite: /home/container/plugins/Lands/Data
-[00:47:37] [Server thread/INFO]: [Lands] Successfully connected to SQL database.
-[00:47:37] [Server thread/INFO]: [Lands] Setting up tables...
-[00:47:37] [Server thread/ERROR]: [Lands] Failed to add column to table
+[00:24:39] [ServerMain/INFO]: [CommandAPI] Loaded version PaperNMS_26_2
+[00:24:39] [ServerMain/INFO]: [CommandAPI] Hooked into Spigot successfully for Chat/ChatComponents
+[00:24:39] [ServerMain/INFO]: [CommandAPI] Hooked into Adventure for AdventureChat/AdventureChatComponents
+[00:24:39] [ServerMain/INFO]: [CommandAPI] Hooked into Paper for paper-specific API implementations
+[00:24:39] [ServerMain/INFO]: [CommandAPI] Loaded platform CommandAPIPaper > CommandAPIBukkit
+[00:24:42] [DataConverter MCTypeRegistry init thread/INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[00:24:42] [ServerMain/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[00:24:42] [DataConverter MCTypeRegistry init thread/INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 340.6ms
+[00:24:43] [ServerMain/INFO]: Loaded 1585 recipes
+[00:24:43] [ServerMain/INFO]: Loaded 1696 advancements
+[00:24:43] [Server thread/INFO]: Starting minecraft server version 26.2
+[00:24:43] [Server thread/INFO]: Loading properties
+[00:24:43] [Server thread/INFO]: This server is running Paper version 26.2-112-main@c9e894d (2026-08-11T05:18:39Z) (Implementing API version 26.2.build.112-stable)
+[00:24:43] [Server thread/INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[00:24:44] [Server thread/INFO]: Server Ping Player Sample Count: 12
+[00:24:44] [Server thread/INFO]: Using 4 threads for Netty based IO
+[00:24:44] [Server thread/INFO]: [MoonriseCommon] Paper is using 2 worker threads, 1 I/O threads
+[00:24:44] [Server thread/INFO]: Default game type: SURVIVAL
+[00:24:44] [Server thread/INFO]: Generating keypair
+[00:24:44] [Server thread/INFO]: Starting Minecraft server on 0.0.0.0:25568
+[00:24:44] [Server thread/INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[00:24:44] [Server thread/INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
+[00:24:44] [Server thread/INFO]: [SpigotLibraryLoader] [BlueMap] Loading 1 libraries... please wait
+[00:24:44] [Server thread/INFO]: [SpigotLibraryLoader] [BlueMap] Loaded library /home/container/libraries/com/flowpowered/flow-math/1.0.3/flow-math-1.0.3.jar
+[00:24:44] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loading 10 libraries... please wait
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/redisson/redisson/3.48.0/redisson-3.48.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/netty/netty-common/4.1.121.Final/netty-common-4.1.121.Final.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/netty/netty-codec/4.1.121.Final/netty-codec-4.1.121.Final.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/netty/netty-buffer/4.1.121.Final/netty-buffer-4.1.121.Final.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/netty/netty-transport/4.1.121.Final/netty-transport-4.1.121.Final.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/netty/netty-resolver/4.1.121.Final/netty-resolver-4.1.121.Final.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/netty/netty-resolver-dns/4.1.121.Final/netty-resolver-dns-4.1.121.Final.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/netty/netty-codec-dns/4.1.121.Final/netty-codec-dns-4.1.121.Final.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/netty/netty-handler/4.1.121.Final/netty-handler-4.1.121.Final.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/netty/netty-transport-native-unix-common/4.1.121.Final/netty-transport-native-unix-common-4.1.121.Final.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/javax/cache/cache-api/1.1.1/cache-api-1.1.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/projectreactor/reactor-core/3.6.2/reactor-core-3.6.2.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/io/reactivex/rxjava3/rxjava/3.1.8/rxjava-3.1.8.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/esotericsoftware/kryo/5.6.2/kryo-5.6.2.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/esotericsoftware/reflectasm/1.11.9/reflectasm-1.11.9.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/objenesis/objenesis/3.4/objenesis-3.4.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/esotericsoftware/minlog/1.3.1/minlog-1.3.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/fasterxml/jackson/core/jackson-annotations/2.18.2/jackson-annotations-2.18.2.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.18.2/jackson-dataformat-yaml-2.18.2.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/yaml/snakeyaml/2.3/snakeyaml-2.3.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/fasterxml/jackson/core/jackson-core/2.18.2/jackson-core-2.18.2.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/fasterxml/jackson/core/jackson-databind/2.18.2/jackson-databind-2.18.2.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.18.2/jackson-datatype-jsr310-2.18.2.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/bytebuddy/byte-buddy/1.15.3/byte-buddy-1.15.3.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/jodd/jodd-util/6.3.0/jodd-util-6.3.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/apache/commons/commons-lang3/3.17.0/commons-lang3-3.17.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/zaxxer/HikariCP/4.0.3/HikariCP-4.0.3.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/slf4j/slf4j-jdk14/1.7.32/slf4j-jdk14-1.7.32.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/slf4j/slf4j-api/1.7.32/slf4j-api-1.7.32.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/adventure-api/4.26.1/adventure-api-4.26.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/adventure-key/4.26.1/adventure-key-4.26.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/examination-api/1.3.0/examination-api-1.3.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/examination-string/1.3.0/examination-string-1.3.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/jetbrains/annotations/26.0.2-1/annotations-26.0.2-1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/adventure-text-minimessage/4.26.1/adventure-text-minimessage-4.26.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-legacy/4.26.1/adventure-text-serializer-legacy-4.26.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-plain/4.26.1/adventure-text-serializer-plain-4.26.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-gson/4.26.1/adventure-text-serializer-gson-4.26.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-json/4.26.1/adventure-text-serializer-json-4.26.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/option/1.1.0/option-1.1.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/google/code/gson/gson/2.8.0/gson-2.8.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/com/google/auto/service/auto-service-annotations/1.1.1/auto-service-annotations-1.1.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Lands] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-commons/4.26.1/adventure-text-serializer-commons-4.26.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loading 11 libraries... please wait
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/springframework/spring-expression/6.0.6/spring-expression-6.0.6.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/springframework/spring-core/6.0.6/spring-core-6.0.6.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/springframework/spring-jcl/6.0.6/spring-jcl-6.0.6.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/apache/httpcomponents/httpmime/4.5.13/httpmime-4.5.13.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/apache/httpcomponents/httpcore/4.4.13/httpcore-4.4.13.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/commons-logging/commons-logging/1.2/commons-logging-1.2.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/commons-codec/commons-codec/1.11/commons-codec-1.11.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/joml/joml/1.10.5/joml-1.10.5.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-ansi/5.2.0/adventure-text-serializer-ansi-5.2.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-api/5.2.0/adventure-api-5.2.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/ansi/1.1.1/ansi-1.1.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-minimessage/5.2.0/adventure-text-minimessage-5.2.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-plain/5.2.0/adventure-text-serializer-plain-5.2.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-platform-bukkit/4.4.1/adventure-platform-bukkit-4.4.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-platform-api/4.4.1/adventure-platform-api-4.4.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-bungeecord/4.4.1/adventure-text-serializer-bungeecord-4.4.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-legacy/4.21.0/adventure-text-serializer-legacy-4.21.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-nbt/4.21.0/adventure-nbt-4.21.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/examination-api/1.3.0/examination-api-1.3.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/examination-string/1.3.0/examination-string-1.3.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-gson/4.21.0/adventure-text-serializer-gson-4.21.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-json/4.21.0/adventure-text-serializer-json-4.21.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/option/1.1.0/option-1.1.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/com/google/auto/service/auto-service-annotations/1.1.1/auto-service-annotations-1.1.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-commons/4.21.0/adventure-text-serializer-commons-4.21.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-gson-legacy-impl/4.21.0/adventure-text-serializer-gson-legacy-impl-4.21.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-text-serializer-json-legacy-impl/4.21.0/adventure-text-serializer-json-legacy-impl-4.21.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-platform-facet/4.4.1/adventure-platform-facet-4.4.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-platform-viaversion/4.4.1/adventure-platform-viaversion-4.4.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/gs/mclo/java/2.2.1/java-2.2.1.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/team/unnamed/creative-api/1.7.3/creative-api-1.7.3.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/net/kyori/adventure-key/4.9.3/adventure-key-4.9.3.jar
+[00:24:45] [Server thread/INFO]: [SpigotLibraryLoader] [Oraxen] Loaded library /home/container/libraries/org/jetbrains/annotations/23.1.0/annotations-23.1.0.jar
+[00:24:45] [Server thread/INFO]: [PlaceholderAPI] Loading server plugin PlaceholderAPI v2.12.3
+[00:24:45] [Server thread/INFO]: [LuckPerms] Loading server plugin LuckPerms v5.5.71
+[00:24:45] [Server thread/INFO]: [LuckPerms] Loading configuration...
+[00:24:45] [Server thread/INFO]: [Vault] Loading server plugin Vault v2.20.2
+[00:24:45] [Server thread/INFO]: [FastAsyncWorldEdit] Loading server plugin FastAsyncWorldEdit v2.15.4-SNAPSHOT-1370+dd6a724
+[00:24:46] [Server thread/INFO]: Got request to register class com.sk89q.worldedit.bukkit.BukkitServerInterface with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@284fcc54]
+[00:24:46] [Server thread/INFO]: [WorldGuard] Loading server plugin WorldGuard v7.0.18+2392-fa605e6
+[00:24:46] [Server thread/INFO]: [BlueMap] Loading server plugin BlueMap v5.23
+[00:24:46] [Server thread/INFO]: [ProtocolLib] Loading server plugin ProtocolLib v5.4.0
+[00:24:46] [Server thread/WARN]: [ProtocolLib] Version (MC: 26.2.0) has not yet been tested! Proceed with caution.
+[00:24:46] [Server thread/INFO]: [CMILib] Loading server plugin CMILib v1.5.9.9
+[00:24:46] [Server thread/INFO]: [VoidGen] Loading server plugin VoidGen v2.3.8
+[00:24:46] [Server thread/INFO]: [PlotSquared] Loading server plugin PlotSquared v7.6.0-Premium
+[00:24:46] [Server thread/INFO]: [NBTAPI] Loading server plugin NBTAPI v2.16.0
+[00:24:46] [Server thread/INFO]: [NBTAPI] [NBTAPI] Found Minecraft: 26.2.build.112! Trying to find NMS support
+[00:24:46] [Server thread/INFO]: [NBTAPI] [NBTAPI] NMS support 'MC26_2' loaded!
+[00:24:46] [Server thread/INFO]: [NBTAPI] [NBTAPI] Using the plugin 'NBTAPI' to create a bStats instance!
+[00:24:46] [Server thread/INFO]: [Skript] Loading server plugin Skript v2.16.1
+[00:24:46] [Server thread/INFO]: [Lands] Loading server plugin Lands v8.1.0
+[00:24:46] [Thread-5/WARN]: [NBTAPI] [NBTAPI] The NBT-API in 'NBTAPI' seems to be outdated!
+[00:24:46] [Thread-5/WARN]: [NBTAPI] [NBTAPI] Current Version: '2.16.0' Newest Version: 2.16.1'
+[00:24:46] [Thread-5/WARN]: [NBTAPI] [NBTAPI] Please update the NBTAPI or the plugin that contains the api(nag the mod author when the newest release has an old version, not the NBTAPI dev)!
+[00:24:47] [Server thread/INFO]: [Lands] theme Loaded 27 theme token(s), 1 GUI, 1 dialog and 7 Bedrock override(s).
+[00:24:47] [Server thread/INFO]: [Lands] Using default item currency for economy. You can edit the currency item for each locale in the corresponding GUI language files. Strict mode: false
+[00:24:47] [Server thread/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[00:24:47] [Server thread/INFO]: [Lands] Using SQLite: /home/container/plugins/Lands/Data
+[00:24:47] [Server thread/INFO]: [Lands] Successfully connected to SQL database.
+[00:24:47] [Server thread/INFO]: [Lands] Setting up tables...
+[00:24:47] [Server thread/ERROR]: [Lands] Failed to add column to table
 org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no such table: lands_wars)
 	at org.sqlite.core.DB.newSQLException(DB.java:1179) ~[sqlite-jdbc-3.49.1.0.jar:?]
 	at org.sqlite.core.DB.newSQLException(DB.java:1190) ~[sqlite-jdbc-3.49.1.0.jar:?]
@@ -168,7 +168,7 @@ org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no suc
 	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1266) ~[paper-26.2.jar:26.2-112-c9e894d]
 	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:303) ~[paper-26.2.jar:26.2-112-c9e894d]
 	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
-[00:47:37] [Server thread/ERROR]: [Lands] Failed to add column to table
+[00:24:47] [Server thread/ERROR]: [Lands] Failed to add column to table
 org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no such table: lands_wars)
 	at org.sqlite.core.DB.newSQLException(DB.java:1179) ~[sqlite-jdbc-3.49.1.0.jar:?]
 	at org.sqlite.core.DB.newSQLException(DB.java:1190) ~[sqlite-jdbc-3.49.1.0.jar:?]
@@ -194,7 +194,7 @@ org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no suc
 	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1266) ~[paper-26.2.jar:26.2-112-c9e894d]
 	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:303) ~[paper-26.2.jar:26.2-112-c9e894d]
 	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
-[00:47:37] [Server thread/ERROR]: [Lands] Failed to add column to table
+[00:24:47] [Server thread/ERROR]: [Lands] Failed to add column to table
 org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no such table: lands_wars_declarations)
 	at org.sqlite.core.DB.newSQLException(DB.java:1179) ~[sqlite-jdbc-3.49.1.0.jar:?]
 	at org.sqlite.core.DB.newSQLException(DB.java:1190) ~[sqlite-jdbc-3.49.1.0.jar:?]
@@ -220,7 +220,7 @@ org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no suc
 	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1266) ~[paper-26.2.jar:26.2-112-c9e894d]
 	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:303) ~[paper-26.2.jar:26.2-112-c9e894d]
 	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
-[00:47:37] [Server thread/ERROR]: [Lands] Failed to add column to table
+[00:24:47] [Server thread/ERROR]: [Lands] Failed to add column to table
 org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no such table: lands_wars_declarations)
 	at org.sqlite.core.DB.newSQLException(DB.java:1179) ~[sqlite-jdbc-3.49.1.0.jar:?]
 	at org.sqlite.core.DB.newSQLException(DB.java:1190) ~[sqlite-jdbc-3.49.1.0.jar:?]
@@ -246,7 +246,7 @@ org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no suc
 	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1266) ~[paper-26.2.jar:26.2-112-c9e894d]
 	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:303) ~[paper-26.2.jar:26.2-112-c9e894d]
 	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
-[00:47:37] [Server thread/ERROR]: [Lands] Failed to add column to table
+[00:24:47] [Server thread/ERROR]: [Lands] Failed to add column to table
 org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no such table: lands_wars)
 	at org.sqlite.core.DB.newSQLException(DB.java:1179) ~[sqlite-jdbc-3.49.1.0.jar:?]
 	at org.sqlite.core.DB.newSQLException(DB.java:1190) ~[sqlite-jdbc-3.49.1.0.jar:?]
@@ -272,667 +272,695 @@ org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no suc
 	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1266) ~[paper-26.2.jar:26.2-112-c9e894d]
 	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:303) ~[paper-26.2.jar:26.2-112-c9e894d]
 	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
-[00:47:37] [Server thread/INFO]: [Lands] Your SQL DBMS version: 3.49.1 (SQLite) Wiki: https://wiki.incredibleplugins.com/lands/configuration/database
-[00:47:37] [Server thread/INFO]: [Lands] Successfully connected to SQL database.
-[00:47:37] [Server thread/INFO]: [Lands] Added flag 'lands-claim' to the plugin WorldGuard.
-[00:47:37] [Server thread/INFO]: [packetevents] Loading server plugin packetevents v2.13.0
-[00:47:37] [Server thread/INFO]: [packetevents] Loading packetevents...
-[00:47:38] [Server thread/INFO]: [packetevents] Loaded packetevents v2.13.0
-[00:47:38] [Server thread/INFO]: [CMI] Loading server plugin CMI v9.8.9.8
-[00:47:38] [Server thread/INFO]: [Jobs] Loading server plugin Jobs v5.2.6.6
-[00:47:38] [Server thread/INFO]: [CoreLogging] Loading server plugin Multiverse-Core v5.8.0
-[00:47:38] [Server thread/INFO]: [Oraxen] Loading server plugin Oraxen v1.218.0
-[00:47:38] [Server thread/INFO]: [HeadDatabase] Loading server plugin HeadDatabase v4.24.0
-[00:47:38] [Server thread/INFO]: [CommandAPI] Loading server plugin CommandAPI v12.0.0
-[00:47:38] [Server thread/INFO]: [LibsDisguises] Loading server plugin LibsDisguises v26.8.13
-[00:47:38] [Server thread/INFO]: [Autorank] Loading server plugin Autorank v5.2.4
-[00:47:38] [Server thread/INFO]: [InvLogging] Loading server plugin Multiverse-Inventories v5.3.5
-[00:47:38] [Server thread/INFO]: [GlobalMarketPlus] Loading server plugin GlobalMarketPlus v1.4.1.5
-[00:47:38] [Server thread/INFO]: [Rankup] Loading server plugin Rankup v3.15.3
-[00:47:38] [Server thread/INFO]: [DeluxeMenus] Loading server plugin DeluxeMenus v1.14.1-Release
-[00:47:38] [Server thread/WARN]: [DeluxeMenus] Could not setup a NMS hook for your server version! The following Item options will not work: nbt_int, nbt_ints, nbt_string and nbt_strings.
-[00:47:38] [Server thread/INFO]: [CMIEInjector] Loading server plugin CMIEInjector v1.0.2.4
-[00:47:38] [Server thread/INFO]: [ShopGUIPlus] Loading server plugin ShopGUIPlus v1.113.0
-[00:47:38] [Server thread/INFO]: [TAB-Bridge] Loading server plugin TAB-Bridge v6.2.2
-[00:47:38] [Server thread/INFO]: [ChestShop] Loading server plugin ChestShop v1.5.1
-[00:47:38] [Server thread/INFO]: [Plan] Loading server plugin Plan v5.8 build 3605
-[00:47:38] [Server thread/INFO]: [FestasAIBridge] Loading server plugin FestasAIBridge v0.2.0
-[00:47:38] [Server thread/INFO]: [Chunky] Loading server plugin Chunky v1.5.3
-[00:47:38] [Server thread/INFO]: [AxiomPaper] Loading server plugin AxiomPaper v5.0.4+26.2
-[00:47:38] [Server thread/INFO]: Server permissions file permissions.yml is empty, ignoring it
-[00:47:38] [Server thread/INFO]: [LuckPerms] Enabling LuckPerms v5.5.71
-[00:47:38] [Server thread/INFO]:         __    
-[00:47:38] [Server thread/INFO]:   |    |__)   LuckPerms v5.5.71
-[00:47:38] [Server thread/INFO]:   |___ |      Running on Bukkit - Paper
-[00:47:38] [Server thread/INFO]: 
-[00:47:38] [Server thread/INFO]: [LuckPerms] Loading storage provider... [MARIADB]
-[00:47:38] [Server thread/INFO]: [me.lucko.luckperms.lib.hikari.HikariDataSource] luckperms-hikari - Starting...
-[00:47:38] [Server thread/INFO]: [me.lucko.luckperms.lib.hikari.HikariDataSource] luckperms-hikari - Start completed.
-[00:47:39] [Server thread/INFO]: [LuckPerms] Loading messaging service... [REDIS]
-[00:47:39] [Server thread/INFO]: [LuckPerms] Loading internal permission managers...
-[00:47:39] [Server thread/INFO]: [LuckPerms] Performing initial data load...
-[00:47:39] [Server thread/INFO]: [LuckPerms] Successfully enabled. (took 1328ms)
-[00:47:39] [Server thread/INFO]: [Vault] Enabling Vault v2.20.2
-[00:47:39] [Server thread/INFO]: [Vault] Enabled Version 2.20.2
-[00:47:39] [Server thread/INFO]: [LuckPerms] Registered Vault permission & chat hook.
-[00:47:39] [Server thread/INFO]: [FastAsyncWorldEdit] Enabling FastAsyncWorldEdit v2.15.4-SNAPSHOT-1370+dd6a724
-[00:47:39] [Server thread/INFO]: [com.fastasyncworldedit.core.Fawe] LZ4 Compression Binding loaded successfully
-[00:47:39] [Server thread/INFO]: [com.fastasyncworldedit.core.Fawe] ZSTD Compression Binding loaded successfully
-[00:47:39] [Server thread/INFO]: Registering commands with com.sk89q.worldedit.bukkit.BukkitServerInterface
-[00:47:39] [Server thread/INFO]: WEPIF: Vault detected! Using Vault for permissions
-[00:47:40] [Server thread/INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.fawe.v26_2.PaperweightFaweAdapter as the Bukkit adapter
-[00:47:40] [Server thread/INFO]: [ProtocolLib] Enabling ProtocolLib v5.4.0
-[00:47:40] [Server thread/INFO]: [VoidGen] Enabling VoidGen v2.3.8
-[00:47:40] [Server thread/INFO]: [VoidGen] Using an unknown version of VoidGen! It will switch to latest version build for.
-[00:47:40] [Server thread/INFO]: [PlotSquared] Enabling PlotSquared v7.6.0-Premium
-[00:47:40] [ForkJoinPool.commonPool-worker-6/WARN]: [com.fastasyncworldedit.core.util.UpdateNotification] An update for FastAsyncWorldEdit is available. You are 81 build(s) out of date.
+[00:24:47] [Server thread/INFO]: [Lands] Your SQL DBMS version: 3.49.1 (SQLite) Wiki: https://wiki.incredibleplugins.com/lands/configuration/database
+[00:24:47] [Server thread/INFO]: [Lands] Successfully connected to SQL database.
+[00:24:47] [Server thread/INFO]: [Lands] Added flag 'lands-claim' to the plugin WorldGuard.
+[00:24:47] [Server thread/INFO]: [packetevents] Loading server plugin packetevents v2.13.0
+[00:24:48] [Server thread/INFO]: [packetevents] Loading packetevents...
+[00:24:49] [Server thread/INFO]: [packetevents] Loaded packetevents v2.13.0
+[00:24:49] [Server thread/INFO]: [CMI] Loading server plugin CMI v9.8.9.8
+[00:24:49] [Server thread/INFO]: [Jobs] Loading server plugin Jobs v5.2.6.6
+[00:24:49] [Server thread/INFO]: [CoreLogging] Loading server plugin Multiverse-Core v5.8.0
+[00:24:49] [Server thread/INFO]: [Oraxen] Loading server plugin Oraxen v1.218.0
+[00:24:49] [Server thread/INFO]: [HeadDatabase] Loading server plugin HeadDatabase v4.24.0
+[00:24:49] [Server thread/INFO]: [CommandAPI] Loading server plugin CommandAPI v12.0.0
+[00:24:49] [Server thread/INFO]: [LibsDisguises] Loading server plugin LibsDisguises v26.8.13
+[00:24:49] [Server thread/INFO]: [Autorank] Loading server plugin Autorank v5.2.4
+[00:24:49] [Server thread/INFO]: [InvLogging] Loading server plugin Multiverse-Inventories v5.3.5
+[00:24:49] [Server thread/INFO]: [GlobalMarketPlus] Loading server plugin GlobalMarketPlus v1.4.1.5
+[00:24:49] [Server thread/INFO]: [Rankup] Loading server plugin Rankup v3.15.3
+[00:24:49] [Server thread/INFO]: [DeluxeMenus] Loading server plugin DeluxeMenus v1.14.1-Release
+[00:24:49] [Server thread/WARN]: [DeluxeMenus] Could not setup a NMS hook for your server version! The following Item options will not work: nbt_int, nbt_ints, nbt_string and nbt_strings.
+[00:24:49] [Server thread/INFO]: [CMIEInjector] Loading server plugin CMIEInjector v1.0.2.4
+[00:24:49] [Server thread/INFO]: [ShopGUIPlus] Loading server plugin ShopGUIPlus v1.113.0
+[00:24:49] [Server thread/INFO]: [TAB-Bridge] Loading server plugin TAB-Bridge v6.2.2
+[00:24:49] [Server thread/INFO]: [ChestShop] Loading server plugin ChestShop v1.5.1
+[00:24:49] [Server thread/INFO]: [Plan] Loading server plugin Plan v5.8 build 3605
+[00:24:49] [Server thread/INFO]: [FestasAIBridge] Loading server plugin FestasAIBridge v0.5.0
+[00:24:49] [Server thread/INFO]: [Chunky] Loading server plugin Chunky v1.5.3
+[00:24:49] [Server thread/INFO]: [AxiomPaper] Loading server plugin AxiomPaper v5.0.4+26.2
+[00:24:49] [Server thread/INFO]: Server permissions file permissions.yml is empty, ignoring it
+[00:24:49] [Server thread/INFO]: [LuckPerms] Enabling LuckPerms v5.5.71
+[00:24:49] [Server thread/INFO]:         __    
+[00:24:49] [Server thread/INFO]:   |    |__)   LuckPerms v5.5.71
+[00:24:49] [Server thread/INFO]:   |___ |      Running on Bukkit - Paper
+[00:24:49] [Server thread/INFO]: 
+[00:24:49] [Server thread/INFO]: [LuckPerms] Loading storage provider... [MARIADB]
+[00:24:49] [Server thread/INFO]: [me.lucko.luckperms.lib.hikari.HikariDataSource] luckperms-hikari - Starting...
+[00:24:49] [Server thread/INFO]: [me.lucko.luckperms.lib.hikari.HikariDataSource] luckperms-hikari - Start completed.
+[00:24:49] [Server thread/INFO]: [LuckPerms] Loading messaging service... [REDIS]
+[00:24:50] [Server thread/INFO]: [LuckPerms] Loading internal permission managers...
+[00:24:50] [Server thread/INFO]: [LuckPerms] Performing initial data load...
+[00:24:50] [Server thread/INFO]: [LuckPerms] Successfully enabled. (took 1375ms)
+[00:24:50] [Server thread/INFO]: [Vault] Enabling Vault v2.20.2
+[00:24:50] [Server thread/INFO]: [Vault] Enabled Version 2.20.2
+[00:24:50] [Server thread/INFO]: [LuckPerms] Registered Vault permission & chat hook.
+[00:24:50] [Server thread/INFO]: [FastAsyncWorldEdit] Enabling FastAsyncWorldEdit v2.15.4-SNAPSHOT-1370+dd6a724
+[00:24:50] [Server thread/INFO]: [com.fastasyncworldedit.core.Fawe] LZ4 Compression Binding loaded successfully
+[00:24:50] [Server thread/INFO]: [com.fastasyncworldedit.core.Fawe] ZSTD Compression Binding loaded successfully
+[00:24:50] [Server thread/INFO]: Registering commands with com.sk89q.worldedit.bukkit.BukkitServerInterface
+[00:24:50] [Server thread/INFO]: WEPIF: Vault detected! Using Vault for permissions
+[00:24:51] [Server thread/INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.fawe.v26_2.PaperweightFaweAdapter as the Bukkit adapter
+[00:24:51] [Server thread/INFO]: [ProtocolLib] Enabling ProtocolLib v5.4.0
+[00:24:51] [Server thread/INFO]: [VoidGen] Enabling VoidGen v2.3.8
+[00:24:51] [Server thread/INFO]: [VoidGen] Using an unknown version of VoidGen! It will switch to latest version build for.
+[00:24:51] [Server thread/INFO]: [PlotSquared] Enabling PlotSquared v7.6.0-Premium
+[00:24:51] [ForkJoinPool.commonPool-worker-2/WARN]: [com.fastasyncworldedit.core.util.UpdateNotification] An update for FastAsyncWorldEdit is available. You are 81 build(s) out of date.
 You are running build 1370, the latest version is build 1451.
 Update at https://ci.athion.net/job/FastAsyncWorldEdit
-[00:47:40] [ForkJoinPool.commonPool-worker-4/WARN]: [com.fastasyncworldedit.core.util.UpdateNotification] A new release for FastAsyncWorldEdit is available: 2.16.3. You are currently on 2.15.4.
+[00:24:51] [ForkJoinPool.commonPool-worker-1/WARN]: [com.fastasyncworldedit.core.util.UpdateNotification] A new release for FastAsyncWorldEdit is available: 2.16.3. You are currently on 2.15.4.
 Download from https://modrinth.com/plugin/fastasyncworldedit or https://hangar.papermc.io/IntellectualSites/FastAsyncWorldEdit
-[00:47:40] [Server thread/INFO]: [PlotSquared/PlotSquared] Loaded caption map for namespace 'plotsquared': com.plotsquared.core.configuration.caption.LocalizedCaptionMap
-[00:47:41] [Server thread/INFO]: [PlotSquared/BukkitPlatform] PlotSquared version licensed to Spigot user 2433376
-[00:47:41] [Server thread/INFO]: [PlotSquared/BukkitPlatform] https://www.spigotmc.org/resources/77506
-[00:47:41] [Server thread/INFO]: [PlotSquared/BukkitPlatform] Download ID: -237941990
-[00:47:41] [Server thread/INFO]: [PlotSquared/BukkitPlatform] Thanks for supporting us :)
-[00:47:41] [Server thread/INFO]: [PlotSquared/PlotSquared] Connection to database established. Type: SQLite
-[00:47:41] [Server thread/INFO]: [PlotSquared/BukkitPlatform] PlotSquared hooked into WorldEdit
-[00:47:41] [Server thread/INFO]: [PlotSquared/BukkitPlatform] (UUID) Using LuckPerms as a complementary UUID service
-[00:47:41] [Server thread/INFO]: [PlotSquared/BukkitPlatform] (UUID) 6 UUIDs will be cached
-[00:47:41] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: plotsquared [3]
-[00:47:41] [Server thread/INFO]: [PlotSquared/BukkitPlatform] PlotSquared hooked into PlaceholderAPI
-[00:47:41] [Server thread/INFO]: [CMIEInjector] Enabling CMIEInjector v1.0.2.4
-[00:47:41] [Server thread/INFO]: [CMIEInjector] Injecting CMI Economy
-[00:47:41] [Server thread/INFO]: [CMIEInjector] [Economy] CMI Economy found: Waiting
-[00:47:41] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
-[00:47:41] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
-[00:47:41] [Server thread/WARN]: Whilst this makes it possible to use Velocity, unless access to your server is properly restricted, it also opens up the ability for hackers to connect with any username they choose.
-[00:47:41] [Server thread/WARN]: Please see https://docs.papermc.io/velocity/security for further information.
-[00:47:41] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
-[00:47:41] [Server thread/INFO]: Preparing level "world"
-[00:47:41] [Server thread/INFO]: Loading 53 persistent chunks for level 'minecraft:overworld'...
-[00:47:41] [Server thread/INFO]: Preparing spawn area: 15%
-[00:47:42] [Server thread/INFO]: Prepared spawn area in 532 ms
-[00:47:42] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
-[00:47:42] [Server thread/INFO]: Prepared spawn area in 0 ms
-[00:47:42] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
-[00:47:42] [Server thread/INFO]: Prepared spawn area in 1 ms
-[00:47:42] [Server thread/INFO]: Done preparing level "world" (0.832s)
-[00:47:42] [Server thread/INFO]: [PlaceholderAPI] Enabling PlaceholderAPI v2.12.3
-[00:47:42] [Server thread/INFO]: [PlaceholderAPI] Fetching available expansion information...
-[00:47:42] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: vaultunlocked [2.13.1]
-[00:47:42] [Server thread/INFO]: [WorldGuard] Enabling WorldGuard v7.0.18+2392-fa605e6
-[00:47:42] [Server thread/INFO]: [WorldGuard] (world) TNT ignition is PERMITTED.
-[00:47:42] [Server thread/INFO]: [WorldGuard] (world) Lighters are PERMITTED.
-[00:47:42] [Server thread/INFO]: [WorldGuard] (world) Lava fire is PERMITTED.
-[00:47:42] [Server thread/INFO]: [WorldGuard] (world) Fire spread is UNRESTRICTED.
-[00:47:42] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'world'
-[00:47:42] [Server thread/INFO]: [WorldGuard] (world_nether) TNT ignition is PERMITTED.
-[00:47:42] [Server thread/INFO]: [WorldGuard] (world_nether) Lighters are PERMITTED.
-[00:47:42] [Server thread/INFO]: [WorldGuard] (world_nether) Lava fire is PERMITTED.
-[00:47:42] [Server thread/INFO]: [WorldGuard] (world_nether) Fire spread is UNRESTRICTED.
-[00:47:42] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'world_nether'
-[00:47:42] [Server thread/INFO]: [WorldGuard] (world_the_end) TNT ignition is PERMITTED.
-[00:47:42] [Server thread/INFO]: [WorldGuard] (world_the_end) Lighters are PERMITTED.
-[00:47:42] [Server thread/INFO]: [WorldGuard] (world_the_end) Lava fire is PERMITTED.
-[00:47:42] [Server thread/INFO]: [WorldGuard] (world_the_end) Fire spread is UNRESTRICTED.
-[00:47:42] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'world_the_end'
-[00:47:42] [Server thread/INFO]: [WorldGuard] Loading region data...
-[00:47:42] [Server thread/INFO]: [BlueMap] Enabling BlueMap v5.23
-[00:47:42] [Server thread/INFO]: [BlueMap] Saving all worlds once, to make sure all required world-properties are present...
-[00:47:42] [Server thread/WARN]: A manual (plugin-induced) save has been detected while server is configured to auto-save. This may affect performance.
-[00:47:42] [BlueMap-Load/INFO]: [BlueMap] Loading...
-[00:47:42] [Server thread/INFO]: [CMILib] Enabling CMILib v1.5.9.9
-[00:47:42] [Server thread/INFO]: Server version detection by new method: v26_2_0 Legacy: false Mojang Mappings: true
-[00:47:42] [Server thread/INFO]: Server version: v26_2_0 - 26.2.0 - paper  26.2-112-c9e894d (MC: 26.2)
-[00:47:42] [Server thread/INFO]: CMI hooked.
-[00:47:42] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: cmil [1.5.9.9]
-[00:47:42] [Server thread/INFO]: PlaceholderAPI hooked.
-[00:47:42] [Server thread/INFO]: Updated (EN) language file. Took 24ms
-[00:47:42] [BlueMap-Load/INFO]: [BlueMap] Loading resources...
-[00:47:42] [Server thread/INFO]: Updated (DE) language file. Took 11ms
-[00:47:42] [Server thread/INFO]: [NBTAPI] Enabling NBTAPI v2.16.0
-[00:47:42] [Server thread/INFO]: [NBTAPI] Checking bindings...
-[00:47:42] [Server thread/INFO]: [NBTAPI] All Classes were able to link!
-[00:47:42] [Server thread/INFO]: [NBTAPI] All Methods were able to link!
-[00:47:42] [Server thread/INFO]: [NBTAPI] Running NBT reflection test...
-[00:47:43] [BlueMap-Load/INFO]: [BlueMap] Resources loaded.
-[00:47:43] [BlueMap-Load/WARN]: [BlueMap] 
+[00:24:51] [Server thread/INFO]: [PlotSquared/PlotSquared] Loaded caption map for namespace 'plotsquared': com.plotsquared.core.configuration.caption.LocalizedCaptionMap
+[00:24:52] [Server thread/INFO]: [PlotSquared/BukkitPlatform] PlotSquared version licensed to Spigot user 2433376
+[00:24:52] [Server thread/INFO]: [PlotSquared/BukkitPlatform] https://www.spigotmc.org/resources/77506
+[00:24:52] [Server thread/INFO]: [PlotSquared/BukkitPlatform] Download ID: -237941990
+[00:24:52] [Server thread/INFO]: [PlotSquared/BukkitPlatform] Thanks for supporting us :)
+[00:24:52] [Server thread/INFO]: [PlotSquared/PlotSquared] Connection to database established. Type: SQLite
+[00:24:52] [Server thread/INFO]: [PlotSquared/BukkitPlatform] PlotSquared hooked into WorldEdit
+[00:24:52] [Server thread/INFO]: [PlotSquared/BukkitPlatform] (UUID) Using LuckPerms as a complementary UUID service
+[00:24:52] [Server thread/INFO]: [PlotSquared/BukkitPlatform] (UUID) 6 UUIDs will be cached
+[00:24:52] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: plotsquared [3]
+[00:24:52] [Server thread/INFO]: [PlotSquared/BukkitPlatform] PlotSquared hooked into PlaceholderAPI
+[00:24:52] [Server thread/INFO]: [CMIEInjector] Enabling CMIEInjector v1.0.2.4
+[00:24:52] [Server thread/INFO]: [CMIEInjector] Injecting CMI Economy
+[00:24:52] [Server thread/INFO]: [CMIEInjector] [Economy] CMI Economy found: Waiting
+[00:24:52] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[00:24:52] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[00:24:52] [Server thread/WARN]: Whilst this makes it possible to use Velocity, unless access to your server is properly restricted, it also opens up the ability for hackers to connect with any username they choose.
+[00:24:52] [Server thread/WARN]: Please see https://docs.papermc.io/velocity/security for further information.
+[00:24:52] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[00:24:52] [Server thread/INFO]: Preparing level "world"
+[00:24:52] [Server thread/INFO]: Loading 53 persistent chunks for level 'minecraft:overworld'...
+[00:24:52] [Server thread/INFO]: Preparing spawn area: 15%
+[00:24:53] [Server thread/INFO]: Prepared spawn area in 488 ms
+[00:24:53] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
+[00:24:53] [Server thread/INFO]: Preparing spawn area: 100%
+[00:24:53] [Server thread/INFO]: Prepared spawn area in 1 ms
+[00:24:53] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
+[00:24:53] [Server thread/INFO]: Prepared spawn area in 0 ms
+[00:24:53] [Server thread/INFO]: Done preparing level "world" (0.789s)
+[00:24:53] [Server thread/INFO]: [PlaceholderAPI] Enabling PlaceholderAPI v2.12.3
+[00:24:53] [Server thread/INFO]: [PlaceholderAPI] Fetching available expansion information...
+[00:24:53] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: vaultunlocked [2.13.1]
+[00:24:53] [Server thread/INFO]: [WorldGuard] Enabling WorldGuard v7.0.18+2392-fa605e6
+[00:24:53] [Server thread/INFO]: [WorldGuard] (world) TNT ignition is PERMITTED.
+[00:24:53] [Server thread/INFO]: [WorldGuard] (world) Lighters are PERMITTED.
+[00:24:53] [Server thread/INFO]: [WorldGuard] (world) Lava fire is PERMITTED.
+[00:24:53] [Server thread/INFO]: [WorldGuard] (world) Fire spread is UNRESTRICTED.
+[00:24:53] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'world'
+[00:24:53] [Server thread/INFO]: [WorldGuard] (world_nether) TNT ignition is PERMITTED.
+[00:24:53] [Server thread/INFO]: [WorldGuard] (world_nether) Lighters are PERMITTED.
+[00:24:53] [Server thread/INFO]: [WorldGuard] (world_nether) Lava fire is PERMITTED.
+[00:24:53] [Server thread/INFO]: [WorldGuard] (world_nether) Fire spread is UNRESTRICTED.
+[00:24:53] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'world_nether'
+[00:24:53] [Server thread/INFO]: [WorldGuard] (world_the_end) TNT ignition is PERMITTED.
+[00:24:53] [Server thread/INFO]: [WorldGuard] (world_the_end) Lighters are PERMITTED.
+[00:24:53] [Server thread/INFO]: [WorldGuard] (world_the_end) Lava fire is PERMITTED.
+[00:24:53] [Server thread/INFO]: [WorldGuard] (world_the_end) Fire spread is UNRESTRICTED.
+[00:24:53] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'world_the_end'
+[00:24:53] [Server thread/INFO]: [WorldGuard] Loading region data...
+[00:24:53] [Server thread/INFO]: [BlueMap] Enabling BlueMap v5.23
+[00:24:53] [Server thread/INFO]: [BlueMap] Saving all worlds once, to make sure all required world-properties are present...
+[00:24:53] [Server thread/WARN]: A manual (plugin-induced) save has been detected while server is configured to auto-save. This may affect performance.
+[00:24:53] [BlueMap-Load/INFO]: [BlueMap] Loading...
+[00:24:53] [Server thread/INFO]: [CMILib] Enabling CMILib v1.5.9.9
+[00:24:53] [Server thread/INFO]: Server version detection by new method: v26_2_0 Legacy: false Mojang Mappings: true
+[00:24:53] [Server thread/INFO]: Server version: v26_2_0 - 26.2.0 - paper  26.2-112-c9e894d (MC: 26.2)
+[00:24:53] [Server thread/INFO]: CMI hooked.
+[00:24:53] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: cmil [1.5.9.9]
+[00:24:53] [Server thread/INFO]: PlaceholderAPI hooked.
+[00:24:54] [Server thread/INFO]: Updated (EN) language file. Took 23ms
+[00:24:54] [BlueMap-Load/INFO]: [BlueMap] Loading resources...
+[00:24:54] [Server thread/INFO]: Updated (DE) language file. Took 11ms
+[00:24:54] [Server thread/INFO]: [NBTAPI] Enabling NBTAPI v2.16.0
+[00:24:54] [Server thread/INFO]: [NBTAPI] Checking bindings...
+[00:24:54] [Server thread/INFO]: [NBTAPI] All Classes were able to link!
+[00:24:54] [Server thread/INFO]: [NBTAPI] All Methods were able to link!
+[00:24:54] [Server thread/INFO]: [NBTAPI] Running NBT reflection test...
+[00:24:55] [BlueMap-Load/INFO]: [BlueMap] Resources loaded.
+[00:24:55] [BlueMap-Load/WARN]: [BlueMap] 
 ################################
  There is a problem with your BlueMap setup!
 
  '/home/container/world_the_end' does not exist or is no directory!
  Check if the 'world' setting in the config-file for that map is correct, or remove the entire config-file if you don't want that map.
 ################################
-[00:47:43] [BlueMap-Load/INFO]: [BlueMap] Initializing Storage: 'file' (Type: 'bluemap:file')
-[00:47:43] [BlueMap-Load/INFO]: [BlueMap] Loading map 'world'...
-[00:47:43] [Server thread/INFO]: [NBTAPI] Success! This version of NBT-API is compatible with your server.
-[00:47:43] [Server thread/INFO]: [Skript] Enabling Skript v2.16.1
-[00:47:43] [BlueMap-Load/WARN]: [BlueMap] 
+[00:24:55] [Server thread/INFO]: [NBTAPI] Success! This version of NBT-API is compatible with your server.
+[00:24:55] [Server thread/INFO]: [Skript] Enabling Skript v2.16.1
+[00:24:55] [BlueMap-Load/INFO]: [BlueMap] Initializing Storage: 'file' (Type: 'bluemap:file')
+[00:24:55] [BlueMap-Load/INFO]: [BlueMap] Loading map 'world'...
+[00:24:55] [BlueMap-Load/WARN]: [BlueMap] 
 ################################
  There is a problem with your BlueMap setup!
 
  '/home/container/town' does not exist or is no directory!
  Check if the 'world' setting in the config-file for that map is correct, or remove the entire config-file if you don't want that map.
 ################################
-[00:47:43] [BlueMap-Load/WARN]: [BlueMap] 
+[00:24:55] [BlueMap-Load/WARN]: [BlueMap] 
 ################################
  There is a problem with your BlueMap setup!
 
  '/home/container/world_nether' does not exist or is no directory!
  Check if the 'world' setting in the config-file for that map is correct, or remove the entire config-file if you don't want that map.
 ################################
-[00:47:43] [BlueMap-Load/WARN]: [BlueMap] 
+[00:24:55] [BlueMap-Load/WARN]: [BlueMap] 
 ################################
  There is a problem with your BlueMap setup!
 
  '/home/container/freebuild' does not exist or is no directory!
  Check if the 'world' setting in the config-file for that map is correct, or remove the entire config-file if you don't want that map.
 ################################
-[00:47:43] [BlueMap-Load/INFO]: [BlueMap] WebServer bound to all network interfaces on port 8102
-[00:47:43] [BlueMap-Webserver/INFO]: [BlueMap] WebServer started.
-[00:47:43] [BlueMap-Load/INFO]: [BlueMap] Loaded!
-[00:47:44] [ForkJoinPool.commonPool-worker-4/INFO]: [Skript] A new version of Skript is available: 2.17.2 (you're currently running 2.16.1)
-[00:47:44] [ForkJoinPool.commonPool-worker-4/INFO]: Download it at: https://github.com/SkriptLang/Skript/releases/download/2.17.2/Skript-2.17.2.jar
-[00:47:44] [Server thread/INFO]: [Skript]  ~ created by & © Peter Güttinger aka Njol ~
-[00:47:44] [Server thread/INFO]: [Lands] Enabling Lands v8.1.0
-[00:47:45] [Server thread/INFO]: [Lands]  _                        _      
-[00:47:45] [Server thread/INFO]: [Lands] | |                      | |     
-[00:47:45] [Server thread/INFO]: [Lands] | |      __ _  _ __    __| | ___ 
-[00:47:45] [Server thread/INFO]: [Lands] | |     / _` || '_ \  / _` |/ __|
-[00:47:45] [Server thread/INFO]: [Lands] | |____| (_| || | | || (_| |\__ \
-[00:47:45] [Server thread/INFO]: [Lands] \_____/ \__,_||_| |_| \__,_||___/
-[00:47:45] [Server thread/INFO]: [Lands] Version: 8.1.0 Previous: 8.1.0
-[00:47:45] [Server thread/INFO]: [Lands] Server: 26.2.0 running Paper
-[00:47:45] [Server thread/INFO]: [Lands] Licensed to: 2433376
-[00:47:45] [Server thread/INFO]: [Lands] Experiencing issues or having questions? Join our Discord!
-[00:47:45] [Server thread/INFO]: [Lands] Discord: https://discord.incredibleplugins.com
-[00:47:45] [Server thread/INFO]: [Lands] Wiki: https://wiki.incredibleplugins.com/lands
-[00:47:45] [Server thread/INFO]: [Lands]  
-[00:47:45] [Server thread/INFO]: [Lands] Performing initial data load.
-[00:47:45] [Server thread/INFO]: [Lands] There are currently 1 created land(s).
-[00:47:45] [Server thread/INFO]: [Lands] Initial data load took 80 ms.
-[00:47:45] [Server thread/INFO]: [packetevents] Enabling packetevents v2.13.0
-[00:47:45] [packetevents-update-check-thread/INFO]: [packetevents] Checking for updates, please wait...
-[00:47:45] [Server thread/INFO]: [CMI] Enabling CMI v9.8.9.8
-[00:47:45] [packetevents-update-check-thread/INFO]: [packetevents] There is an update available! Your version: 2.13.0 | Latest release: 2.15.1
-[00:47:45] [Server thread/INFO]: _______________________________________________________
-[00:47:45] [Server thread/INFO]:  
-[00:47:45] [Server thread/INFO]:  ██████╗███╗   ███╗██╗
-[00:47:45] [Server thread/INFO]: ██╔════╝████╗ ████║██║
-[00:47:45] [Server thread/INFO]: ██║     ██╔████╔██║██║
-[00:47:45] [Server thread/INFO]: ██║     ██║╚██╔╝██║██║
-[00:47:45] [Server thread/INFO]: ╚██████╗██║ ╚═╝ ██║██║
-[00:47:45] [Server thread/INFO]:  ╚═════╝╚═╝     ╚═╝╚═╝
-[00:47:45] [Server thread/INFO]: _______________________________________________________
-[00:47:45] [Server thread/INFO]: Integrating PaperSpigot async methods
-[00:47:45] [CMI-Thread-1/INFO]: Loaded (-) locale download into memory. Took 6ms
-[00:47:45] [Server thread/INFO]: Vault found. (Loaded: true)
-[00:47:45] [Server thread/INFO]: Loaded (71) 70 Enabled and 1 Disabled modules into memory. Took 80ms
-[00:47:45] [Server thread/INFO]: BlueMap found. (Loaded: true)
-[00:47:45] [Server thread/INFO]: Initialized Cipher256 AES
-[00:47:45] [ForkJoinPool.commonPool-worker-4/INFO]: [Skript] Loaded 5750 aliases in 664ms
-[00:47:45] [Server thread/INFO]: Loaded (61) regular alias into memory. Took 28ms
-[00:47:45] [CMI-Thread-2/INFO]: Loaded (1) custom text's into memory. Took 5ms
-[00:47:45] [Server thread/INFO]: (RandomTeleportation) Can't find world with (town) name
-[00:47:45] [Server thread/INFO]: (RandomTeleportation) Can't find world with (freebuild) name
-[00:47:45] [Server thread/INFO]: (RandomTeleportation) Can't find world with (tycoon) name
-[00:47:45] [Server thread/INFO]: (RandomTeleportation) Can't find world with (Schematics) name
-[00:47:45] [Server thread/INFO]: Detected Java25
-[00:47:45] [Server thread/INFO]: MySQL 5.5.5-10.11.14-MariaDB-0ubuntu0.24.04.1 data base type detected
-[00:47:46] [Server thread/INFO]: Loaded (-) MySQL into memory. Took 380ms
-[00:47:46] [Server thread/INFO]: Vault was found - Enabling capabilities. Economy: CMIEconomy
-[00:47:46] [Server thread/INFO]: Loaded (5) warning categories into memory. Took 0ms
-[00:47:46] [Server thread/INFO]: Loaded (3) warning commands into memory. Took 0ms
-[00:47:46] [Server thread/INFO]: Loaded (0) cooldowns into memory. Took 0ms
-[00:47:46] [Server thread/INFO]: Loaded (160) custom mob heads into memory. Took 10ms
-[00:47:46] [Server thread/INFO]: Loaded (4) chat bubble groups into memory. Took 1ms
-[00:47:46] [Server thread/INFO]: Loaded (5) kits into memory. Took 9ms
-[00:47:46] [Server thread/INFO]: Loaded (5) dialogs into memory. Took 7ms
-[00:47:46] [Server thread/INFO]: Loaded (15) ranks into memory. Took 7ms
-[00:47:46] [Server thread/INFO]: Loaded (8) playtime rewards into memory. Took 1ms
-[00:47:46] [Server thread/INFO]: Executed Player DB querry in 0ms
-[00:47:46] [Server thread/INFO]: Loaded (5) player data into memory. Took 6ms
-[00:47:46] [Server thread/INFO]: Loaded (0) playtime records into memory. Took 0ms
-[00:47:46] [Server thread/INFO]: Loaded (0) playtime reward records into memory. Took 1ms
-[00:47:46] [Server thread/INFO]: Loaded (0) custom alias into memory. Took 1ms
-[00:47:46] [Server thread/INFO]: Loaded (-) Registered events into memory. Took 131ms
-[00:47:46] [Server thread/INFO]: Loaded (27) event action commands into memory. Took 3ms
-[00:47:46] [Server thread/INFO]: Loaded (EN) language file into memory. Took 65ms
-[00:47:46] [Server thread/INFO]: Loaded (DE) language file into memory. Took 57ms
-[00:47:46] [Server thread/INFO]: Loaded (245) worth values into memory. Took 13ms
-[00:47:46] [Server thread/INFO]: Loaded (13) warps into memory. Took 1ms
-[00:47:46] [Server thread/INFO]: VaultPermissions found. (Loaded: true)
-[00:47:46] [Server thread/INFO]: PlaceholderAPI found. (Loaded: true)
-[00:47:46] [Server thread/INFO]: Jobs found. (Loaded: false)
-[00:47:46] [Server thread/INFO]: Loaded (5) schedules into memory. Took 4ms
-[00:47:46] [Server thread/INFO]: Loaded (0) skin cache entries into memory. Took 0ms
-[00:47:46] [Server thread/INFO]: [CMI] Preloading playtimetop statistics
-[00:47:46] [Server thread/INFO]: Loaded (0) ArmorStand templates into memory. Took 1ms
-[00:47:46] [Server thread/INFO]: Version 9.8.9.8 has been enabled
-[00:47:46] [Server thread/INFO]: _______________________________________________________
-[00:47:46] [Server thread/INFO]: [CMIEInjector][Economy] CMI Economy hooked.
-[00:47:46] [Server thread/INFO]: [Jobs] Enabling Jobs v5.2.6.6
-[00:47:46] [Server thread/INFO]: ------------- Jobs -------------
-[00:47:46] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: jobsr [5.2.6.6]
-[00:47:46] [Server thread/INFO]: PlaceholderAPI hooked.
-[00:47:46] [Server thread/INFO]: Connected to database (SqLite)
-[00:47:47] [Server thread/INFO]: Loaded 8 titles
-[00:47:47] [Server thread/INFO]: Loaded 2 restricted areas!
-[00:47:47] [Server thread/INFO]: Loaded 53 protected blocks timers
-[00:47:47] [Server thread/INFO]: Loaded 1692 custom item names
-[00:47:47] [Server thread/INFO]: Loaded 93 custom entity names
-[00:47:47] [Server thread/INFO]: Loaded 2 custom MythicMobs names
-[00:47:47] [Server thread/INFO]: Loaded 43 custom enchant names
-[00:47:47] [Server thread/INFO]: Loaded 46 custom enchant names
-[00:47:47] [Server thread/INFO]: Loaded 16 custom color names
-[00:47:47] [Server thread/INFO]: Update shops items icon section and use 'ItemStack' instead
-[00:47:47] [Server thread/INFO]: Loaded 4 shop items
-[00:47:47] [Server thread/INFO]: Loaded 1 quests for Explorer
-[00:47:47] [Server thread/INFO]: Loaded 1 quests for Fisherman
-[00:47:47] [Server thread/INFO]: Loaded 1 quests for Brewer
-[00:47:47] [Server thread/INFO]: Loaded 1 quests for Weaponsmith
-[00:47:47] [Server thread/INFO]: Loaded 1 quests for Farmer
-[00:47:47] [Server thread/INFO]: Loaded 1 quests for Builder
-[00:47:47] [Server thread/INFO]: Loaded 1 quests for Enchanter
-[00:47:47] [Server thread/INFO]: Loaded 1 quests for Hunter
-[00:47:47] [Server thread/INFO]: Loaded 1 quests for Miner
-[00:47:47] [Server thread/INFO]: Loaded 1 quests for Crafter
-[00:47:47] [Server thread/INFO]: Loaded 1 quests for Digger
-[00:47:47] [Server thread/INFO]: Loaded 1 quests for Woodcutter
-[00:47:47] [Server thread/INFO]: Loaded 12 jobs
-[00:47:47] [Server thread/INFO]: Loaded 0 boosted items
-[00:47:47] [Server thread/INFO]: Loaded 66 furnace for reassigning.
-[00:47:47] [Server thread/INFO]: Loaded 1 brewing for reassigning.
-[00:47:47] [Server thread/INFO]: Loaded 3 blastfurnace for reassigning.
-[00:47:47] [Jobs-DatabaseSaveTask/INFO]: Started database save task.
-[00:47:47] [Jobs-BufferedPaymentThread/INFO]: Started buffered payment thread.
-[00:47:47] [Server thread/INFO]: Preloaded 14 players data in 0.01
-[00:47:47] [Server thread/INFO]: WorldGuard detected.
-[00:47:47] [Server thread/INFO]: Registering listeners...
-[00:47:47] [Server thread/INFO]: Listeners registered successfully
-[00:47:47] [Server thread/INFO]: Plugin has been enabled successfully.
-[00:47:47] [Server thread/INFO]: ------------------------------------
-[00:47:47] [Server thread/INFO]: [Multiverse-Core] Enabling Multiverse-Core v5.8.0
-[00:47:47] [Server thread/INFO]: [VoidGen] 
-[00:47:47] [Server thread/INFO]: [VoidGen] > ——————————————————————[ world ]——————————————————————
-[00:47:47] [Server thread/INFO]: [VoidGen] > 
-[00:47:47] [Server thread/INFO]: [VoidGen] > Generator settings have not been set, we will use the default settings:
-[00:47:47] [Server thread/INFO]: [VoidGen] > {"biome":"the_void"}
-[00:47:47] [Server thread/INFO]: [VoidGen] > 
-[00:47:47] [Server thread/INFO]: [VoidGen] > ——————————————————————[ world ]——————————————————————
-[00:47:47] [Server thread/INFO]: [VoidGen] 
-[00:47:47] [Server thread/INFO]: [PlotSquared/PlotSquared] Detected world load for 'freebuild'
-[00:47:47] [Server thread/INFO]: [PlotSquared/PlotSquared] - generator: PlotSquared>PlotSquared
-[00:47:47] [Server thread/INFO]: [PlotSquared/PlotSquared] - plot world: com.plotsquared.core.generator.HybridPlotWorld
-[00:47:47] [Server thread/INFO]: [PlotSquared/PlotSquared] - plot area manager: com.plotsquared.core.generator.HybridPlotManager
-[00:47:47] [Server thread/INFO]: [P2] Loading flags for area: freebuild
-[00:47:47] [Server thread/INFO]: [P2] Area flags: []
-[00:47:47] [Server thread/INFO]: [P2] Road flags: []
-[00:47:47] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:freebuild'...
-[00:47:47] [Server thread/INFO]: Prepared spawn area in 0 ms
-[00:47:47] [Server thread/INFO]: [WorldGuard] (freebuild) TNT ignition is PERMITTED.
-[00:47:47] [Server thread/INFO]: [WorldGuard] (freebuild) Lighters are PERMITTED.
-[00:47:47] [Server thread/INFO]: [WorldGuard] (freebuild) Lava fire is PERMITTED.
-[00:47:47] [Server thread/INFO]: [WorldGuard] (freebuild) Fire spread is UNRESTRICTED.
-[00:47:47] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'freebuild'
-[00:47:47] [Server thread/INFO]: [VoidGen] 
-[00:47:47] [Server thread/INFO]: [VoidGen] > ——————————————————————[ Schematics ]——————————————————————
-[00:47:47] [Server thread/INFO]: [VoidGen] > 
-[00:47:47] [Server thread/INFO]: [VoidGen] > Generator settings have not been set, we will use the default settings:
-[00:47:47] [Server thread/INFO]: [VoidGen] > {"biome":"the_void"}
-[00:47:47] [Server thread/INFO]: [VoidGen] > 
-[00:47:47] [Server thread/INFO]: [VoidGen] > ——————————————————————[ Schematics ]——————————————————————
-[00:47:47] [Server thread/INFO]: [VoidGen] 
-[00:47:48] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:schematics'...
-[00:47:48] [Server thread/INFO]: Preparing spawn area: 100%
-[00:47:48] [Server thread/INFO]: Prepared spawn area in 1 ms
-[00:47:48] [Server thread/INFO]: [WorldGuard] (Schematics) TNT ignition is PERMITTED.
-[00:47:48] [Server thread/INFO]: [WorldGuard] (Schematics) Lighters are PERMITTED.
-[00:47:48] [Server thread/INFO]: [WorldGuard] (Schematics) Lava fire is PERMITTED.
-[00:47:48] [Server thread/INFO]: [WorldGuard] (Schematics) Fire spread is UNRESTRICTED.
-[00:47:48] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'Schematics'
-[00:47:48] [Server thread/INFO]: [PlotSquared/PlotSquared] Detected world load for 'town'
-[00:47:48] [Server thread/INFO]: [PlotSquared/PlotSquared] - generator: PlotSquared>PlotSquared
-[00:47:48] [Server thread/INFO]: [PlotSquared/PlotSquared] - plot world: com.plotsquared.core.generator.HybridPlotWorld
-[00:47:48] [Server thread/INFO]: [PlotSquared/PlotSquared] - plot area manager: com.plotsquared.core.generator.HybridPlotManager
-[00:47:48] [Server thread/INFO]: [P2] Loading flags for area: town
-[00:47:48] [Server thread/INFO]: [P2] Area flags: []
-[00:47:48] [Server thread/INFO]: [P2] Road flags: []
-[00:47:48] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:town'...
-[00:47:48] [Server thread/INFO]: Preparing spawn area: 100%
-[00:47:48] [Server thread/INFO]: Prepared spawn area in 1 ms
-[00:47:48] [Server thread/INFO]: [WorldGuard] (town) TNT ignition is PERMITTED.
-[00:47:48] [Server thread/INFO]: [WorldGuard] (town) Lighters are PERMITTED.
-[00:47:48] [Server thread/INFO]: [WorldGuard] (town) Lava fire is PERMITTED.
-[00:47:48] [Server thread/INFO]: [WorldGuard] (town) Fire spread is UNRESTRICTED.
-[00:47:48] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'town'
-[00:47:48] [Server thread/INFO]: [PlotSquared/PlotSquared] Detected world load for 'tycoon'
-[00:47:48] [Server thread/INFO]: [PlotSquared/PlotSquared] - generator: PlotSquared>PlotSquared
-[00:47:48] [Server thread/INFO]: [PlotSquared/PlotSquared] - plot world: com.plotsquared.core.generator.HybridPlotWorld
-[00:47:48] [Server thread/INFO]: [PlotSquared/PlotSquared] - plot area manager: com.plotsquared.core.generator.HybridPlotManager
-[00:47:48] [Server thread/INFO]: [P2] Loading flags for area: tycoon
-[00:47:48] [Server thread/INFO]: [P2] Area flags: []
-[00:47:48] [Server thread/INFO]: [P2] Road flags: []
-[00:47:48] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:tycoon'...
-[00:47:48] [Server thread/INFO]: Prepared spawn area in 0 ms
-[00:47:48] [Server thread/INFO]: [WorldGuard] (tycoon) TNT ignition is PERMITTED.
-[00:47:48] [Server thread/INFO]: [WorldGuard] (tycoon) Lighters are PERMITTED.
-[00:47:48] [Server thread/INFO]: [WorldGuard] (tycoon) Lava fire is PERMITTED.
-[00:47:48] [Server thread/INFO]: [WorldGuard] (tycoon) Fire spread is UNRESTRICTED.
-[00:47:48] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'tycoon'
-[00:47:48] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: multiverse-core [5.8.0]
-[00:47:48] [Server thread/INFO]: [Multiverse-Core] API service loaded!
-[00:47:48] [Server thread/INFO]: [Multiverse-Core] Version 5.8.0 (API v5.8) Enabled - By dumptruckman, Rigby, fernferret, lithium3141, main--, benwoo1110 and Zax71
-[00:47:48] [Server thread/INFO]: [Multiverse-Core] Loving Multiverse-Core? Please consider supporting the project with a small donation: https://github.com/sponsors/Multiverse
-[00:47:48] [Server thread/INFO]: [VoidGen] VoidGen hooked into Multiverse!
-[00:47:48] [Server thread/INFO]: [Oraxen] Enabling Oraxen v1.218.0
-[00:47:48] [Server thread/INFO]: [Lands] [Integrations] 3rd party plugin hooking into Lands: Oraxen
-[00:47:48] [Server thread/INFO]: Oraxen | [ProtocolLibAdapter] registerTitleListener called
-[00:47:48] [Server thread/INFO]: Oraxen | [ProtocolLibAdapter] Title Listener registered successfully
-[00:47:48] [Server thread/INFO]: Oraxen | Custom paintings already hot reloaded (0 unchanged).
-[00:47:48] [Server thread/INFO]: Oraxen | Loaded 4 text effects
-[00:47:48] [Server thread/INFO]: Oraxen | Loaded 16 glyphs, 0 reference glyphs, 1 animated glyphs
-[00:47:48] [Server thread/INFO]: Oraxen | Hot reloaded 1 new custom jukebox song(s), 0 updated, 0 removed, 0 unchanged.
-[00:47:48] [Server thread/INFO]: Oraxen | Block mechanic amethyst_ore uses legacy 'hardness'/'drop' keys; please migrate them to a 'breaking' rule.
-[00:47:48] [Server thread/INFO]: Oraxen | Block mechanic ruby_ore uses legacy 'hardness'/'drop' keys; please migrate them to a 'breaking' rule.
-[00:47:48] [Server thread/INFO]: Oraxen | Block mechanic onyx_ore uses legacy 'hardness'/'drop' keys; please migrate them to a 'breaking' rule.
-[00:47:48] [Server thread/INFO]: Oraxen | Block mechanic orax_ore uses legacy 'hardness'/'drop' keys; please migrate them to a 'breaking' rule.
-[00:47:49] [Server thread/INFO]: Oraxen | Successfully loaded on Ubuntu 26.04.1 LTS (resolute)
-[00:47:49] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: oraxen [1.218.0]
-[00:47:49] [Server thread/INFO]: Oraxen | Plugin "PlaceholderAPI" detected, enabling hooks
-[00:47:49] [Server thread/INFO]: Oraxen | Skript compatibility enabled - Oraxen syntax registered
-[00:47:49] [Server thread/INFO]: Oraxen | Plugin "Skript" detected, enabling hooks
-[00:47:49] [Server thread/INFO]: [HeadDatabase] Enabling HeadDatabase v4.24.0
-[00:47:49] [Server thread/INFO]: [HeadDatabase] §bUsing default §3"en_US.lang" §bcreated by §6Arcaniax
-[00:47:49] [Server thread/WARN]: [HeadDatabase] Economy was not loaded, some features will be disabled!
-[00:47:49] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: hdb [4.24.0]
-[00:47:49] [Server thread/INFO]: [CommandAPI] Enabling CommandAPI v12.0.0
-[00:47:49] [Server thread/INFO]: [CommandAPI] Hooked into Paper ServerResourcesReloadedEvent
-[00:47:49] [Server thread/INFO]: [LibsDisguises] Enabling LibsDisguises v26.8.13
-[00:47:49] [Server thread/INFO]: [LibsDisguises] File Name: LibsDisguises-26.8.13-Premium.jar
-[00:47:49] [Server thread/INFO]: [LibsDisguises] Discovered nms version (LD: v26_R2) (MC: 26.2)
-[00:47:49] [Server thread/INFO]: [LibsDisguises] Jenkins Build: #1813
-[00:47:49] [Server thread/INFO]: [LibsDisguises] Build Date: 12/08/2026 23:49
-[00:47:49] [Server thread/INFO]: [LibsDisguises] Build Hash: c77589e8~1
-[00:47:49] [Server thread/INFO]: [LibsDisguises] Registered to: 2433376 (28)
-[00:47:49] [Server thread/INFO]: [LibsDisguises] Premium enabled, thank you for supporting Lib's Disguises!
-[00:47:49] [Server thread/INFO]: [LibsDisguises] Config 'TallSelfDisguises' is set to 'SCALED', LD will scale down (when possible) oversized disguises from self disguise. https://www.spigotmc.org/wiki/lib-s-disguises-faq/#tall-disguises-self-disguises
-[00:47:49] [Server thread/INFO]: [packetevents] Loading block mappings for V_26_2/22...
-[00:47:49] [Server thread/INFO]: [packetevents] Finished loading block mappings for V_26_2/22 in 185.057758ms
-[00:47:50] [Server thread/INFO]: [LibsDisguises] Config is up to date!
-[00:47:50] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: libsdisguises [1.0.0]
-[00:47:50] [Server thread/INFO]: [LibsDisguises] PlaceholderAPI support enabled
-[00:47:50] [Server thread/INFO]: [Autorank] Enabling Autorank v5.2.4
-[00:47:50] [Server thread/INFO]: [Autorank] mainclass getHumanPluginName = Autorank v5.2.4
-[00:47:50] [Server thread/INFO]: [Autorank] mainclass getInternalPluginName = Autorank v5.2.4
-[00:47:50] [Server thread/INFO]: [Autorank] mainclass isPluginAvailable = true
-[00:47:50] [Server thread/INFO]: [Autorank] Generated new log file: log-2026-12-18.txt
-[00:47:50] [Server thread/INFO]: [Autorank] The settings.yml is up-to-date
-[00:47:50] [Server thread/INFO]: [Autorank] Generating new PluginLibrary instance
-[00:47:50] [Server thread/INFO]: [PluginLibrary] ***== Loading libraries ==***
-[00:47:50] [Server thread/INFO]: [PluginLibrary] ***== Loaded 6 libraries! ==***
-[00:47:50] [Server thread/INFO]: [PluginLibrary] Loaded libraries: Autorank (by Staartvin), CMI (by Zrips), Jobs (by Zrips), PlaceholderAPI (by HelpChat), Vault (by Kainzo) and WorldGuard (by sk89q)
-[00:47:50] [Server thread/INFO]: [PluginLibrary] *** Ready for plugins to send/retrieve data. ***
-[00:47:50] [Server thread/INFO]: [Autorank] Interval check every 5 minutes.
-[00:47:50] [Folia Async Scheduler Thread #1/INFO]: [HeadDatabase] Successfully loaded 94637 heads!
-[00:47:50] [Server thread/INFO]: [Autorank] Registered requirement service for adding custom requirements!
-[00:47:50] [Server thread/INFO]: [Autorank] Registered result service for adding custom results!
-[00:47:50] [Server thread/INFO]: [Autorank] Autorank 5.2.4 has been enabled!
-[00:47:50] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: autorank [5.2.4]
-[00:47:50] [Server thread/INFO]: [Autorank] Registered placeholders, so you can use them!
-[00:47:50] [Server thread/INFO]: [Multiverse-Inventories] Enabling Multiverse-Inventories v5.3.5
-[00:47:50] [Folia Async Scheduler Thread #1/INFO]: [HeadDatabase] Successfully loaded 18 featured tags!
-[00:47:50] [Server thread/WARN]: [Multiverse-Inventories] The following worlds for group 'lobby_group' does not exist: lobby
-[00:47:50] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: multiverse-inventories [5.3.5]
-[00:47:50] [Server thread/INFO]: [Multiverse-Inventories] Loading player names map...
-[00:47:50] [Server thread/INFO]: [Multiverse-Inventories] Version 5.3.5 (API v5.3) Enabled - By dumptruckman and benwoo1110
-[00:47:50] [Server thread/INFO]: [GlobalMarketPlus] Enabling GlobalMarketPlus v1.4.1.5
-[00:47:51] [Server thread/INFO]: [GlobalMarketPlus] Properties has been loaded!
-[00:47:51] [Server thread/INFO]: [GlobalMarketPlus] Plugin loading...
-[00:47:51] [Server thread/INFO]: [GlobalMarketPlus] Enabled Event Listener .
-[00:47:51] [Server thread/INFO]: [GlobalMarketPlus] Enabled Command Listener .
-[00:47:51] [Server thread/INFO]:   _____  _         _            _    __  __               _           _      _____   _
-[00:47:51] [Server thread/INFO]:  / ____|| |       | |          | |  |  \/  |             | |         | |    |  __ \ | |
-[00:47:51] [Server thread/INFO]: | |  __ | |  ___  | |__   __ _ | |  | \  / |  __ _  _ __ | | __  ___ | |_   | |__) || | _   _  ___
-[00:47:51] [Server thread/INFO]: | | |_ || | / _ \ | '_ \ / _` || |  | |\/| | / _` || '__|| |/ / / _ \| __|  |  ___/ | || | | |/ __|
-[00:47:51] [Server thread/INFO]: | |__| || || (_) || |_) | (_| || |  | |  | || (_| || |   |   < |  __/| |_   | |     | || |_| |\__ \
-[00:47:51] [Server thread/INFO]:  \_____||_| \___/ |_.__/ \__,_||_|  |_|  |_| \__,_||_|   |_|\_\ \___| \__|  |_|     |_| \__,_||___/
-[00:47:51] [Server thread/INFO]: 
-[00:47:51] [Server thread/INFO]: [GlobalMarketPlus] Loading plugins/GlobalMarketPlus-1.4.1.5.jar L=1309622
-[00:47:51] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: gmpapi [1.0.0]
-[00:47:51] [Server thread/INFO]: GlobalMarketPlus >>> Found PlaceholderAPI , everything is OK.
-[00:47:51] [Server thread/INFO]: GlobalMarketPlus >>> Found Vault , everything is OK.
-[00:47:51] [Server thread/INFO]: [Rankup] Enabling Rankup v3.15.3
-[00:47:51] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: rankup [3.15.3]
-[00:47:51] [Server thread/INFO]: [DeluxeMenus] Enabling DeluxeMenus v1.14.1-Release
-[00:47:51] [Server thread/INFO]: [DeluxeMenus] Successfully hooked into PlaceholderAPI!
-[00:47:51] [pool-21-thread-1/INFO]: [PlotSquared/BukkitPlatform] (UUID) PlotSquared will fetch UUIDs in groups of 200
-[00:47:51] [pool-21-thread-1/INFO]: [PlotSquared/BukkitPlatform] (UUID) PlotSquared has cached all UUIDs
-[00:47:51] [Server thread/INFO]: [DeluxeMenus] Successfully hooked into Vault!
-[00:47:51] [Server thread/INFO]: [DeluxeMenus] 8 GUI menus loaded!
-[00:47:51] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: deluxemenus [1.14.1-Release]
-[00:47:51] [Server thread/INFO]: [DeluxeMenus] You are running the latest version of DeluxeMenus!
-[00:47:51] [Server thread/INFO]: [ShopGUIPlus] Enabling ShopGUIPlus v1.113.0
-[00:47:51] [Server thread/INFO]: [TAB-Bridge] Enabling TAB-Bridge v6.2.2
-[00:47:51] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: tab [6.2.2]
-[00:47:51] [Server thread/INFO]: [ChestShop] Enabling ChestShop v1.5.1
-[00:47:51] [Server thread/INFO]: [Plan] Enabling Plan v5.8 build 3605
-[00:47:52] [Server thread/INFO]: [Plan] 
-[00:47:52] [Server thread/INFO]: [Plan]            ██▌
-[00:47:52] [Server thread/INFO]: [Plan]      ██▌   ██▌
-[00:47:52] [Server thread/INFO]: [Plan]   ██▌██▌██▌██▌  Player Analytics
-[00:47:52] [Server thread/INFO]: [Plan]   ██▌██▌██▌██▌  v5.8 build 3605
-[00:47:52] [Server thread/INFO]: [Plan] 
-[00:47:52] [Server thread/INFO]: [Plan] Locale: 'English' by AuroraLS3
-[00:47:52] [Server thread/INFO]: [Plan] Downloading MySQL Driver, this may take a while...
-[00:47:52] [Plan MySQLDB-transaction-thread-1/INFO]: [Plan] Database: Making sure schema is up to date..
-[00:47:52] [Server thread/INFO]: [Plan] MySQL-database connection established.
-[00:47:52] [Server thread/INFO]: [Plan] WebServer was not initialized. (WebServer.DisableWebServer: true)
-[00:47:52] [Server thread/INFO]: [Plan] Loading server identifying information
-[00:47:52] [Server thread/INFO]: [Plan] Server identifier loaded: 679bd851-d131-4425-b88d-e2714a3ef0f2
-[00:47:52] [Plan Non critical-pool-5/INFO]: [Plan] Proxy server detected in the database - Proxy Webserver address is 'https://mc-stats.festas-builds.com'.
-[00:47:52] [Server thread/INFO]: [Plan] Registered extension: CMI
-[00:47:52] [Server thread/INFO]: [Plan] Registered extension: Jobs
-[00:47:52] [Server thread/INFO]: [Lands] [Integrations] 3rd party plugin hooking into Lands: Plan
-[00:47:52] [Server thread/INFO]: [Plan] Registered extension: Lands
-[00:47:52] [Server thread/INFO]: [Plan] Registered extension: LuckPerms
-[00:47:52] [Server thread/INFO]: [Plan] Registered extension: PlaceholderAPI
-[00:47:52] [Server thread/INFO]: [Plan] Registered extension: PlotSquared
-[00:47:52] [Plan MySQLDB-transaction-thread-1/INFO]: [Plan] All database patches applied successfully.
-[00:47:52] [Server thread/INFO]: [Plan] Registered extension: Economy (Vault)
-[00:47:52] [Server thread/INFO]: [Plan] Registered extension: Permission Groups (Vault)
-[00:47:52] [Server thread/INFO]: [Plan] Player Analytics Enabled.
-[00:47:52] [Server thread/INFO]: [FestasAIBridge] Enabling FestasAIBridge v0.2.0
-[00:47:52] [Server thread/INFO]: [Lands] [Integrations] 3rd party plugin hooking into Lands: FestasAIBridge
-[00:47:52] [Server thread/INFO]: [FestasAIBridge] Bounded Paper bridge enabled for world 'world'; build.apply=true.
-[00:47:52] [Server thread/INFO]: [Chunky] Enabling Chunky v1.5.3
-[00:47:52] [Server thread/INFO]: [AxiomPaper] Enabling AxiomPaper v5.0.4+26.2
-[00:47:52] [Server thread/INFO]: [AxiomPaper] LuckPerms integration enabled
-[00:47:52] [Server thread/INFO]: [spark] Starting background profiler...
-[00:47:52] [GlobalMarketPlus-Loading/INFO]: GlobalMarketPlus >>> Successfully connected SQLite:Database.db server.
-[00:47:52] [GlobalMarketPlus-Loading/INFO]: GlobalMarketPlus >>> Successfully connected SQLite:Recorder.db server.
-[00:47:52] [Server thread/INFO]: [PlaceholderAPI] Placeholder expansion registration initializing...
-[00:47:52] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
-[00:47:52] [GlobalMarketPlus-Loading/INFO]: GlobalMarketPlus >>> Initialized NMS :26.2.build.112-stable
-[00:47:52] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
-[00:47:52] [GlobalMarketPlus-Loading/INFO]: GlobalMarketPlus >>> Async threads started.
-[00:47:52] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
-[00:47:52] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:freebuild
-[00:47:52] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:schematics
-[00:47:52] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:town
-[00:47:52] [GlobalMarketPlus-Loading/INFO]: GlobalMarketPlus >>> Plugin successfully enabled 1875ms .
-[00:47:52] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:tycoon
-[00:47:52] [Server thread/INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
-[00:47:52] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
-[00:47:52] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
-[00:47:52] [Server thread/INFO]: ThreadedAnvilChunkStorage (freebuild): All chunks are saved
-[00:47:52] [Server thread/INFO]: ThreadedAnvilChunkStorage (schematics): All chunks are saved
-[00:47:52] [Server thread/INFO]: ThreadedAnvilChunkStorage (town): All chunks are saved
-[00:47:52] [Server thread/INFO]: ThreadedAnvilChunkStorage (tycoon): All chunks are saved
-[00:47:52] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
-[00:47:52] [Server thread/INFO]: Running delayed init tasks
-[00:47:52] [Server thread/INFO]: [Chunky] No tasks to continue.
-[00:47:52] [Craft Scheduler Thread - 6 - Autorank/INFO]: [Autorank] Loading UUID storage files...
-[00:47:52] [Craft Scheduler Thread - 9 - Autorank/INFO]: [Autorank] Primary storage provider of Autorank: FlatFileStorageProvider
-[00:47:52] [Craft Scheduler Thread - 8 - Autorank/INFO]: [Autorank] Removed 0 old storage entries from database!
-[00:47:52] [Server thread/INFO]: [com.fastasyncworldedit.bukkit.regions.WorldGuardFeature] Plugin 'WorldGuard' found. Using it now.
-[00:47:52] [Server thread/INFO]: [com.fastasyncworldedit.bukkit.FaweBukkit] Attempting to use plugin 'WorldGuard'
-[00:47:52] [Craft Scheduler Thread - 6 - Autorank/INFO]: [Autorank] Loaded UUID storage in 0 seconds.
-[00:47:52] [Server thread/INFO]: [com.fastasyncworldedit.bukkit.regions.plotsquared.PlotSquaredFeature] Optimizing PlotSquared
-[00:47:52] [Server thread/INFO]: [com.fastasyncworldedit.bukkit.FaweBukkit] Plugin 'PlotSquared' v7 found. Using it now.
-[00:47:52] [Craft Scheduler Thread - 2 - PlotSquared/INFO]: [PlotSquared/UpdateUtility] There appears to be a PlotSquared update available!
-[00:47:52] [Craft Scheduler Thread - 2 - PlotSquared/INFO]: [PlotSquared/UpdateUtility] You are running version 7.6.0-Premium, the latest version is 7.6.1
-[00:47:52] [Craft Scheduler Thread - 2 - PlotSquared/INFO]: [PlotSquared/UpdateUtility] https://www.spigotmc.org/resources/77506/updates
-[00:47:53] [Craft Scheduler Thread - 10 - Plan/INFO]: [Plan] ----------------------------------------
-[00:47:53] [Craft Scheduler Thread - 10 - Plan/INFO]: [Plan] New Release (5.9.3904) is available https://github.com/plan-player-analytics/Plan/releases
-[00:47:53] [Craft Scheduler Thread - 10 - Plan/INFO]: [Plan] ----------------------------------------
-[00:47:53] [Server thread/INFO]: [Skript]     Loaded regions hook for WorldGuard. Please note that Skript's region hooks are deprecated and will be removed in a future release. For WorldGuard support, we recommend using skript-worldguard: https://github.com/SkriptLang/skript-worldguard
-[00:47:53] [Craft Scheduler Thread - 4 - CMILib/INFO]: New version of CMILib was detected. Please update it (1.5.9.9 -> 1.6.1.5)
-[00:47:53] [Server thread/INFO]: [Skript] Loading variables...
-[00:47:53] [Server thread/INFO]: [Skript] Loaded 267 variables in 0.0 seconds
-[00:47:53] [Server thread/INFO]: [Skript] Line 328: (gamble.sk)
-[00:47:53] [Server thread/INFO]:     Invalid amount or placement of brackets. Please make sure that each opening bracket has a corresponding closing bracket.
-[00:47:53] [Server thread/INFO]:     Line: send "&7Chancen: &c62% Niete&7, &e18% x1.5&7, &a12% x2&7, &612% x4&7, &d2% x10" to {_p}
-[00:47:53] [Server thread/INFO]:  
-[00:47:53] [Server thread/INFO]: [Skript] Line 331: (gamble.sk)
-[00:47:53] [Server thread/INFO]:     Invalid amount or placement of brackets. Please make sure that each opening bracket has a corresponding closing bracket.
-[00:47:53] [Server thread/INFO]:     Line: send "&8» &7Knackst du den &d2% Jackpot&7, jubelt der ganze Server!" to {_p}
-[00:47:53] [Server thread/INFO]:  
-[00:47:53] [Server thread/INFO]: [Skript] Line 90: (boss_events.sk)
-[00:47:53] [Server thread/INFO]:     Can't understand this condition: '{_sub} is "hit" or {_sub} is "attack"'
-[00:47:53] [Server thread/INFO]:     Line: if {_sub} is "hit" or {_sub} is "attack":
-[00:47:53] [Server thread/INFO]:  
-[00:47:54] [Server thread/INFO]: [Skript] Line 24: (gamble.sk)
-[00:47:54] [Server thread/INFO]:     Can't understand this condition: '{_input} is "help" or {_input} is "hilfe" or {_input} is "info"'
-[00:47:54] [Server thread/INFO]:     Line: if {_input} is "help" or {_input} is "hilfe" or {_input} is "info":
-[00:47:54] [Server thread/INFO]:  
-[00:47:54] [Server thread/INFO]: [Skript] Line 29: (gamble.sk)
-[00:47:54] [Server thread/INFO]:     Can't understand this condition: '{_input} is "stats" or {_input} is "statistik"'
-[00:47:54] [Server thread/INFO]:     Line: if {_input} is "stats" or {_input} is "statistik":
-[00:47:54] [Server thread/INFO]:  
-[00:47:54] [Server thread/INFO]: [Skript] Line 121: (tycoon_logic.sk)
-[00:47:54] [Server thread/INFO]:     [Deprecated] Skript's region syntaxes are deprecated and will be removed in a future release. For WorldGuard support, we recommend using skript-worldguard: https://github.com/SkriptLang/skript-worldguard
-[00:47:54] [Server thread/INFO]:     Line: if player cannot build at event-block:
-[00:47:54] [Server thread/INFO]:  
-[00:47:54] [Server thread/INFO]: [🏆 Achievement] Achievement-System geladen (23 Achievements)!
-[00:47:54] [Server thread/INFO]: FestasArchitect damage guard loaded
-[00:47:54] [Server thread/INFO]: [⚔ Boss] Boss-Event System geladen (5 Bosse)!
-[00:47:54] [Server thread/INFO]: [📈 Börse] Dynamisches Marktsystem geladen!
-[00:47:54] [Server thread/INFO]: [📊 Economy] Wirtschafts-Monitor geladen!
-[00:47:54] [Server thread/INFO]: [Prestige] Prestige-System geladen (10 Stufen)!
-[00:47:54] [Server thread/INFO]: [Tycoon] Preise geladen (V5)!
-[00:47:54] [Server thread/INFO]: [🎉 Event] Event-System geladen (5 Event-Typen)!
-[00:47:54] [Server thread/INFO]: [Skript] Loaded 18 scripts with a total of 96 structures in 1.56 seconds
-[00:47:54] [Server thread/INFO]: [Skript] Finished loading.
-[00:47:54] [Server thread/INFO]: [CMI] Permission plugin: LuckPerms5.5.71
-[00:47:54] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: cmi [9.8.9.8]
-[00:47:54] [Server thread/INFO]: [CMI] PlaceholderAPI hooked.
-[00:47:54] [Server thread/INFO]: [Jobs] Successfully linked with Vault. (CMIEInjector)
-[00:47:54] [Server thread/INFO]: [Jobs] Successfully linked with Vault. (LuckPerms)
-[00:47:54] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: plan [5.8 build 3605]
-[00:47:54] [Server thread/INFO]: GlobalMarketPlus >>> Configuration settings loaded, language: English
-[00:47:54] [Server thread/INFO]: GlobalMarketPlus >>> Loaded 29 files, error 0 .
-[00:47:54] [Server thread/INFO]: GlobalMarketPlus >>> Loaded all of GUIs and 0 custom GUIs.
-[00:47:54] [Server thread/INFO]: GlobalMarketPlus >>> Enabled SQLite .
-[00:47:54] [Server thread/INFO]: GlobalMarketPlus >>> Loaded 277 JSON components
-[00:47:54] [Server thread/INFO]: GlobalMarketPlus >>> Loaded 3 groups
-[00:47:54] [Server thread/INFO]: GlobalMarketPlus >>> Loaded 10 categories
-[00:47:54] [Server thread/INFO]: GlobalMarketPlus >>> Initialization completed, version v1.4.1.5
-[00:47:54] [Server thread/INFO]: [VoidGen] 
-[00:47:54] [Server thread/INFO]: [VoidGen] > ——————————————————————[ CheckingPlotSquaredGenerator ]——————————————————————
-[00:47:54] [Server thread/INFO]: [VoidGen] > 
-[00:47:54] [Server thread/INFO]: [VoidGen] > Generator settings have not been set, we will use the default settings:
-[00:47:54] [Server thread/INFO]: [VoidGen] > {"biome":"the_void"}
-[00:47:54] [Server thread/INFO]: [VoidGen] > 
-[00:47:54] [Server thread/INFO]: [VoidGen] > ——————————————————————[ CheckingPlotSquaredGenerator ]——————————————————————
-[00:47:54] [Server thread/INFO]: [VoidGen] 
-[00:47:54] [Server thread/INFO]: [Lands] [Integrations] Successfully integrated CMI as hologram manager.
-[00:47:54] [Server thread/INFO]: [Lands] [Integrations] Added support for the vanish feature of the plugin CMI.
-[00:47:54] [Server thread/INFO]: [Lands] [Integrations] Successfully integrated PlaceholderAPI for parsing placeholders from 3rd party plugins in chat messages and GUI menus
-[00:47:54] [Server thread/INFO]: [Lands] [Integrations] Successfully integrated LuckPerms for offline permission lookups.
-[00:47:54] [Server thread/INFO]: [Lands] Added region provider: PlotSquared Type: CLAIMING
-[00:47:54] [Server thread/INFO]: [Lands] Added region provider: WorldGuard Type: SERVER
-[00:47:54] [Server thread/INFO]: [Lands] [Integrations] Successfully integrated Vault economy into economy system. Name: CMIEconomy
-[00:47:54] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: lands [8.1.0]
-[00:47:54] [Server thread/INFO]: [Lands] [Integrations] Successfully registered placeholders at PlaceholderAPI. More info: https://wiki.incredibleplugins.com/lands/configuration/placeholderapi-placeholders
-[00:47:54] [GlobalMarketPlus-TaskThread/INFO]: GlobalMarketPlus >>> Deleting outdated records in the recorder database...
-[00:47:54] [Server thread/INFO]: [Lands] BlueMap is ready now.
-[00:47:54] [GlobalMarketPlus-TaskThread/INFO]: GlobalMarketPlus >>> Deleted 0 outdated records.
-[00:47:54] [Server thread/INFO]: [Lands] [Integrations] Successfully integrated BlueMap into web-map system.
-[00:47:54] [Server thread/INFO]: [Lands] [Integrations] Successfully integrated FastAsyncWorldEdit. 
-[00:47:54] [Server thread/INFO]: [Lands] [Integrations] Successfully loaded LuckPerms contexts. More information: https://wiki.incredibleplugins.com/lands/permissions/luckperms-context
-[00:47:54] [Server thread/INFO]: [Lands] [Economy] Next economic tasks (taxes, upkeep, nations upkeep) execution is in 5 Tag(e), 3 Stunde(n), 12 Minute(n), 5 Sekunde(n). Interval: 7 Tag(e)
-[00:47:54] [Server thread/INFO]: [Autorank] Registering statistics of vanilla Minecraft!
-[00:47:54] [Server thread/INFO]: [Autorank] Loaded libraries and dependencies
-[00:47:54] [Server thread/INFO]: Done (27.691s)! For help, type "help"
-[00:47:55] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: luckperms [5.4-R2]
-[00:47:55] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: player-j17 [1.0.3]
-[00:47:55] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: world [1.2.3]
-[00:47:55] [Server thread/WARN]: [PlaceholderAPI] Cannot load expansion floodgate due to a missing plugin: floodgate
-[00:47:55] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: vault [1.8.3]
-[00:47:55] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: player [2.0.9]
-[00:47:55] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: checkitem [2.7.9]
-[00:47:55] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: worldguard [1.4.2]
-[00:47:55] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: math [2.0.2]
-[00:47:55] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: parseother [2.0.0]
-[00:47:55] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: pinger [1.0.1]
-[00:47:55] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: statistic [2.0.2]
-[00:47:55] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: server [2.7.3]
-[00:47:55] [Server thread/INFO]: 12 placeholder hook(s) registered!
-[00:47:55] [GlobalMarketPlus-Updater/INFO]: GlobalMarketPlus >>> A new version has been released: v1.4.3.2
-[00:47:55] [GlobalMarketPlus-Updater/INFO]: - Now version: v1.4.1.5
-[00:47:55] [GlobalMarketPlus-Updater/INFO]: - Download link: https://www.spigotmc.org/resources/103648/
-[00:47:55] [GlobalMarketPlus-Updater/INFO]: - Update log: Added Item-Model option (Categories.yml) in the category settings, which can be used to categoried items containing certain namespaces.
-[00:47:55] [Oraxen-PackWorker/INFO]: Oraxen | No broken models or textures were found in the resourcepack
-[00:47:55] [Oraxen-PackWorker/INFO]: Oraxen | Attempting to merge imported font files...
-[00:47:55] [Oraxen-PackWorker/INFO]: Oraxen | Merged 2 duplicate font files into a final assets/minecraft/font/default.json
-[00:47:55] [Oraxen-PackWorker/INFO]: Oraxen | The imported font files have not been deleted.
-[00:47:55] [Oraxen-PackWorker/INFO]: Oraxen | If anything seems wrong, there might be conflicting unicodes assigned.
-[00:47:55] [Paper Async Task Handler Thread - 1/WARN]: *** You are running an outdated version of Minecraft, which is 2 releases and 23 builds behind!
-[00:47:55] [Paper Async Task Handler Thread - 1/WARN]: *** Please update to the latest stable version on https://papermc.io/downloads/paper ***
-[00:47:55] [Craft Scheduler Thread - 4 - Oraxen/INFO]: Oraxen | Automatic upload of the resource pack is enabled, uploading...
-[00:47:55] [Craft Scheduler Thread - 4 - Oraxen/INFO]: Oraxen | Self-hosted resource pack server started on 0.0.0.0:25600
-[00:47:55] [Craft Scheduler Thread - 4 - Oraxen/INFO]: Oraxen | Resourcepack uploaded to http://128.140.99.121:25600/pack.zip in 55 ms
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] ================================[ ShopGUI+ 1.113.0 ]================================
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus]  
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] Need help using ShopGUI+? Check out our Wiki or Join our Discord Support server!
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] https://docs.brcdev.net/ & https://discord.brcdev.net/
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus]  
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] Vault economy registered.
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] Vault economy enabled.
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] Using Vault as default economy provider.
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] Permissions support enabled.
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] Enabled item provider for HeadDatabase.
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] Enabled item provider for Oraxen.
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] No external spawner plugins registered, using built-in spawners support.
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] New feature alert! We've recently added a 'Buy Full Inventory' button to the Amount Selection GUI however we're unable to automatically update your config safely.
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] Please copy-paste a couple lines of YAML configuration as shown here: https://docs.brcdev.net/#/shopgui/config-updates?id=buy-full-inventory (Set slot to '-1' if you don't want it)
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] Loaded 12 main menu items.
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'farming' with 60 items.
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'minerals' with 60 items.
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'decoration' with 60 items.
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'Coloredblocks' with 142 items.
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'blocks' with 150 items.
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'foods' with 30 items.
-[00:47:55] [Server thread/WARN]: [ShopGUIPlus] Error occurred when loading mobdrops > P2_29, item not loaded: Invalid or no material name specified
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'mobdrops' with 59 items.
-[00:47:55] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'redstone' with 30 items.
-[00:47:56] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'wood' with 59 items.
-[00:47:56] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'tools' with 53 items.
-[00:47:56] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'weapons' with 54 items.
-[00:47:56] [Server thread/INFO]: [ShopGUIPlus] Loaded 11 shops with total of 757 items.
-[00:47:56] [Server thread/INFO]: [ShopGUIPlus] Loaded 0 permission-based price modifiers.
-[00:47:56] [Server thread/INFO]: [ShopGUIPlus] Loaded 7 sounds.
-[00:47:56] [Server thread/INFO]: [ShopGUIPlus]  
-[00:47:56] [Server thread/INFO]: [ShopGUIPlus] ====================================================================================
-[00:47:59] [ForkJoinPool.commonPool-worker-3/INFO]: [Lands] There is a new version available: 9.4.0
-[00:48:16] [User Authenticator #0/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
-[00:48:16] [Server thread/INFO]: [HorriblePlayerLoginEventHack] You have plugins listening to the PlayerLoginEvent, this will cause re-configuration APIs to be unavailable: [LuckPerms, Plan, CMI, DeluxeMenus, ProtocolLib, WorldGuard]
-[00:48:17] [Server thread/INFO]: FestasArchitect joined the game
-[00:48:17] [Server thread/INFO]: FestasArchitect[/128.140.99.121:53152] logged in with entity id 180 at ([minecraft:overworld]-10060.5, 104.0, 10118.492362204703)
-[00:58:31] [Server thread/INFO]: [Not Secure] [❄ Chiller] FestasArchitect: Cobbleoak Steading Manor: die Türme steigen (46).
-[01:22:37] [Server thread/INFO]: [Not Secure] [❄ Chiller] FestasArchitect: Cobbleoak Steading Manor: der Bergfried entsteht (56).
-[01:37:44] [Server thread/INFO]: [Not Secure] [❄ Chiller] FestasArchitect: Cobbleoak Steading Manor: der Burghof wird belebt (66).
-[03:22:40] [Server thread/INFO]: [Not Secure] [❄ Chiller] FestasArchitect: Ich habe eine neue Geschichte für Feldmark: Die Gilde am Markt. Erstes Kapitel: Werkstatt der Zimmerleute.
-[03:26:45] [Server thread/INFO]: [Not Secure] [❄ Chiller] FestasArchitect: Handwerkerstraße: Laternen und Bänke (34).
+[00:24:55] [BlueMap-Load/INFO]: [BlueMap] Loading map 'architect'...
+[00:24:55] [BlueMap-Load/INFO]: [BlueMap] WebServer bound to all network interfaces on port 8102
+[00:24:55] [BlueMap-Webserver/INFO]: [BlueMap] WebServer started.
+[00:24:55] [BlueMap-Load/INFO]: [BlueMap] Loaded!
+[00:24:55] [ForkJoinPool.commonPool-worker-1/INFO]: [Skript] A new version of Skript is available: 2.17.2 (you're currently running 2.16.1)
+[00:24:55] [ForkJoinPool.commonPool-worker-1/INFO]: Download it at: https://github.com/SkriptLang/Skript/releases/download/2.17.2/Skript-2.17.2.jar
+[00:24:56] [Server thread/INFO]: [Skript]  ~ created by & © Peter Güttinger aka Njol ~
+[00:24:56] [Server thread/INFO]: [Lands] Enabling Lands v8.1.0
+[00:24:56] [Server thread/INFO]: [Lands]  _                        _      
+[00:24:56] [Server thread/INFO]: [Lands] | |                      | |     
+[00:24:56] [Server thread/INFO]: [Lands] | |      __ _  _ __    __| | ___ 
+[00:24:56] [Server thread/INFO]: [Lands] | |     / _` || '_ \  / _` |/ __|
+[00:24:56] [Server thread/INFO]: [Lands] | |____| (_| || | | || (_| |\__ \
+[00:24:56] [Server thread/INFO]: [Lands] \_____/ \__,_||_| |_| \__,_||___/
+[00:24:56] [Server thread/INFO]: [Lands] Version: 8.1.0 Previous: 8.1.0
+[00:24:56] [Server thread/INFO]: [Lands] Server: 26.2.0 running Paper
+[00:24:56] [Server thread/INFO]: [Lands] Licensed to: 2433376
+[00:24:56] [Server thread/INFO]: [Lands] Experiencing issues or having questions? Join our Discord!
+[00:24:56] [Server thread/INFO]: [Lands] Discord: https://discord.incredibleplugins.com
+[00:24:56] [Server thread/INFO]: [Lands] Wiki: https://wiki.incredibleplugins.com/lands
+[00:24:56] [Server thread/INFO]: [Lands]  
+[00:24:56] [Server thread/INFO]: [Lands] Performing initial data load.
+[00:24:56] [Server thread/INFO]: [Lands] There are currently 1 created land(s).
+[00:24:56] [Server thread/INFO]: [Lands] Initial data load took 50 ms.
+[00:24:56] [Server thread/INFO]: [packetevents] Enabling packetevents v2.13.0
+[00:24:56] [packetevents-update-check-thread/INFO]: [packetevents] Checking for updates, please wait...
+[00:24:56] [Server thread/INFO]: [CMI] Enabling CMI v9.8.9.8
+[00:24:56] [packetevents-update-check-thread/INFO]: [packetevents] There is an update available! Your version: 2.13.0 | Latest release: 2.15.1
+[00:24:56] [ForkJoinPool.commonPool-worker-1/INFO]: [Skript] Loaded 5750 aliases in 560ms
+[00:24:56] [Server thread/INFO]: _______________________________________________________
+[00:24:56] [Server thread/INFO]:  
+[00:24:56] [Server thread/INFO]:  ██████╗███╗   ███╗██╗
+[00:24:56] [Server thread/INFO]: ██╔════╝████╗ ████║██║
+[00:24:56] [Server thread/INFO]: ██║     ██╔████╔██║██║
+[00:24:56] [Server thread/INFO]: ██║     ██║╚██╔╝██║██║
+[00:24:56] [Server thread/INFO]: ╚██████╗██║ ╚═╝ ██║██║
+[00:24:56] [Server thread/INFO]:  ╚═════╝╚═╝     ╚═╝╚═╝
+[00:24:56] [Server thread/INFO]: _______________________________________________________
+[00:24:56] [Server thread/INFO]: Integrating PaperSpigot async methods
+[00:24:56] [CMI-Thread-1/INFO]: Loaded (-) locale download into memory. Took 9ms
+[00:24:56] [Server thread/INFO]: Vault found. (Loaded: true)
+[00:24:57] [Server thread/INFO]: Loaded (71) 70 Enabled and 1 Disabled modules into memory. Took 62ms
+[00:24:57] [Server thread/INFO]: BlueMap found. (Loaded: true)
+[00:24:57] [Server thread/INFO]: Initialized Cipher256 AES
+[00:24:57] [Server thread/INFO]: Loaded (61) regular alias into memory. Took 24ms
+[00:24:57] [CMI-Thread-2/INFO]: Loaded (1) custom text's into memory. Took 3ms
+[00:24:57] [Server thread/INFO]: (RandomTeleportation) Can't find world with (town) name
+[00:24:57] [Server thread/INFO]: (RandomTeleportation) Can't find world with (freebuild) name
+[00:24:57] [Server thread/INFO]: (RandomTeleportation) Can't find world with (tycoon) name
+[00:24:57] [Server thread/INFO]: (RandomTeleportation) Can't find world with (Schematics) name
+[00:24:57] [Server thread/INFO]: Detected Java25
+[00:24:57] [Server thread/INFO]: MySQL 5.5.5-10.11.14-MariaDB-0ubuntu0.24.04.1 data base type detected
+[00:24:57] [Server thread/INFO]: Loaded (-) MySQL into memory. Took 295ms
+[00:24:57] [Server thread/INFO]: Vault was found - Enabling capabilities. Economy: CMIEconomy
+[00:24:57] [Server thread/INFO]: Loaded (5) warning categories into memory. Took 0ms
+[00:24:57] [Server thread/INFO]: Loaded (3) warning commands into memory. Took 0ms
+[00:24:57] [Server thread/INFO]: Loaded (0) cooldowns into memory. Took 0ms
+[00:24:57] [Server thread/INFO]: Loaded (160) custom mob heads into memory. Took 10ms
+[00:24:57] [Server thread/INFO]: Loaded (4) chat bubble groups into memory. Took 1ms
+[00:24:57] [Server thread/INFO]: Loaded (5) kits into memory. Took 8ms
+[00:24:57] [Server thread/INFO]: Loaded (5) dialogs into memory. Took 7ms
+[00:24:57] [Server thread/INFO]: Loaded (15) ranks into memory. Took 7ms
+[00:24:57] [Server thread/INFO]: Loaded (8) playtime rewards into memory. Took 2ms
+[00:24:57] [Server thread/INFO]: Executed Player DB querry in 1ms
+[00:24:57] [Server thread/INFO]: Loaded (5) player data into memory. Took 7ms
+[00:24:57] [Server thread/INFO]: Loaded (0) playtime records into memory. Took 1ms
+[00:24:57] [Server thread/INFO]: Loaded (0) playtime reward records into memory. Took 1ms
+[00:24:57] [Server thread/INFO]: Loaded (0) custom alias into memory. Took 1ms
+[00:24:58] [Server thread/INFO]: Loaded (-) Registered events into memory. Took 101ms
+[00:24:58] [Server thread/INFO]: Loaded (27) event action commands into memory. Took 3ms
+[00:24:58] [Server thread/INFO]: Loaded (EN) language file into memory. Took 63ms
+[00:24:58] [Server thread/INFO]: Loaded (DE) language file into memory. Took 43ms
+[00:24:58] [Server thread/INFO]: Loaded (245) worth values into memory. Took 11ms
+[00:24:58] [Server thread/INFO]: Loaded (13) warps into memory. Took 1ms
+[00:24:58] [Server thread/INFO]: VaultPermissions found. (Loaded: true)
+[00:24:58] [Server thread/INFO]: PlaceholderAPI found. (Loaded: true)
+[00:24:58] [Server thread/INFO]: Jobs found. (Loaded: false)
+[00:24:58] [Server thread/INFO]: Loaded (5) schedules into memory. Took 3ms
+[00:24:58] [Server thread/INFO]: Loaded (0) skin cache entries into memory. Took 0ms
+[00:24:58] [Server thread/INFO]: [CMI] Preloading playtimetop statistics
+[00:24:58] [Server thread/INFO]: Loaded (0) ArmorStand templates into memory. Took 0ms
+[00:24:58] [Server thread/INFO]: Version 9.8.9.8 has been enabled
+[00:24:58] [Server thread/INFO]: _______________________________________________________
+[00:24:58] [Server thread/INFO]: [CMIEInjector][Economy] CMI Economy hooked.
+[00:24:58] [Server thread/INFO]: [Jobs] Enabling Jobs v5.2.6.6
+[00:24:58] [Server thread/INFO]: ------------- Jobs -------------
+[00:24:58] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: jobsr [5.2.6.6]
+[00:24:58] [Server thread/INFO]: PlaceholderAPI hooked.
+[00:24:58] [Server thread/INFO]: Connected to database (SqLite)
+[00:24:58] [Server thread/INFO]: Loaded 8 titles
+[00:24:58] [Server thread/INFO]: Loaded 2 restricted areas!
+[00:24:58] [Server thread/INFO]: Loaded 53 protected blocks timers
+[00:24:58] [Server thread/INFO]: Loaded 1692 custom item names
+[00:24:58] [Server thread/INFO]: Loaded 93 custom entity names
+[00:24:58] [Server thread/INFO]: Loaded 2 custom MythicMobs names
+[00:24:58] [Server thread/INFO]: Loaded 43 custom enchant names
+[00:24:58] [Server thread/INFO]: Loaded 46 custom enchant names
+[00:24:58] [Server thread/INFO]: Loaded 16 custom color names
+[00:24:58] [Server thread/INFO]: Update shops items icon section and use 'ItemStack' instead
+[00:24:58] [Server thread/INFO]: Loaded 4 shop items
+[00:24:58] [Server thread/INFO]: Loaded 1 quests for Brewer
+[00:24:58] [Server thread/INFO]: Loaded 1 quests for Builder
+[00:24:58] [Server thread/INFO]: Loaded 1 quests for Hunter
+[00:24:58] [Server thread/INFO]: Loaded 1 quests for Enchanter
+[00:24:58] [Server thread/INFO]: Loaded 1 quests for Farmer
+[00:24:58] [Server thread/INFO]: Loaded 1 quests for Digger
+[00:24:58] [Server thread/INFO]: Loaded 1 quests for Miner
+[00:24:58] [Server thread/INFO]: Loaded 1 quests for Woodcutter
+[00:24:58] [Server thread/INFO]: Loaded 1 quests for Crafter
+[00:24:58] [Server thread/INFO]: Loaded 1 quests for Explorer
+[00:24:58] [Server thread/INFO]: Loaded 1 quests for Fisherman
+[00:24:58] [Server thread/INFO]: Loaded 1 quests for Weaponsmith
+[00:24:58] [Server thread/INFO]: Loaded 12 jobs
+[00:24:58] [Server thread/INFO]: Loaded 0 boosted items
+[00:24:58] [Server thread/INFO]: Loaded 66 furnace for reassigning.
+[00:24:58] [Server thread/INFO]: Loaded 1 brewing for reassigning.
+[00:24:58] [Server thread/INFO]: Loaded 3 blastfurnace for reassigning.
+[00:24:58] [Jobs-DatabaseSaveTask/INFO]: Started database save task.
+[00:24:58] [Jobs-BufferedPaymentThread/INFO]: Started buffered payment thread.
+[00:24:58] [Server thread/INFO]: Preloaded 14 players data in 0.01
+[00:24:58] [Server thread/INFO]: WorldGuard detected.
+[00:24:58] [Server thread/INFO]: Registering listeners...
+[00:24:58] [Server thread/INFO]: Listeners registered successfully
+[00:24:58] [Server thread/INFO]: Plugin has been enabled successfully.
+[00:24:58] [Server thread/INFO]: ------------------------------------
+[00:24:58] [Server thread/INFO]: [Multiverse-Core] Enabling Multiverse-Core v5.8.0
+[00:24:59] [Server thread/INFO]: [VoidGen] 
+[00:24:59] [Server thread/INFO]: [VoidGen] > ——————————————————————[ world ]——————————————————————
+[00:24:59] [Server thread/INFO]: [VoidGen] > 
+[00:24:59] [Server thread/INFO]: [VoidGen] > Generator settings have not been set, we will use the default settings:
+[00:24:59] [Server thread/INFO]: [VoidGen] > {"biome":"the_void"}
+[00:24:59] [Server thread/INFO]: [VoidGen] > 
+[00:24:59] [Server thread/INFO]: [VoidGen] > ——————————————————————[ world ]——————————————————————
+[00:24:59] [Server thread/INFO]: [VoidGen] 
+[00:24:59] [Server thread/INFO]: [PlotSquared/PlotSquared] Detected world load for 'freebuild'
+[00:24:59] [Server thread/INFO]: [PlotSquared/PlotSquared] - generator: PlotSquared>PlotSquared
+[00:24:59] [Server thread/INFO]: [PlotSquared/PlotSquared] - plot world: com.plotsquared.core.generator.HybridPlotWorld
+[00:24:59] [Server thread/INFO]: [PlotSquared/PlotSquared] - plot area manager: com.plotsquared.core.generator.HybridPlotManager
+[00:24:59] [Server thread/INFO]: [P2] Loading flags for area: freebuild
+[00:24:59] [Server thread/INFO]: [P2] Area flags: []
+[00:24:59] [Server thread/INFO]: [P2] Road flags: []
+[00:24:59] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:freebuild'...
+[00:24:59] [Server thread/INFO]: Prepared spawn area in 0 ms
+[00:24:59] [Server thread/INFO]: [WorldGuard] (freebuild) TNT ignition is PERMITTED.
+[00:24:59] [Server thread/INFO]: [WorldGuard] (freebuild) Lighters are PERMITTED.
+[00:24:59] [Server thread/INFO]: [WorldGuard] (freebuild) Lava fire is PERMITTED.
+[00:24:59] [Server thread/INFO]: [WorldGuard] (freebuild) Fire spread is UNRESTRICTED.
+[00:24:59] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'freebuild'
+[00:24:59] [Server thread/INFO]: [VoidGen] 
+[00:24:59] [Server thread/INFO]: [VoidGen] > ——————————————————————[ Schematics ]——————————————————————
+[00:24:59] [Server thread/INFO]: [VoidGen] > 
+[00:24:59] [Server thread/INFO]: [VoidGen] > Generator settings have not been set, we will use the default settings:
+[00:24:59] [Server thread/INFO]: [VoidGen] > {"biome":"the_void"}
+[00:24:59] [Server thread/INFO]: [VoidGen] > 
+[00:24:59] [Server thread/INFO]: [VoidGen] > ——————————————————————[ Schematics ]——————————————————————
+[00:24:59] [Server thread/INFO]: [VoidGen] 
+[00:24:59] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:schematics'...
+[00:24:59] [Server thread/INFO]: Prepared spawn area in 0 ms
+[00:24:59] [Server thread/INFO]: [WorldGuard] (Schematics) TNT ignition is PERMITTED.
+[00:24:59] [Server thread/INFO]: [WorldGuard] (Schematics) Lighters are PERMITTED.
+[00:24:59] [Server thread/INFO]: [WorldGuard] (Schematics) Lava fire is PERMITTED.
+[00:24:59] [Server thread/INFO]: [WorldGuard] (Schematics) Fire spread is UNRESTRICTED.
+[00:24:59] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'Schematics'
+[00:24:59] [Server thread/INFO]: [PlotSquared/PlotSquared] Detected world load for 'town'
+[00:24:59] [Server thread/INFO]: [PlotSquared/PlotSquared] - generator: PlotSquared>PlotSquared
+[00:24:59] [Server thread/INFO]: [PlotSquared/PlotSquared] - plot world: com.plotsquared.core.generator.HybridPlotWorld
+[00:24:59] [Server thread/INFO]: [PlotSquared/PlotSquared] - plot area manager: com.plotsquared.core.generator.HybridPlotManager
+[00:24:59] [Server thread/INFO]: [P2] Loading flags for area: town
+[00:24:59] [Server thread/INFO]: [P2] Area flags: []
+[00:24:59] [Server thread/INFO]: [P2] Road flags: []
+[00:24:59] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:town'...
+[00:24:59] [Server thread/INFO]: Prepared spawn area in 0 ms
+[00:24:59] [Server thread/INFO]: [WorldGuard] (town) TNT ignition is PERMITTED.
+[00:24:59] [Server thread/INFO]: [WorldGuard] (town) Lighters are PERMITTED.
+[00:24:59] [Server thread/INFO]: [WorldGuard] (town) Lava fire is PERMITTED.
+[00:24:59] [Server thread/INFO]: [WorldGuard] (town) Fire spread is UNRESTRICTED.
+[00:24:59] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'town'
+[00:24:59] [Server thread/INFO]: [PlotSquared/PlotSquared] Detected world load for 'tycoon'
+[00:24:59] [Server thread/INFO]: [PlotSquared/PlotSquared] - generator: PlotSquared>PlotSquared
+[00:24:59] [Server thread/INFO]: [PlotSquared/PlotSquared] - plot world: com.plotsquared.core.generator.HybridPlotWorld
+[00:24:59] [Server thread/INFO]: [PlotSquared/PlotSquared] - plot area manager: com.plotsquared.core.generator.HybridPlotManager
+[00:24:59] [Server thread/INFO]: [P2] Loading flags for area: tycoon
+[00:24:59] [Server thread/INFO]: [P2] Area flags: []
+[00:24:59] [Server thread/INFO]: [P2] Road flags: []
+[00:24:59] [Server thread/INFO]: Loading 0 persistent chunks for level 'minecraft:tycoon'...
+[00:24:59] [Server thread/INFO]: Prepared spawn area in 0 ms
+[00:24:59] [Server thread/INFO]: [WorldGuard] (tycoon) TNT ignition is PERMITTED.
+[00:24:59] [Server thread/INFO]: [WorldGuard] (tycoon) Lighters are PERMITTED.
+[00:24:59] [Server thread/INFO]: [WorldGuard] (tycoon) Lava fire is PERMITTED.
+[00:24:59] [Server thread/INFO]: [WorldGuard] (tycoon) Fire spread is UNRESTRICTED.
+[00:24:59] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'tycoon'
+[00:24:59] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: multiverse-core [5.8.0]
+[00:24:59] [Server thread/INFO]: [Multiverse-Core] API service loaded!
+[00:24:59] [Server thread/INFO]: [Multiverse-Core] Version 5.8.0 (API v5.8) Enabled - By dumptruckman, Rigby, fernferret, lithium3141, main--, benwoo1110 and Zax71
+[00:24:59] [Server thread/INFO]: [Multiverse-Core] Loving Multiverse-Core? Please consider supporting the project with a small donation: https://github.com/sponsors/Multiverse
+[00:24:59] [Server thread/INFO]: [VoidGen] VoidGen hooked into Multiverse!
+[00:24:59] [Server thread/INFO]: [Oraxen] Enabling Oraxen v1.218.0
+[00:24:59] [Server thread/INFO]: [Lands] [Integrations] 3rd party plugin hooking into Lands: Oraxen
+[00:24:59] [Server thread/INFO]: Oraxen | [ProtocolLibAdapter] registerTitleListener called
+[00:24:59] [Server thread/INFO]: Oraxen | [ProtocolLibAdapter] Title Listener registered successfully
+[00:24:59] [Server thread/INFO]: Oraxen | Custom paintings already hot reloaded (0 unchanged).
+[00:24:59] [Server thread/INFO]: Oraxen | Loaded 4 text effects
+[00:24:59] [Server thread/INFO]: Oraxen | Loaded 16 glyphs, 0 reference glyphs, 1 animated glyphs
+[00:24:59] [Server thread/INFO]: Oraxen | Hot reloaded 1 new custom jukebox song(s), 0 updated, 0 removed, 0 unchanged.
+[00:25:00] [Server thread/INFO]: Oraxen | Block mechanic amethyst_ore uses legacy 'hardness'/'drop' keys; please migrate them to a 'breaking' rule.
+[00:25:00] [Server thread/INFO]: Oraxen | Block mechanic ruby_ore uses legacy 'hardness'/'drop' keys; please migrate them to a 'breaking' rule.
+[00:25:00] [Server thread/INFO]: Oraxen | Block mechanic onyx_ore uses legacy 'hardness'/'drop' keys; please migrate them to a 'breaking' rule.
+[00:25:00] [Server thread/INFO]: Oraxen | Block mechanic orax_ore uses legacy 'hardness'/'drop' keys; please migrate them to a 'breaking' rule.
+[00:25:00] [Server thread/INFO]: Oraxen | Successfully loaded on Ubuntu 26.04.1 LTS (resolute)
+[00:25:00] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: oraxen [1.218.0]
+[00:25:00] [Server thread/INFO]: Oraxen | Plugin "PlaceholderAPI" detected, enabling hooks
+[00:25:00] [Server thread/INFO]: Oraxen | Skript compatibility enabled - Oraxen syntax registered
+[00:25:00] [Server thread/INFO]: Oraxen | Plugin "Skript" detected, enabling hooks
+[00:25:00] [Server thread/INFO]: [HeadDatabase] Enabling HeadDatabase v4.24.0
+[00:25:00] [Server thread/INFO]: [HeadDatabase] §bUsing default §3"en_US.lang" §bcreated by §6Arcaniax
+[00:25:00] [Server thread/WARN]: [HeadDatabase] Economy was not loaded, some features will be disabled!
+[00:25:00] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: hdb [4.24.0]
+[00:25:00] [Server thread/INFO]: [CommandAPI] Enabling CommandAPI v12.0.0
+[00:25:00] [Server thread/INFO]: [CommandAPI] Hooked into Paper ServerResourcesReloadedEvent
+[00:25:00] [Server thread/INFO]: [LibsDisguises] Enabling LibsDisguises v26.8.13
+[00:25:01] [Server thread/INFO]: [LibsDisguises] File Name: LibsDisguises-26.8.13-Premium.jar
+[00:25:01] [Server thread/INFO]: [LibsDisguises] Discovered nms version (LD: v26_R2) (MC: 26.2)
+[00:25:01] [Server thread/INFO]: [LibsDisguises] Jenkins Build: #1813
+[00:25:01] [Server thread/INFO]: [LibsDisguises] Build Date: 12/08/2026 23:49
+[00:25:01] [Server thread/INFO]: [LibsDisguises] Build Hash: c77589e8~1
+[00:25:01] [Server thread/INFO]: [LibsDisguises] Registered to: 2433376 (28)
+[00:25:01] [Server thread/INFO]: [LibsDisguises] Premium enabled, thank you for supporting Lib's Disguises!
+[00:25:01] [Server thread/INFO]: [LibsDisguises] Config 'TallSelfDisguises' is set to 'SCALED', LD will scale down (when possible) oversized disguises from self disguise. https://www.spigotmc.org/wiki/lib-s-disguises-faq/#tall-disguises-self-disguises
+[00:25:01] [Server thread/INFO]: [packetevents] Loading block mappings for V_26_2/22...
+[00:25:01] [Folia Async Scheduler Thread #1/INFO]: [HeadDatabase] Successfully loaded 94637 heads!
+[00:25:01] [Folia Async Scheduler Thread #1/INFO]: [HeadDatabase] Successfully loaded 18 featured tags!
+[00:25:01] [Server thread/INFO]: [packetevents] Finished loading block mappings for V_26_2/22 in 272.558685ms
+[00:25:02] [Server thread/INFO]: [LibsDisguises] Config is up to date!
+[00:25:02] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: libsdisguises [1.0.0]
+[00:25:02] [Server thread/INFO]: [LibsDisguises] PlaceholderAPI support enabled
+[00:25:02] [Server thread/INFO]: [Autorank] Enabling Autorank v5.2.4
+[00:25:02] [Server thread/INFO]: [Autorank] mainclass getHumanPluginName = Autorank v5.2.4
+[00:25:02] [Server thread/INFO]: [Autorank] mainclass getInternalPluginName = Autorank v5.2.4
+[00:25:02] [Server thread/INFO]: [Autorank] mainclass isPluginAvailable = true
+[00:25:02] [Server thread/INFO]: [Autorank] Generated new log file: log-2026-12-19.txt
+[00:25:02] [Server thread/INFO]: [Autorank] The settings.yml is up-to-date
+[00:25:02] [Server thread/INFO]: [Autorank] Generating new PluginLibrary instance
+[00:25:02] [Server thread/INFO]: [PluginLibrary] ***== Loading libraries ==***
+[00:25:02] [Server thread/INFO]: [PluginLibrary] ***== Loaded 6 libraries! ==***
+[00:25:02] [Server thread/INFO]: [PluginLibrary] Loaded libraries: Autorank (by Staartvin), CMI (by Zrips), Jobs (by Zrips), PlaceholderAPI (by HelpChat), Vault (by Kainzo) and WorldGuard (by sk89q)
+[00:25:02] [Server thread/INFO]: [PluginLibrary] *** Ready for plugins to send/retrieve data. ***
+[00:25:02] [pool-21-thread-1/INFO]: [PlotSquared/BukkitPlatform] (UUID) PlotSquared will fetch UUIDs in groups of 200
+[00:25:02] [pool-21-thread-1/INFO]: [PlotSquared/BukkitPlatform] (UUID) PlotSquared has cached all UUIDs
+[00:25:02] [Server thread/INFO]: [Autorank] Interval check every 5 minutes.
+[00:25:02] [Server thread/INFO]: [Autorank] Registered requirement service for adding custom requirements!
+[00:25:02] [Server thread/INFO]: [Autorank] Registered result service for adding custom results!
+[00:25:02] [Server thread/INFO]: [Autorank] Autorank 5.2.4 has been enabled!
+[00:25:02] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: autorank [5.2.4]
+[00:25:02] [Server thread/INFO]: [Autorank] Registered placeholders, so you can use them!
+[00:25:02] [Server thread/INFO]: [Multiverse-Inventories] Enabling Multiverse-Inventories v5.3.5
+[00:25:02] [Server thread/WARN]: [Multiverse-Inventories] The following worlds for group 'lobby_group' does not exist: lobby
+[00:25:03] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: multiverse-inventories [5.3.5]
+[00:25:03] [Server thread/INFO]: [Multiverse-Inventories] Loading player names map...
+[00:25:03] [Server thread/INFO]: [Multiverse-Inventories] Version 5.3.5 (API v5.3) Enabled - By dumptruckman and benwoo1110
+[00:25:03] [Server thread/INFO]: [GlobalMarketPlus] Enabling GlobalMarketPlus v1.4.1.5
+[00:25:03] [Server thread/INFO]: [GlobalMarketPlus] Properties has been loaded!
+[00:25:03] [Server thread/INFO]: [GlobalMarketPlus] Plugin loading...
+[00:25:03] [Server thread/INFO]: [GlobalMarketPlus] Enabled Event Listener .
+[00:25:03] [Server thread/INFO]: [GlobalMarketPlus] Enabled Command Listener .
+[00:25:03] [Server thread/INFO]:   _____  _         _            _    __  __               _           _      _____   _
+[00:25:03] [Server thread/INFO]:  / ____|| |       | |          | |  |  \/  |             | |         | |    |  __ \ | |
+[00:25:03] [Server thread/INFO]: | |  __ | |  ___  | |__   __ _ | |  | \  / |  __ _  _ __ | | __  ___ | |_   | |__) || | _   _  ___
+[00:25:03] [Server thread/INFO]: | | |_ || | / _ \ | '_ \ / _` || |  | |\/| | / _` || '__|| |/ / / _ \| __|  |  ___/ | || | | |/ __|
+[00:25:03] [Server thread/INFO]: | |__| || || (_) || |_) | (_| || |  | |  | || (_| || |   |   < |  __/| |_   | |     | || |_| |\__ \
+[00:25:03] [Server thread/INFO]:  \_____||_| \___/ |_.__/ \__,_||_|  |_|  |_| \__,_||_|   |_|\_\ \___| \__|  |_|     |_| \__,_||___/
+[00:25:03] [Server thread/INFO]: 
+[00:25:03] [Server thread/INFO]: [GlobalMarketPlus] Loading plugins/GlobalMarketPlus-1.4.1.5.jar L=1309622
+[00:25:03] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: gmpapi [1.0.0]
+[00:25:03] [Server thread/INFO]: GlobalMarketPlus >>> Found PlaceholderAPI , everything is OK.
+[00:25:03] [Server thread/INFO]: GlobalMarketPlus >>> Found Vault , everything is OK.
+[00:25:03] [Server thread/INFO]: [Rankup] Enabling Rankup v3.15.3
+[00:25:03] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: rankup [3.15.3]
+[00:25:03] [Server thread/INFO]: [DeluxeMenus] Enabling DeluxeMenus v1.14.1-Release
+[00:25:03] [Server thread/INFO]: [DeluxeMenus] Successfully hooked into PlaceholderAPI!
+[00:25:04] [Server thread/INFO]: [DeluxeMenus] Successfully hooked into Vault!
+[00:25:04] [Server thread/INFO]: [DeluxeMenus] 8 GUI menus loaded!
+[00:25:04] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: deluxemenus [1.14.1-Release]
+[00:25:04] [Server thread/INFO]: [DeluxeMenus] You are running the latest version of DeluxeMenus!
+[00:25:04] [Server thread/INFO]: [ShopGUIPlus] Enabling ShopGUIPlus v1.113.0
+[00:25:04] [Server thread/INFO]: [TAB-Bridge] Enabling TAB-Bridge v6.2.2
+[00:25:04] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: tab [6.2.2]
+[00:25:04] [Server thread/INFO]: [ChestShop] Enabling ChestShop v1.5.1
+[00:25:04] [Server thread/INFO]: [Plan] Enabling Plan v5.8 build 3605
+[00:25:04] [Server thread/INFO]: [Plan] 
+[00:25:04] [Server thread/INFO]: [Plan]            ██▌
+[00:25:04] [Server thread/INFO]: [Plan]      ██▌   ██▌
+[00:25:04] [Server thread/INFO]: [Plan]   ██▌██▌██▌██▌  Player Analytics
+[00:25:04] [Server thread/INFO]: [Plan]   ██▌██▌██▌██▌  v5.8 build 3605
+[00:25:04] [Server thread/INFO]: [Plan] 
+[00:25:04] [Server thread/INFO]: [Plan] Locale: 'English' by AuroraLS3
+[00:25:04] [Server thread/INFO]: [Plan] Downloading MySQL Driver, this may take a while...
+[00:25:04] [Plan MySQLDB-transaction-thread-1/INFO]: [Plan] Database: Making sure schema is up to date..
+[00:25:04] [Server thread/INFO]: [Plan] MySQL-database connection established.
+[00:25:04] [Server thread/INFO]: [Plan] WebServer was not initialized. (WebServer.DisableWebServer: true)
+[00:25:04] [Server thread/INFO]: [Plan] Loading server identifying information
+[00:25:04] [Server thread/INFO]: [Plan] Server identifier loaded: 679bd851-d131-4425-b88d-e2714a3ef0f2
+[00:25:04] [Plan Non critical-pool-5/INFO]: [Plan] Proxy server detected in the database - Proxy Webserver address is 'https://mc-stats.festas-builds.com'.
+[00:25:04] [Server thread/INFO]: [Plan] Registered extension: CMI
+[00:25:04] [Server thread/INFO]: [Plan] Registered extension: Jobs
+[00:25:04] [Server thread/INFO]: [Lands] [Integrations] 3rd party plugin hooking into Lands: Plan
+[00:25:04] [Server thread/INFO]: [Plan] Registered extension: Lands
+[00:25:04] [Server thread/INFO]: [Plan] Registered extension: LuckPerms
+[00:25:04] [Server thread/INFO]: [Plan] Registered extension: PlaceholderAPI
+[00:25:04] [Server thread/INFO]: [Plan] Registered extension: PlotSquared
+[00:25:04] [Server thread/INFO]: [Plan] Registered extension: Economy (Vault)
+[00:25:04] [Server thread/INFO]: [Plan] Registered extension: Permission Groups (Vault)
+[00:25:04] [Server thread/INFO]: [Plan] Player Analytics Enabled.
+[00:25:04] [Plan MySQLDB-transaction-thread-1/INFO]: [Plan] All database patches applied successfully.
+[00:25:04] [Server thread/INFO]: [FestasAIBridge] Enabling FestasAIBridge v0.5.0
+[00:25:04] [Server thread/INFO]: [Lands] [Integrations] 3rd party plugin hooking into Lands: FestasAIBridge
+[00:25:05] [Server thread/INFO]: [FestasAIBridge] Architect atlas enabled; BlueMap found.
+[00:25:05] [Server thread/INFO]: [FestasAIBridge] Architect trail enabled for the configured architect account only.
+[00:25:05] [Server thread/INFO]: [FestasAIBridge] Bounded Paper bridge enabled for world 'world'; build.apply=true; living-details=true; displace-water=true; slice-ceiling=128; atlas=true; trail=true.
+[00:25:05] [Server thread/INFO]: [Chunky] Enabling Chunky v1.5.3
+[00:25:05] [Server thread/INFO]: [AxiomPaper] Enabling AxiomPaper v5.0.4+26.2
+[00:25:05] [Server thread/INFO]: [AxiomPaper] LuckPerms integration enabled
+[00:25:05] [Server thread/INFO]: [spark] Starting background profiler...
+[00:25:05] [GlobalMarketPlus-Loading/INFO]: GlobalMarketPlus >>> Successfully connected SQLite:Database.db server.
+[00:25:05] [GlobalMarketPlus-Loading/INFO]: GlobalMarketPlus >>> Successfully connected SQLite:Recorder.db server.
+[00:25:05] [GlobalMarketPlus-Loading/INFO]: GlobalMarketPlus >>> Initialized NMS :26.2.build.112-stable
+[00:25:05] [GlobalMarketPlus-Loading/INFO]: GlobalMarketPlus >>> Async threads started.
+[00:25:05] [GlobalMarketPlus-Loading/INFO]: GlobalMarketPlus >>> Plugin successfully enabled 1846ms .
+[00:25:05] [Server thread/INFO]: [PlaceholderAPI] Placeholder expansion registration initializing...
+[00:25:05] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[00:25:05] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[00:25:05] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[00:25:05] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:freebuild
+[00:25:05] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:schematics
+[00:25:05] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:town
+[00:25:05] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:tycoon
+[00:25:05] [Server thread/INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[00:25:05] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[00:25:05] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[00:25:05] [Server thread/INFO]: ThreadedAnvilChunkStorage (freebuild): All chunks are saved
+[00:25:05] [Server thread/INFO]: ThreadedAnvilChunkStorage (schematics): All chunks are saved
+[00:25:05] [Server thread/INFO]: ThreadedAnvilChunkStorage (town): All chunks are saved
+[00:25:05] [Server thread/INFO]: ThreadedAnvilChunkStorage (tycoon): All chunks are saved
+[00:25:05] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+[00:25:05] [Server thread/INFO]: Running delayed init tasks
+[00:25:05] [Server thread/INFO]: [Chunky] No tasks to continue.
+[00:25:05] [Server thread/INFO]: [com.fastasyncworldedit.bukkit.regions.WorldGuardFeature] Plugin 'WorldGuard' found. Using it now.
+[00:25:05] [Server thread/INFO]: [com.fastasyncworldedit.bukkit.FaweBukkit] Attempting to use plugin 'WorldGuard'
+[00:25:05] [Craft Scheduler Thread - 6 - Autorank/INFO]: [Autorank] Loading UUID storage files...
+[00:25:05] [Craft Scheduler Thread - 9 - Autorank/INFO]: [Autorank] Primary storage provider of Autorank: FlatFileStorageProvider
+[00:25:05] [Server thread/INFO]: [com.fastasyncworldedit.bukkit.regions.plotsquared.PlotSquaredFeature] Optimizing PlotSquared
+[00:25:05] [Server thread/INFO]: [com.fastasyncworldedit.bukkit.FaweBukkit] Plugin 'PlotSquared' v7 found. Using it now.
+[00:25:05] [Craft Scheduler Thread - 10 - Autorank/INFO]: [Autorank] Removed 0 old storage entries from database!
+[00:25:05] [Craft Scheduler Thread - 6 - Autorank/INFO]: [Autorank] Loaded UUID storage in 0 seconds.
+[00:25:05] [Craft Scheduler Thread - 2 - PlotSquared/INFO]: [PlotSquared/UpdateUtility] There appears to be a PlotSquared update available!
+[00:25:05] [Craft Scheduler Thread - 2 - PlotSquared/INFO]: [PlotSquared/UpdateUtility] You are running version 7.6.0-Premium, the latest version is 7.6.1
+[00:25:05] [Craft Scheduler Thread - 2 - PlotSquared/INFO]: [PlotSquared/UpdateUtility] https://www.spigotmc.org/resources/77506/updates
+[00:25:05] [Server thread/INFO]: [Skript]     Loaded regions hook for WorldGuard. Please note that Skript's region hooks are deprecated and will be removed in a future release. For WorldGuard support, we recommend using skript-worldguard: https://github.com/SkriptLang/skript-worldguard
+[00:25:05] [Server thread/INFO]: [Skript] Loading variables...
+[00:25:05] [Craft Scheduler Thread - 4 - CMILib/INFO]: New version of CMILib was detected. Please update it (1.5.9.9 -> 1.6.1.6)
+[00:25:05] [Craft Scheduler Thread - 0 - Plan/INFO]: [Plan] ----------------------------------------
+[00:25:05] [Craft Scheduler Thread - 0 - Plan/INFO]: [Plan] New Release (5.9.3904) is available https://github.com/plan-player-analytics/Plan/releases
+[00:25:05] [Craft Scheduler Thread - 0 - Plan/INFO]: [Plan] ----------------------------------------
+[00:25:05] [Server thread/INFO]: [Skript] Loaded 265 variables in 0.0 seconds
+[00:25:05] [Server thread/INFO]: [Skript] Line 328: (gamble.sk)
+[00:25:05] [Server thread/INFO]:     Invalid amount or placement of brackets. Please make sure that each opening bracket has a corresponding closing bracket.
+[00:25:05] [Server thread/INFO]:     Line: send "&7Chancen: &c62% Niete&7, &e18% x1.5&7, &a12% x2&7, &612% x4&7, &d2% x10" to {_p}
+[00:25:05] [Server thread/INFO]:  
+[00:25:05] [Server thread/INFO]: [Skript] Line 331: (gamble.sk)
+[00:25:05] [Server thread/INFO]:     Invalid amount or placement of brackets. Please make sure that each opening bracket has a corresponding closing bracket.
+[00:25:05] [Server thread/INFO]:     Line: send "&8» &7Knackst du den &d2% Jackpot&7, jubelt der ganze Server!" to {_p}
+[00:25:05] [Server thread/INFO]:  
+[00:25:06] [Server thread/INFO]: [Skript] Line 90: (boss_events.sk)
+[00:25:06] [Server thread/INFO]:     Can't understand this condition: '{_sub} is "hit" or {_sub} is "attack"'
+[00:25:06] [Server thread/INFO]:     Line: if {_sub} is "hit" or {_sub} is "attack":
+[00:25:06] [Server thread/INFO]:  
+[00:25:06] [User Authenticator #0/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[00:25:06] [Server thread/INFO]: [Skript] Line 24: (gamble.sk)
+[00:25:06] [Server thread/INFO]:     Can't understand this condition: '{_input} is "help" or {_input} is "hilfe" or {_input} is "info"'
+[00:25:06] [Server thread/INFO]:     Line: if {_input} is "help" or {_input} is "hilfe" or {_input} is "info":
+[00:25:06] [Server thread/INFO]:  
+[00:25:06] [Server thread/INFO]: [Skript] Line 29: (gamble.sk)
+[00:25:06] [Server thread/INFO]:     Can't understand this condition: '{_input} is "stats" or {_input} is "statistik"'
+[00:25:06] [Server thread/INFO]:     Line: if {_input} is "stats" or {_input} is "statistik":
+[00:25:06] [Server thread/INFO]:  
+[00:25:07] [Server thread/INFO]: [Skript] Line 121: (tycoon_logic.sk)
+[00:25:07] [Server thread/INFO]:     [Deprecated] Skript's region syntaxes are deprecated and will be removed in a future release. For WorldGuard support, we recommend using skript-worldguard: https://github.com/SkriptLang/skript-worldguard
+[00:25:07] [Server thread/INFO]:     Line: if player cannot build at event-block:
+[00:25:07] [Server thread/INFO]:  
+[00:25:07] [Server thread/INFO]: [🏆 Achievement] Achievement-System geladen (23 Achievements)!
+[00:25:07] [Server thread/INFO]: FestasArchitect damage guard loaded
+[00:25:07] [Server thread/INFO]: [⚔ Boss] Boss-Event System geladen (5 Bosse)!
+[00:25:07] [Server thread/INFO]: [📈 Börse] Dynamisches Marktsystem geladen!
+[00:25:07] [Server thread/INFO]: [📊 Economy] Wirtschafts-Monitor geladen!
+[00:25:07] [Server thread/INFO]: [Prestige] Prestige-System geladen (10 Stufen)!
+[00:25:07] [Server thread/INFO]: [Tycoon] Preise geladen (V5)!
+[00:25:07] [Server thread/INFO]: [🎉 Event] Event-System geladen (5 Event-Typen)!
+[00:25:07] [Server thread/INFO]: [Skript] Loaded 18 scripts with a total of 96 structures in 1.53 seconds
+[00:25:07] [Server thread/INFO]: [Skript] Finished loading.
+[00:25:07] [Server thread/INFO]: [CMI] Permission plugin: LuckPerms5.5.71
+[00:25:07] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: cmi [9.8.9.8]
+[00:25:07] [Server thread/INFO]: [CMI] PlaceholderAPI hooked.
+[00:25:07] [Server thread/INFO]: [Jobs] Successfully linked with Vault. (CMIEInjector)
+[00:25:07] [Server thread/INFO]: [Jobs] Successfully linked with Vault. (LuckPerms)
+[00:25:07] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: plan [5.8 build 3605]
+[00:25:07] [Server thread/INFO]: GlobalMarketPlus >>> Configuration settings loaded, language: English
+[00:25:07] [Server thread/INFO]: GlobalMarketPlus >>> Loaded 29 files, error 0 .
+[00:25:07] [Server thread/INFO]: GlobalMarketPlus >>> Loaded all of GUIs and 0 custom GUIs.
+[00:25:07] [Server thread/INFO]: GlobalMarketPlus >>> Enabled SQLite .
+[00:25:07] [Server thread/INFO]: GlobalMarketPlus >>> Loaded 277 JSON components
+[00:25:07] [Server thread/INFO]: GlobalMarketPlus >>> Loaded 3 groups
+[00:25:07] [Server thread/INFO]: GlobalMarketPlus >>> Loaded 10 categories
+[00:25:07] [Server thread/INFO]: GlobalMarketPlus >>> Initialization completed, version v1.4.1.5
+[00:25:07] [Server thread/INFO]: [VoidGen] 
+[00:25:07] [Server thread/INFO]: [VoidGen] > ——————————————————————[ CheckingPlotSquaredGenerator ]——————————————————————
+[00:25:07] [Server thread/INFO]: [VoidGen] > 
+[00:25:07] [Server thread/INFO]: [VoidGen] > Generator settings have not been set, we will use the default settings:
+[00:25:07] [Server thread/INFO]: [VoidGen] > {"biome":"the_void"}
+[00:25:07] [Server thread/INFO]: [VoidGen] > 
+[00:25:07] [Server thread/INFO]: [VoidGen] > ——————————————————————[ CheckingPlotSquaredGenerator ]——————————————————————
+[00:25:07] [Server thread/INFO]: [VoidGen] 
+[00:25:07] [Server thread/INFO]: [Lands] [Integrations] Successfully integrated CMI as hologram manager.
+[00:25:07] [Server thread/INFO]: [Lands] [Integrations] Added support for the vanish feature of the plugin CMI.
+[00:25:07] [Server thread/INFO]: [Lands] [Integrations] Successfully integrated PlaceholderAPI for parsing placeholders from 3rd party plugins in chat messages and GUI menus
+[00:25:07] [Server thread/INFO]: [Lands] [Integrations] Successfully integrated LuckPerms for offline permission lookups.
+[00:25:07] [Server thread/INFO]: [Lands] Added region provider: PlotSquared Type: CLAIMING
+[00:25:07] [Server thread/INFO]: [Lands] Added region provider: WorldGuard Type: SERVER
+[00:25:07] [Server thread/INFO]: [Lands] [Integrations] Successfully integrated Vault economy into economy system. Name: CMIEconomy
+[00:25:07] [GlobalMarketPlus-TaskThread/INFO]: GlobalMarketPlus >>> Deleting outdated records in the recorder database...
+[00:25:07] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: lands [8.1.0]
+[00:25:07] [Server thread/INFO]: [Lands] [Integrations] Successfully registered placeholders at PlaceholderAPI. More info: https://wiki.incredibleplugins.com/lands/configuration/placeholderapi-placeholders
+[00:25:07] [GlobalMarketPlus-TaskThread/INFO]: GlobalMarketPlus >>> Deleted 0 outdated records.
+[00:25:07] [Server thread/INFO]: [Lands] BlueMap is ready now.
+[00:25:07] [Server thread/INFO]: [Lands] [Integrations] Successfully integrated BlueMap into web-map system.
+[00:25:07] [Server thread/INFO]: [Lands] [Integrations] Successfully integrated FastAsyncWorldEdit. 
+[00:25:07] [Server thread/INFO]: [Lands] [Integrations] Successfully loaded LuckPerms contexts. More information: https://wiki.incredibleplugins.com/lands/permissions/luckperms-context
+[00:25:07] [Server thread/INFO]: [Lands] [Economy] Next economic tasks (taxes, upkeep, nations upkeep) execution is in 4 Tag(e), 3 Stunde(n), 34 Minute(n), 52 Sekunde(n). Interval: 7 Tag(e)
+[00:25:07] [Server thread/INFO]: [Autorank] Registering statistics of vanilla Minecraft!
+[00:25:07] [Server thread/INFO]: [Autorank] Loaded libraries and dependencies
+[00:25:07] [Server thread/INFO]: Done (30.019s)! For help, type "help"
+[00:25:07] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: luckperms [5.4-R2]
+[00:25:07] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: player-j17 [1.0.3]
+[00:25:07] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: world [1.2.3]
+[00:25:07] [Server thread/WARN]: [PlaceholderAPI] Cannot load expansion floodgate due to a missing plugin: floodgate
+[00:25:07] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: vault [1.8.3]
+[00:25:07] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: player [2.0.9]
+[00:25:07] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: checkitem [2.7.9]
+[00:25:07] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: worldguard [1.4.2]
+[00:25:07] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: math [2.0.2]
+[00:25:07] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: parseother [2.0.0]
+[00:25:07] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: pinger [1.0.1]
+[00:25:07] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: statistic [2.0.2]
+[00:25:07] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: server [2.7.3]
+[00:25:07] [Server thread/INFO]: 12 placeholder hook(s) registered!
+[00:25:07] [Server thread/INFO]: [HorriblePlayerLoginEventHack] You have plugins listening to the PlayerLoginEvent, this will cause re-configuration APIs to be unavailable: [LuckPerms, Plan, CMI, DeluxeMenus, ProtocolLib, WorldGuard]
+[00:25:07] [GlobalMarketPlus-Updater/INFO]: GlobalMarketPlus >>> A new version has been released: v1.4.3.2
+[00:25:07] [GlobalMarketPlus-Updater/INFO]: - Now version: v1.4.1.5
+[00:25:07] [GlobalMarketPlus-Updater/INFO]: - Download link: https://www.spigotmc.org/resources/103648/
+[00:25:07] [GlobalMarketPlus-Updater/INFO]: - Update log: Added Item-Model option (Categories.yml) in the category settings, which can be used to categoried items containing certain namespaces.
+[00:25:07] [Oraxen-PackWorker/INFO]: Oraxen | No broken models or textures were found in the resourcepack
+[00:25:07] [Oraxen-PackWorker/INFO]: Oraxen | Attempting to merge imported font files...
+[00:25:07] [Oraxen-PackWorker/INFO]: Oraxen | Merged 2 duplicate font files into a final assets/minecraft/font/default.json
+[00:25:07] [Oraxen-PackWorker/INFO]: Oraxen | The imported font files have not been deleted.
+[00:25:07] [Oraxen-PackWorker/INFO]: Oraxen | If anything seems wrong, there might be conflicting unicodes assigned.
+[00:25:07] [Paper Async Task Handler Thread - 1/WARN]: *** You are running an outdated version of Minecraft, which is 2 releases and 23 builds behind!
+[00:25:07] [Paper Async Task Handler Thread - 1/WARN]: *** Please update to the latest stable version on https://papermc.io/downloads/paper ***
+[00:25:07] [Server thread/INFO]: FestasArchitect joined the game
+[00:25:08] [Server thread/INFO]: FestasArchitect[/128.140.99.121:38134] logged in with entity id 180 at ([minecraft:overworld]-10067.30558644055, 106.0, 9921.31016425755)
+[00:25:08] [Craft Scheduler Thread - 12 - Oraxen/INFO]: Oraxen | Automatic upload of the resource pack is enabled, uploading...
+[00:25:08] [Craft Scheduler Thread - 12 - Oraxen/INFO]: Oraxen | Self-hosted resource pack server started on 0.0.0.0:25600
+[00:25:08] [Craft Scheduler Thread - 12 - Oraxen/INFO]: Oraxen | Resourcepack uploaded to http://128.140.99.121:25600/pack.zip in 97 ms
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] ================================[ ShopGUI+ 1.113.0 ]================================
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus]  
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Need help using ShopGUI+? Check out our Wiki or Join our Discord Support server!
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] https://docs.brcdev.net/ & https://discord.brcdev.net/
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus]  
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Vault economy registered.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Vault economy enabled.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Using Vault as default economy provider.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Permissions support enabled.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Enabled item provider for HeadDatabase.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Enabled item provider for Oraxen.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] No external spawner plugins registered, using built-in spawners support.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] New feature alert! We've recently added a 'Buy Full Inventory' button to the Amount Selection GUI however we're unable to automatically update your config safely.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Please copy-paste a couple lines of YAML configuration as shown here: https://docs.brcdev.net/#/shopgui/config-updates?id=buy-full-inventory (Set slot to '-1' if you don't want it)
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Loaded 12 main menu items.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'farming' with 60 items.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'minerals' with 60 items.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'decoration' with 60 items.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'Coloredblocks' with 142 items.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'blocks' with 150 items.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'foods' with 30 items.
+[00:25:08] [Server thread/WARN]: [ShopGUIPlus] Error occurred when loading mobdrops > P2_29, item not loaded: Invalid or no material name specified
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'mobdrops' with 59 items.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'redstone' with 30 items.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'wood' with 59 items.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'tools' with 53 items.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Loaded shop 'weapons' with 54 items.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Loaded 11 shops with total of 757 items.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Loaded 0 permission-based price modifiers.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] Loaded 7 sounds.
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus]  
+[00:25:08] [Server thread/INFO]: [ShopGUIPlus] ====================================================================================
+[00:25:12] [ForkJoinPool.commonPool-worker-4/INFO]: [Lands] There is a new version available: 9.4.0
+[00:34:51] [Server thread/INFO]: [Not Secure] [❄ Chiller] FestasArchitect: Brunnenweg: ich pflastere die Straße (24).
+[00:42:26] [Server thread/INFO]: [Not Secure] [❄ Chiller] FestasArchitect: Neues Projekt: Werkstatt der Zimmerleute II (Stein, 2 Etagen). Zuerst forme ich das Gelände.
+[00:47:55] [Server thread/INFO]: [Not Secure] [❄ Chiller] FestasArchitect: Werkstatt der Zimmerleute II: Fensterläden, Laternen und Feinschliff (46).
+[00:59:59] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[00:59:59] [Server thread/INFO]: FestasArchitect left the game
+[01:00:07] [User Authenticator #1/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[01:00:07] [Server thread/INFO]: FestasArchitect joined the game
+[01:00:07] [Server thread/INFO]: FestasArchitect[/128.140.99.121:52116] logged in with entity id 4044 at ([minecraft:overworld]-10043.5, 115.0, 9962.5)
+[01:00:18] [Server thread/INFO]: [Not Secure] [❄ Chiller] FestasArchitect: Ich breche zu einem neuen Großprojekt auf. Zuerst suche ich mir einen guten Platz.
+[01:10:42] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[01:10:42] [Server thread/INFO]: FestasArchitect left the game
+[01:10:51] [User Authenticator #2/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[01:10:51] [Server thread/INFO]: FestasArchitect joined the game
+[01:10:51] [Server thread/INFO]: FestasArchitect[/128.140.99.121:45794] logged in with entity id 6079 at ([minecraft:overworld]-10393.687560511182, 72.0, 10307.325717421863)
+[01:36:35] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[01:36:35] [Server thread/INFO]: FestasArchitect left the game
+[01:36:44] [User Authenticator #3/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[01:36:44] [Server thread/INFO]: FestasArchitect joined the game
+[01:36:44] [Server thread/INFO]: FestasArchitect[/128.140.99.121:49278] logged in with entity id 9027 at ([minecraft:overworld]-10138.5, 79.0, 10281.5)
+[02:22:16] [Server thread/INFO]: [Not Secure] [❄ Chiller] FestasArchitect: Ich breche zu einem neuen Großprojekt auf. Zuerst suche ich mir einen guten Platz.
+[02:47:19] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[02:47:19] [Server thread/INFO]: FestasArchitect left the game
+[02:47:28] [User Authenticator #4/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[02:47:28] [Server thread/INFO]: FestasArchitect joined the game
+[02:47:28] [Server thread/INFO]: FestasArchitect[/128.140.99.121:41656] logged in with entity id 17461 at ([minecraft:overworld]-10635.5, 99.0, 10325.5)
+[03:04:10] [Server thread/INFO]: [Not Secure] [❄ Chiller] FestasArchitect: Ich breche zu einem neuen Großprojekt auf. Zuerst suche ich mir einen guten Platz.
+[03:09:07] [Server thread/INFO]: FestasArchitect lost connection: Disconnected
+[03:09:07] [Server thread/INFO]: FestasArchitect left the game
+[03:09:24] [User Authenticator #5/INFO]: UUID of player FestasArchitect is a5261064-fa26-49b7-8059-e483c6378c23
+[03:09:24] [Server thread/INFO]: FestasArchitect joined the game
+[03:09:24] [Server thread/INFO]: FestasArchitect[/128.140.99.121:59700] logged in with entity id 20283 at ([minecraft:overworld]-10532.301008065904, 69.0, 10288.500005491738)
